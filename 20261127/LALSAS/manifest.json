@@ -360,8 +360,8 @@
       "pdf_created": "2026-11-28T05:14:03Z",
       "sha256": "c58a5b644de9dc5c4d13bc0d7cebaa605feb8b729b03e41def22816c8154da79",
       "wayback_url": null,
-      "wayback_mismatch_url": null,
-      "wayback_status": "submitted",
+      "wayback_mismatch_url": "https://web.archive.org/web/20261128221031/https://statsdmz.nba.com/pdfs/20261127/20261127_LALSAS_book.pdf?t=1795903821184",
+      "wayback_status": "failed",
       "late_capture": false,
       "first_final": true,
       "path": "20261127/LALSAS/20261128T051408Z_c58a5b64.pdf"
