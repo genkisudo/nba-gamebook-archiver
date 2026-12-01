@@ -1,0 +1,30 @@
+{
+  "game_id": "0022600318",
+  "date_et": "2026-11-30",
+  "away": "NOP",
+  "home": "SAC",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261130/20261130_NOPSAC_book.pdf",
+  "state": "DONE",
+  "versions": [
+    {
+      "game_id": "0022600318",
+      "date_et": "2026-11-30",
+      "away": "NOP",
+      "home": "SAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261130/20261130_NOPSAC_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-01T05:39:20Z",
+      "last_modified": "Tue, 01 Dec 2026 05:34:48 GMT",
+      "etag": "W/\"9bee0ad5581dd1:0\"",
+      "pdf_created": "2026-12-01T05:34:47Z",
+      "sha256": "9c676ee6165f73e13b43cb69e3e10a858aec7f89b491cac799e2138a43bf7828",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261130/NOPSAC/20261201T053920Z_9c676ee6.pdf"
+    }
+  ]
+}

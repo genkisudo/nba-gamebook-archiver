@@ -1,0 +1,30 @@
+{
+  "game_id": "0022600317",
+  "date_et": "2026-11-30",
+  "away": "SAS",
+  "home": "MIL",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261130/20261130_SASMIL_book.pdf",
+  "state": "DONE",
+  "versions": [
+    {
+      "game_id": "0022600317",
+      "date_et": "2026-11-30",
+      "away": "SAS",
+      "home": "MIL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261130/20261130_SASMIL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-01T05:39:19Z",
+      "last_modified": "Tue, 01 Dec 2026 05:09:23 GMT",
+      "etag": "W/\"bf9dea205281dd1:0\"",
+      "pdf_created": "2026-12-01T05:07:51Z",
+      "sha256": "308739d63db44a1a3ce5502b424e9784fa7106de32e42ca692d55fad282ba5c3",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "late_capture": true,
+      "first_final": true,
+      "path": "20261130/SASMIL/20261201T053919Z_308739d6.pdf"
+    }
+  ]
+}
