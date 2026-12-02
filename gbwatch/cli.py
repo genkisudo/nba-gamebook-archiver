@@ -8,31 +8,17 @@ import logging
 import os
 import subprocess
 import sys
-import time
-from datetime import date, datetime, timedelta, timezone
-from logging.handlers import RotatingFileHandler
+from datetime import date
 from pathlib import Path
-
-import httpx
 
 from gbwatch.backfill import backfill_date
 from gbwatch.config import load_config
-from gbwatch.ingest import ensure_matchup, ingest_bytes, ingest_text
 from gbwatch.http import make_client
+from gbwatch.ingest import ensure_matchup, ingest_bytes, ingest_text
 from gbwatch.notify import render_diff, render_show, render_summary
-from gbwatch.polymarket import EventCache, select_games
 from gbwatch.redact import install_redaction
-from gbwatch.schedule import get_games, is_final_status
 from gbwatch.store import Store
-from gbwatch.timeutil import et_calendar, parse_utc, utcnow
-from gbwatch.watcher import Watcher, discovered_too_late, state_for
-
-log = logging.getLogger("gbwatch")
-
-
-class SystemClock:
-    def now(self) -> datetime:
-        return datetime.now(timezone.utc)
+from gbwatch.timeutil import SystemClock, format_utc, parse_utc, utcnow
 
 
 def cli() -> None:
@@ -43,8 +29,6 @@ def main(argv: list[str] | None = None) -> int:
     install_redaction()
     parser = argparse.ArgumentParser(prog="gbwatch", description="Archive NBA official game books.")
     sub = parser.add_subparsers(dest="cmd", required=True)
-
-    sub.add_parser("run", help="poll the slate until each game is 12h past final")
 
     actions = sub.add_parser(
         "actions",
@@ -87,12 +71,6 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     config = load_config()
-    if args.cmd == "run":
-        # The box daemon writes a rotating file. Actions logs on stderr instead,
-        # which is what the workflow captures.
-        _configure_run_logging(config.data_dir)
-        serve(config)
-        return 0
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     if args.cmd == "actions":
         return _actions(config, args)
@@ -103,20 +81,13 @@ def main(argv: list[str] | None = None) -> int:
     store = Store(config.data_dir)
     try:
         if args.cmd == "backfill":
-            return _backfill(config, store, _parse_date(args.date))
-        if args.cmd == "show":
-            game = _resolve(store, args.game, args.date)
+            return _backfill(config, store, date.fromisoformat(args.date))
+        if args.cmd in {"show", "diff"}:
+            game = _resolve(store, args.game, args.date) if args.cmd == "show" else store.get_game(args.game_id)
             if game is None:
                 print("game not found", file=sys.stderr)
                 return 1
-            sys.stdout.write(render_show(store, game))
-            return 0
-        if args.cmd == "diff":
-            game = store.get_game(args.game_id)
-            if game is None:
-                print("game not found", file=sys.stderr)
-                return 1
-            sys.stdout.write(render_diff(store, game))
+            sys.stdout.write((render_show if args.cmd == "show" else render_diff)(store, game))
             return 0
         if args.cmd == "alerts":
             for alert in store.unread_alerts(args.since):
@@ -197,151 +168,6 @@ def _repo_root() -> Path:
     return Path.cwd()
 
 
-def _configure_run_logging(data_dir: Path) -> None:
-    """Rotate the daemon log in-process. run.sh does not restart a live daemon.
-
-    Not used for `gbwatch actions`: that command logs to stderr so the
-    workflow log still receives the lines.
-    """
-    data_dir.mkdir(parents=True, exist_ok=True)
-    path = str((data_dir / "gbwatch.log").resolve())
-    root = logging.getLogger()
-    root.setLevel(logging.INFO)
-    for handler in root.handlers:
-        if isinstance(handler, RotatingFileHandler) and handler.baseFilename == path:
-            return
-    handler = RotatingFileHandler(path, maxBytes=10 * 1024 * 1024, backupCount=5, encoding="utf-8")
-    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
-    root.addHandler(handler)
-
-
-def serve(config, *, client: httpx.Client | None = None, clock=None, sleep=time.sleep, max_ticks: int | None = None) -> None:
-    """Long-lived poll. Tests pass max_ticks and a fake clock."""
-    own_client = client is None
-    client = client or make_client()
-    clock = clock or SystemClock()
-    store = Store(config.data_dir)
-    # Production retries wait. A bounded test run uses the injected sleeper
-    # so a fake clock can advance without a real pause.
-    http_sleeper = time.sleep if max_ticks is None else sleep
-    watcher = Watcher(store, client, clock, sleeper=http_sleeper)
-    cache = EventCache()
-    schedule_at: datetime | None = None
-    started_at = clock.now()
-    ticks = 0
-    try:
-        while True:
-            try:
-                now = clock.now()
-                if schedule_at is None or (now - schedule_at) >= timedelta(minutes=5):
-                    _refresh_schedule(store, client, config, cache, now, watcher.sleeper, started_at)
-                    schedule_at = clock.now()
-                watcher.tick(clock.now())
-                watcher.wayback.drain(budget_seconds=2)
-            except Exception:
-                log.exception("serve iteration failed")
-            ticks += 1
-            if max_ticks is not None and ticks >= max_ticks:
-                break
-            try:
-                delay = min(30.0, watcher.seconds_until_due(clock.now()))
-            except Exception:
-                delay = 5.0
-            sleep(delay)
-    finally:
-        store.close()
-        if own_client:
-            client.close()
-
-
-def _refresh_schedule(
-    store,
-    client,
-    config,
-    cache: EventCache,
-    now: datetime,
-    sleeper,
-    started_at: datetime,
-    extra_dates: tuple[date, ...] = (),
-) -> None:
-    today = et_calendar(now)
-    discovered = []
-    deadline = time.monotonic() + 20
-    skip = {game.slug for game in store.all_games() if game.state == "DONE" and game.slug}
-    days: list[date] = []
-    for day in (today, today - timedelta(days=1), *extra_dates):
-        if day not in days:
-            days.append(day)
-    for day in days:
-        if time.monotonic() >= deadline:
-            log.warning("schedule refresh time budget exhausted")
-            break
-        try:
-            discovered.extend(
-                get_games(
-                    day,
-                    client,
-                    config.id_prefixes,
-                    sleeper=sleeper,
-                    timeout=10.0,
-                    retries=1,
-                    deadline=deadline,
-                    skip_slugs=skip,
-                )
-            )
-        except Exception:
-            log.warning("schedule refresh failed date=%s", day.isoformat())
-    try:
-        if config.game_filter == "polymarket":
-            events = cache.get(now, client, discovered, sleeper=sleeper)
-            if not events:
-                log.warning("no polymarket events; watching every game on the slate")
-                allowed = {game.game_id for game in discovered}
-            else:
-                allowed = {game.game_id for game in select_games(discovered, "polymarket", events)}
-        else:
-            allowed = {game.game_id for game in select_games(discovered, config.game_filter)}
-    except Exception:
-        log.warning("game filter failed; watching every game on the slate")
-        allowed = {game.game_id for game in discovered}
-    for game in discovered:
-        known = store.get_game(game.game_id)
-        if known is None and game.game_id not in allowed:
-            continue
-        finished = is_final_status(game.game_status, game.game_status_text)
-        if known is None:
-            if discovered_too_late(game, started_at):
-                game.state = "DONE"
-            else:
-                # Not a live observation. final_seen_utc stays empty so lateness
-                # cannot treat discovery time as the moment the game ended.
-                if finished:
-                    game.final_discovered_utc = now
-                game.state = state_for(
-                    now,
-                    game.tip_utc,
-                    game.final_seen_utc,
-                    game.final_end_utc,
-                    game.final_discovered_utc,
-                )
-        elif (
-            finished
-            and known.final_seen_utc is None
-            and known.final_discovered_utc is None
-            and not discovered_too_late(game, started_at)
-        ):
-            # The slate refresh runs before the 60s box poll, so it can see
-            # the flip to Final first. A game last seen still playing is a
-            # live observation, same as the watcher. Discovery time stays
-            # for a game that was already final (restart, or first seen
-            # mid-night).
-            if not is_final_status(known.game_status, known.game_status_text):
-                game.final_seen_utc = now
-            else:
-                game.final_discovered_utc = now
-        store.upsert_game(game)
-
-
 def _backfill(config, store: Store, day: date) -> int:
     client = make_client()
     try:
@@ -360,10 +186,6 @@ def _resolve(store: Store, ident: str, when: str | None):
             return None
         return store.find_matchup(matchup[:3], matchup[3:], when)
     return store.get_game(ident)
-
-
-def _parse_date(text: str) -> date:
-    return date.fromisoformat(text)
 
 
 def _import(store: Store, args) -> int:
@@ -414,11 +236,5 @@ def _import(store: Store, args) -> int:
             now=fetched,
             note=args.note,
         )
-    print(f"{result} {game.matchup} {args.source} {format_utc_safe(fetched)}")
+    print(f"{result} {game.matchup} {args.source} {format_utc(fetched)}")
     return 0 if result in {"stored", "duplicate"} else 1
-
-
-def format_utc_safe(moment: datetime) -> str:
-    from gbwatch.timeutil import format_utc
-
-    return format_utc(moment)

@@ -8,6 +8,11 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 
 
+class SystemClock:
+    def now(self) -> datetime:
+        return datetime.now(timezone.utc)
+
+
 def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 

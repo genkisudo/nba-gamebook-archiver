@@ -6,7 +6,8 @@ from pathlib import Path
 
 import httpx
 
-from gbwatch.cli import _refresh_schedule, main
+from gbwatch.cli import main
+from gbwatch.session import _refresh_schedule
 from gbwatch.config import Config
 from gbwatch.ingest import ingest_bytes
 from gbwatch.models import Game
@@ -299,3 +300,16 @@ def test_slate_refresh_keeps_discovery_for_a_game_already_final(tmp_path):
     game = store.get_game("0022600258")
     assert game.final_seen_utc is None
     assert game.final_discovered_utc == started
+
+
+def test_upsert_game_persists_final_discovered_utc(tmp_path):
+    store = Store(tmp_path)
+    game = _game()
+    store.save_game(game)
+    assert store.get_game(game.game_id).final_discovered_utc is None
+    discovered = datetime(2026, 11, 18, 5, 0, tzinfo=timezone.utc)
+    store.upsert_game(_game(final_discovered_utc=discovered))
+    stored = store.get_game(game.game_id)
+    assert stored is not None
+    assert stored.final_discovered_utc == discovered
+    store.close()

@@ -15,13 +15,6 @@ class Config:
     game_filter: str = "polymarket"
     id_prefixes: tuple[str, ...] = DEFAULT_PREFIXES
 
-    def ia_access(self) -> str | None:
-        return os.environ.get("IA_ACCESS") or None
-
-    def ia_secret(self) -> str | None:
-        return os.environ.get("IA_SECRET") or None
-
-
 def load_config() -> Config:
     data = Path(os.environ.get("DATA_DIR", "./data")).expanduser().resolve()
     filt = os.environ.get("GAME_FILTER", "polymarket").strip() or "polymarket"

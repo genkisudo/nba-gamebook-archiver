@@ -28,7 +28,7 @@ STARTUP_FINAL_CUTOFF = timedelta(hours=6)
 
 
 def discovered_too_late(game: Game, started_at: datetime) -> bool:
-    """True when the box score says the game ended more than 6h before daemon start."""
+    """True when the box score says the game ended more than 6h before process start."""
     if not is_final_status(game.game_status, game.game_status_text):
         return False
     if game.final_end_utc is None:

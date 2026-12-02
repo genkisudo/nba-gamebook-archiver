@@ -1,18 +1,16 @@
 """Review fixes. Synthetic book text is labeled where it is not a real PDF extract."""
 
-import json
-import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
 
 from gbwatch.classify import classify_kind, parse_text
-from gbwatch.cli import _refresh_schedule, serve
+from gbwatch.session import _refresh_schedule
 from gbwatch.config import Config
 from gbwatch.models import Game
 from gbwatch.schedule import book_url
-from gbwatch.store import Store, sha256_bytes
+from gbwatch.store import Store
 from gbwatch.watcher import Watcher
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -168,81 +166,6 @@ def test_early_partial_is_not_saved(tmp_path):
     assert list(tmp_path.rglob("*.pdf")) == []
 
 
-def test_wayback_429_is_scheduled_not_slept_and_retried_by_serve(tmp_path, monkeypatch):
-    monkeypatch.setenv("IA_ACCESS", "ACCESSKEYVALUE")
-    monkeypatch.setenv("IA_SECRET", "SUPERSECRETVALUE")
-    monkeypatch.setenv("GAME_FILTER", "all")
-    posts = {"n": 0}
-    slept = []
-    proof = b"%PDF-1.4 serve proof\n"
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        url = str(request.url)
-        if "games?date=" in url:
-            return httpx.Response(200, text="<html></html>")
-        if request.method == "POST":
-            posts["n"] += 1
-            if posts["n"] == 1:
-                return httpx.Response(429)
-            return httpx.Response(200, json={"job_id": "job-1"})
-        if "/save/status/" in url:
-            return httpx.Response(
-                200,
-                json={
-                    "status": "success",
-                    "timestamp": "20261119031141",
-                    "original_url": "https://statsdmz.nba.com/x.pdf",
-                },
-            )
-        if "id_/" in url:
-            return httpx.Response(200, content=proof)
-        return httpx.Response(404)
-
-    store = Store(tmp_path)
-    tip = datetime(2026, 11, 19, 3, tzinfo=timezone.utc)
-    game = _live_game(status=3, text="Final")
-    game.tip_utc = tip
-    game.state = "DONE"
-    store.save_game(game)
-    version = store.insert_version(
-        game_id=game.game_id,
-        url=game.book_url,
-        fetched_utc="2026-11-19T03:11:41Z",
-        sha256=sha256_bytes(proof),
-        kind="final",
-        path="/tmp/x.pdf",
-        source="live",
-    )
-    store.enqueue_wayback(version.id, game.book_url, created_at=tip)
-    store.close()
-
-    clock = Clock(tip)
-    serve(
-        Config(data_dir=tmp_path, game_filter="all"),
-        client=httpx.Client(transport=httpx.MockTransport(handler)),
-        clock=clock,
-        sleep=lambda seconds: slept.append(seconds),
-        max_ticks=1,
-    )
-    pending = Store(tmp_path)
-    job = pending.wayback_by_status("pending")[0]
-    assert job.next_try_utc
-    assert slept == []
-    pending.close()
-
-    clock.advance(30)
-    serve(
-        Config(data_dir=tmp_path, game_filter="all"),
-        client=httpx.Client(transport=httpx.MockTransport(handler)),
-        clock=clock,
-        sleep=lambda seconds: slept.append(seconds),
-        max_ticks=1,
-    )
-    done = Store(tmp_path)
-    assert done.get_version(version.id).wayback_url
-    assert done.wayback_by_status("pending") == []
-    done.close()
-
 
 def test_gamma_failure_watches_all_games(tmp_path, monkeypatch):
     monkeypatch.delenv("GAME_FILTER", raising=False)
@@ -281,30 +204,3 @@ def test_gamma_failure_watches_all_games(tmp_path, monkeypatch):
     assert game is not None
     assert game.state != "DONE"
 
-
-def test_serve_loop_survives_a_locked_database(tmp_path, monkeypatch):
-    calls = {"n": 0}
-
-    def tick(self, now=None):
-        calls["n"] += 1
-        if calls["n"] == 1:
-            raise sqlite3.OperationalError("database is locked")
-
-    monkeypatch.setattr("gbwatch.cli.Watcher.tick", tick)
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        if "games?date=" in str(request.url):
-            return httpx.Response(200, text="<html></html>")
-        return httpx.Response(404)
-
-    serve(
-        Config(data_dir=tmp_path, game_filter="all"),
-        client=httpx.Client(transport=httpx.MockTransport(handler)),
-        clock=Clock(datetime(2026, 11, 19, 12, tzinfo=timezone.utc)),
-        sleep=lambda _s: None,
-        max_ticks=2,
-    )
-    assert calls["n"] == 2
-    store = Store(tmp_path)
-    assert store.conn.execute("PRAGMA busy_timeout").fetchone()[0] == 5000
-    store.close()

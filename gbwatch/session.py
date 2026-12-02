@@ -1,6 +1,6 @@
 """One bounded GitHub Actions shift.
 
-A shift uses the same poll intervals as the daemon: the book is quiet until
+A shift uses these poll intervals: the book is quiet until
 tip + QUIET_MINUTES, quarter 4, or Final, then every 60s (30s after Final).
 Before any game is that close, the shift only refreshes the slate every five
 minutes so a quarter-4 status still opens the book early, and so a shift that
@@ -24,17 +24,17 @@ import httpx
 from gbwatch.http import make_client
 from gbwatch.models import Game
 from gbwatch.persist import write_manifests
-from gbwatch.polymarket import EventCache
-from gbwatch.schedule import is_final_status
+from gbwatch.polymarket import EventCache, select_games
+from gbwatch.schedule import get_games, is_final_status
 from gbwatch.store import Store
-from gbwatch.timeutil import format_utc
-from gbwatch.watcher import Watcher, state_for
+from gbwatch.timeutil import SystemClock, et_calendar, format_utc
+from gbwatch.watcher import Watcher, discovered_too_late, state_for
 from gbwatch.wayback import Wayback
 
 log = logging.getLogger("gbwatch.session")
 
 # Start the 60s/30s loop this long before tip. Slate refresh before that is
-# enough to notice quarter 4; the book itself stays on the daemon's window.
+# enough to notice quarter 4; the book itself stays on that same quiet window.
 POLL_LEAD = timedelta(minutes=15)
 
 # Leave room under the six-hour Actions cap for setup and publishing.
@@ -85,31 +85,26 @@ def needs_this_run(game: Game, now: datetime, deadline: datetime) -> bool:
     """True when this shift can still do useful work before it must exit.
 
     A game already inside the window has an actionable time in the past, which
-    is before the deadline. A game the daemon would already have dropped
+    is before the deadline. A game the watcher would already have dropped
     (tip + 6h, or 12h after the live final, the box-score end, or discovery)
     does not keep the shift alive.
     """
-    if game.state == "DONE":
-        return False
-    if (
-        state_for(
-            now, game.tip_utc, game.final_seen_utc, game.final_end_utc, game.final_discovered_utc
-        )
-        == "DONE"
-    ):
+    if game.state == "DONE" or _expired(game, now):
         return False
     return actionable_at(game) <= deadline
 
 
+def _expired(game: Game, now: datetime) -> bool:
+    return (
+        state_for(now, game.tip_utc, game.final_seen_utc, game.final_end_utc, game.final_discovered_utc)
+        == "DONE"
+    )
+
+
 def settle_expired(store, now: datetime) -> None:
-    """Mark games the daemon would already have given up on, without HTTP."""
+    """Mark games this shift would already have given up on, without HTTP."""
     for game in store.active_games():
-        if (
-            state_for(
-                now, game.tip_utc, game.final_seen_utc, game.final_end_utc, game.final_discovered_utc
-            )
-            == "DONE"
-        ):
+        if _expired(game, now):
             game.state = "DONE"
             store.save_game(game)
 
@@ -127,8 +122,6 @@ def run_session(
     max_ticks: int | None = None,
 ) -> str:
     """Watch one shift. Returns idle, complete, budget, backfill, ticks, or error."""
-    from gbwatch.cli import SystemClock
-
     own_client = client is None
     client = client or make_client()
     clock = clock or SystemClock()
@@ -206,8 +199,6 @@ def _watch_shift(
     slate_date: date | None,
     max_ticks: int | None,
 ) -> str:
-    from gbwatch.cli import _refresh_schedule
-
     http_sleeper = time.sleep if max_ticks is None else sleep
     watcher = Watcher(store, client, clock, sleeper=http_sleeper)
     cache = EventCache()
@@ -276,7 +267,7 @@ def _watch_shift(
             watcher.wayback.drain(budget_seconds=2)
         except Exception:
             log.warning("wayback drain failed")
-    finals = sum(1 for game in store.all_games() if _has_final(store, game))
+    finals = sum(any(v.kind == "final" for v in store.versions(g.game_id)) for g in store.all_games())
     log.info("actions outcome=%s finals=%s active=%s", outcome, finals, len(store.active_games()))
     return outcome
 
@@ -335,12 +326,95 @@ def _log_idle(store, deadline: datetime, outcome: str) -> None:
     )
 
 
-def _has_final(store, game: Game) -> bool:
-    return any(version.kind == "final" for version in store.versions(game.game_id))
-
-
 def _late_game(game: Game) -> bool:
     if game.period is not None and game.period >= 4:
         return True
     text = game.game_status_text or ""
     return bool(re.search(r"\bQ\s*[4-9]\b|\bOT\b|overtime", text, re.I))
+
+def _refresh_schedule(
+    store,
+    client,
+    config,
+    cache: EventCache,
+    now: datetime,
+    sleeper,
+    started_at: datetime,
+    extra_dates: tuple[date, ...] = (),
+) -> None:
+    today = et_calendar(now)
+    discovered = []
+    deadline = time.monotonic() + 20
+    skip = {game.slug for game in store.all_games() if game.state == "DONE" and game.slug}
+    days: list[date] = []
+    for day in (today, today - timedelta(days=1), *extra_dates):
+        if day not in days:
+            days.append(day)
+    for day in days:
+        if time.monotonic() >= deadline:
+            log.warning("schedule refresh time budget exhausted")
+            break
+        try:
+            discovered.extend(
+                get_games(
+                    day,
+                    client,
+                    config.id_prefixes,
+                    sleeper=sleeper,
+                    timeout=10.0,
+                    retries=1,
+                    deadline=deadline,
+                    skip_slugs=skip,
+                )
+            )
+        except Exception:
+            log.warning("schedule refresh failed date=%s", day.isoformat())
+    try:
+        if config.game_filter == "polymarket":
+            events = cache.get(now, client, discovered, sleeper=sleeper)
+            if not events:
+                log.warning("no polymarket events; watching every game on the slate")
+                allowed = {game.game_id for game in discovered}
+            else:
+                allowed = {game.game_id for game in select_games(discovered, "polymarket", events)}
+        else:
+            allowed = {game.game_id for game in select_games(discovered, config.game_filter)}
+    except Exception:
+        log.warning("game filter failed; watching every game on the slate")
+        allowed = {game.game_id for game in discovered}
+    for game in discovered:
+        known = store.get_game(game.game_id)
+        if known is None and game.game_id not in allowed:
+            continue
+        finished = is_final_status(game.game_status, game.game_status_text)
+        if known is None:
+            if discovered_too_late(game, started_at):
+                game.state = "DONE"
+            else:
+                # Not a live observation. final_seen_utc stays empty so lateness
+                # cannot treat discovery time as the moment the game ended.
+                if finished:
+                    game.final_discovered_utc = now
+                game.state = state_for(
+                    now,
+                    game.tip_utc,
+                    game.final_seen_utc,
+                    game.final_end_utc,
+                    game.final_discovered_utc,
+                )
+        elif (
+            finished
+            and known.final_seen_utc is None
+            and known.final_discovered_utc is None
+            and not discovered_too_late(game, started_at)
+        ):
+            # The slate refresh runs before the 60s box poll, so it can see
+            # the flip to Final first. A game last seen still playing is a
+            # live observation, same as the watcher. Discovery time stays
+            # for a game that was already final (restart, or first seen
+            # mid-night).
+            if not is_final_status(known.game_status, known.game_status_text):
+                game.final_seen_utc = now
+            else:
+                game.final_discovered_utc = now
+        store.upsert_game(game)

@@ -9,7 +9,7 @@ import logging
 import os
 import re
 import time
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 import httpx
 
@@ -20,7 +20,7 @@ from gbwatch.timeutil import format_utc, parse_utc
 # Network failures back off up to half an hour and stop after a day.
 MAX_BACKOFF_SECONDS = 30 * 60
 GIVE_UP_AFTER = timedelta(hours=24)
-# serve() can call drain about once a second. Don't hit status that often.
+# A shift can call drain about once a second. Don't hit status that often.
 STATUS_POLL_INTERVAL = timedelta(seconds=15)
 
 log = logging.getLogger("gbwatch.wayback")
@@ -193,7 +193,7 @@ class Wayback:
         self.store.set_wayback_url(job.version_id, url)
         log.info("wayback stored version=%s", job.version_id)
 
-    def _defer(self, job: WaybackJob, reason: str, stop: bool = False, *, status: str = "pending") -> None:
+    def _defer(self, job: WaybackJob, reason: str, *, status: str = "pending") -> None:
         attempts = job.attempts + 1
         created = parse_utc(job.created_utc) if job.created_utc else self.clock.now()
         if self.clock.now() - created >= GIVE_UP_AFTER:

@@ -14,11 +14,10 @@ import httpx
 
 from gbwatch.config import DEFAULT_PREFIXES
 from gbwatch.http import request
-from gbwatch.ingest import ingest_bytes
+from gbwatch.ingest import ensure_matchup, ingest_bytes
 from gbwatch.models import Game
-from gbwatch.schedule import book_url, get_games
+from gbwatch.schedule import get_games
 from gbwatch.store import Store
-from gbwatch.timeutil import ET
 
 log = logging.getLogger("gbwatch.backfill")
 
@@ -177,20 +176,4 @@ def _game_for(original: str, games: list[Game], store: Store, day: date) -> Game
         game_day = datetime.strptime(ymd, "%Y%m%d").date()
     else:
         away, home, game_day = "UNK", "UNK", day
-    game_id = f"book-{game_day.strftime('%Y%m%d')}-{away}{home}"
-    existing = store.get_game(game_id)
-    if existing:
-        return existing
-    tip = datetime(game_day.year, game_day.month, game_day.day, tzinfo=ET)
-    game = Game(
-        game_id=game_id,
-        date_et=game_day.isoformat(),
-        away=away,
-        home=home,
-        slug="",
-        book_url=book_url(game_day, away, home),
-        tip_utc=tip,
-        state="DONE",
-    )
-    store.save_game(game)
-    return game
+    return ensure_matchup(store, away, home, game_day)

@@ -6,7 +6,7 @@ Captures the first post-game NBA official game book PDF (the one Polymarket play
 
 No LLM calls. Python 3.11+, `httpx`, poppler (`pdftotext`, `pdfinfo`), and the stdlib `sqlite3`.
 
-Production runs on GitHub Actions. A local daemon is optional and only works on a host that stays awake.
+Production runs on GitHub Actions.
 
 The book URL is overwritten in place:
 
@@ -20,8 +20,9 @@ The PDFs are on the [`gamebooks`](https://github.com/genkisudo/nba-gamebook-arch
 
 ```bash
 sudo apt-get install -y poppler-utils python3-venv
-./scripts/install.sh
+python3 -m venv .venv
 source .venv/bin/activate
+pip install -e ".[dev]"
 ```
 
 Archive.org Save Page Now keys are read from the environment only. They are never printed or written to the database. If they are unset, local copies are still kept.
@@ -52,7 +53,7 @@ Cron is UTC. One shift stays up for at most five hours (`GBWATCH_BUDGET_SECONDS`
 
 GitHub sometimes delays or drops a cron fire. The concurrency group `gbwatch` (`cancel-in-progress: false`) means a second fire waits, and GitHub keeps only the newest pending run. A late or duplicate fire does not cancel the shift that is already polling. When the running shift exits, the pending one starts with a fresh five-hour budget.
 
-Before any watched game is within 15 minutes of tip, the shift only refreshes the slate every five minutes (that refresh is what notices quarter 4 and opens the book early). It does not poll the PDF on the 60-second loop yet. If no game enters that window before the shift's deadline, the watcher exits after one slate check, without sleeping. A shift whose games do fall inside the five hours waits, then uses the same intervals as the daemon: book quiet until tip+105 minutes, quarter 4, or Final; every 60 seconds through the live window; every 30 seconds after Final; stop when the first `FINAL BOX` is stored.
+Before any watched game is within 15 minutes of tip, the shift only refreshes the slate every five minutes (that refresh is what notices quarter 4 and opens the book early). It does not poll the PDF on the 60-second loop yet. If no game enters that window before the shift's deadline, the watcher exits after one slate check, without sleeping. A shift whose games do fall inside the five hours waits, then polls on these intervals: book quiet until tip+105 minutes, quarter 4, or Final; every 60 seconds through the live window; every 30 seconds after Final; stop when the first `FINAL BOX` is stored.
 
 ### What a night costs
 
@@ -99,13 +100,9 @@ Actions → Watch game books → Run workflow.
 - `mode=watch` (default) polls the live book. `date` (`YYYY-MM-DD`, Eastern slate date) adds that date to today and yesterday. A game whose `actualEndTimeUTC` is already more than six hours old the first time this run sees it is not watched; the PDF at that URL is no longer the first book.
 - `mode=backfill` requires `date` and reads Wayback CDX (then `wayback/available`) for that slate.
 
-## Local daemon
-
-Same commands as the workflow, for a machine that stays awake. `gbwatch run` is the long-lived daemon. `gbwatch actions` is one bounded shift.
+## Commands
 
 ```bash
-./scripts/run.sh                 # nohup daemon, log at $DATA_DIR/gbwatch.log
-./scripts/watchdog.sh            # call run.sh every 5 minutes; it is idempotent
 gbwatch actions                  # one shift, then exit (what Actions runs)
 gbwatch restore                  # copy the gamebooks branch into $DATA_DIR
 gbwatch publish                  # commit $DATA_DIR to the gamebooks branch and push
@@ -120,21 +117,7 @@ gbwatch import --game WASTOR --date 20261118 --fetched-utc 2026-11-19T03:09:00Z 
   --source otb --text capture.txt --note "resolver artifact"
 ```
 
-`scripts/run.sh` holds `$DATA_DIR/gbwatch.lock` and refuses to start a second copy. The `run` command rotates `$DATA_DIR/gbwatch.log` itself (10MB, five archives). `run.sh` discards the daemon's stdout and appends stderr to that log. `gbwatch actions` does not use that file: it logs to stderr, which is the workflow log. A systemd unit for the same command:
-
-```ini
-[Service]
-WorkingDirectory=/opt/gbwatch
-Environment=DATA_DIR=/opt/gbwatch/data
-Environment=GAME_FILTER=polymarket
-EnvironmentFile=-/opt/gbwatch/gbwatch.env
-ExecStart=/opt/gbwatch/.venv/bin/gbwatch run
-Restart=always
-```
-
-Put `IA_ACCESS` and `IA_SECRET` in `gbwatch.env` if you use systemd. Do not commit that file.
-
-Do not run this unit and `scripts/watchdog.sh` together. The unit starts `gbwatch run` directly, so it does not take the lock `run.sh` uses, and both would archive the same games.
+`gbwatch actions` logs to stderr, which is the workflow log.
 
 ## What it stores
 
@@ -159,15 +142,14 @@ The suite is offline: HTTP is faked, the clock is faked, and the PDFs under `tes
 
 ## Behavior notes
 
-- `gbwatch actions` runs the same poll loop as the daemon for one shift. Until 15 minutes before tip it only refreshes the slate every five minutes. It exits when every watched game is `DONE`, or five hours after the process started.
+- `gbwatch actions` runs one bounded poll shift. Until 15 minutes before tip it only refreshes the slate every five minutes. It exits when every watched game is `DONE`, or five hours after the process started.
 - A book is `final` only when page 1 says `FINAL BOX`. A running header such as `4th QUARTER (12:00) -` or a 1–4 score table without that header is `in_game`, even if attendance has already been counted. `FINAL BOX` wins over `Attendance: Not Yet Counted`; the attendance line is stored on the version note.
 - `gameEt` on nba.com is an Eastern clock time with a `Z` suffix. The slate date is that calendar date. `gameTimeUTC` is the real tip.
 - PDF CreationDate and ModDate come from `pdfinfo -isodates`, which keeps the file's offset, and are stored as UTC. Plain `pdfinfo` prints those instants in the process timezone.
 - The book is not polled from tip-off. Until `QUIET_MINUTES` after tip (default 105, about the length of a game) the box score is checked at most every 10 minutes and the PDF is not requested. From then until Final, both are checked every 60 seconds. Quarter 4 or later starts that active window early. If the game is still pre-game 30 minutes after the listed tip, that tip is ignored and the book waits for quarter 4 or a revised tip. Once Final is seen, even before the quiet window ends, the book is checked every 30 seconds until the first final PDF is stored.
-- A first `final` fetched more than `LATE_CAPTURE_MINUTES` (default 20) after its anchor is late, measured from the earlier of the live final observation and the box score's `actualEndTimeUTC`. It is stored as `final` with `late_capture=1` and alert type `late_first_capture`. A live book for a game discovered already final, with no live observation and no `actualEndTimeUTC`, is late as well: the final was not seen. `show` labels it `LATE: not proof of first book`. Games whose `actualEndTimeUTC` is more than 6 hours before the daemon started are not watched; `backfill` can still archive them. When that end time is missing, a game discovered already final is still watched and is dropped 12 hours after discovery.
+- A first `final` fetched more than `LATE_CAPTURE_MINUTES` (default 20) after its anchor is late, measured from the earlier of the live final observation and the box score's `actualEndTimeUTC`. It is stored as `final` with `late_capture=1` and alert type `late_first_capture`. A live book for a game discovered already final, with no live observation and no `actualEndTimeUTC`, is late as well: the final was not seen. `show` labels it `LATE: not proof of first book`. Games whose `actualEndTimeUTC` is more than 6 hours before the process started are not watched; `backfill` can still archive them. When that end time is missing, a game discovered already final is still watched and is dropped 12 hours after discovery.
 - Wayback network failures back off up to 30 minutes and are marked failed after 24 hours. One warning is logged when the job starts failing, and one when it gives up.
 - Gamma's `tag_slug=nba&closed=false` listing is futures-first, so the client also sends `series_slug=nba-{year}` and, if needed, looks up `nba-{away}-{home}-{date}`. If that fetch fails or returns no events, every game on the slate is watched.
-- `scripts/watchdog.sh` calls `scripts/run.sh` every five minutes. `run.sh` does nothing when the daemon is already running.
 - Player-prop questions on Gamma say `3-Pointers Made` as well as the `3PM` form in the spec. Both count.
 - Wayback jobs are queued (at most 10 submitted at once) and retried with backoff on HTTP 429. A Save Page Now failure leaves the local PDF in place.
 - Backfill stores CDX captures with `source=wayback` and `fetched_utc` set to the capture time, oldest first, so the earliest final stays the first final.
