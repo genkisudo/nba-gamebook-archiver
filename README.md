@@ -12,6 +12,10 @@ The book URL is overwritten in place:
 
 `https://statsdmz.nba.com/pdfs/YYYYMMDD/YYYYMMDD_AWAYHOME_book.pdf`
 
+## Where to find the archived game books
+
+The PDFs are on the [`gamebooks`](https://github.com/genkisudo/nba-gamebook-archiver/tree/gamebooks) branch, under `YYYYMMDD/AWAYHOME/` (Eastern slate date and away/home abbreviations). That folder has the PDF and a `manifest.json`. The branch root `manifest.jsonl` lists every stored version.
+
 ## Setup
 
 ```bash
@@ -76,7 +80,7 @@ gamebooks
     └── YYYYMMDDTHHMMSSZ_<sha8>.pdf
 ```
 
-`fetched_utc` is when the GET completed, in UTC. `last_modified` and `etag` are that response's headers. `pdf_created` is CreationDate from `pdfinfo -isodates`, stored in UTC. `late_capture: true` means the file arrived too late to prove it was the first post-game book. `wayback_status` is `pending`, `submitted`, `done`, `failed`, or `skipped`. `first_final` marks the first `kind=final` row. Paths in the branch are relative to the branch root.
+`fetched_utc` is when the GET completed, in UTC. `last_modified` and `etag` are that response's headers. `pdf_created` is CreationDate from `pdfinfo -isodates`, stored in UTC. `late_capture: true` means the file arrived too late to prove it was the first post-game book. `wayback_url` is a verified Wayback snapshot of this stored file. A snapshot of the same book URL that does not hash to this file is recorded as `wayback_mismatch_url` instead (the NBA overwrites the live URL). `wayback_status` is `pending`, `submitted`, `done`, `failed`, or `skipped`. `first_final` marks the first `kind=final` row. Paths in the branch are relative to the branch root.
 
 A game that is still being polled is not `DONE` in `gbwatch.sqlite`. The next shift continues it. Opening SQLite without a real change does not produce an empty commit.
 
@@ -92,7 +96,7 @@ If either secret is missing, the shift logs a warning, skips Wayback, and still 
 
 Actions → Watch game books → Run workflow.
 
-- `mode=watch` (default) polls the live book. `date` (`YYYY-MM-DD`, Eastern slate date) adds that date to today and yesterday. A game whose final is already more than six hours old the first time this run sees it is not watched; the PDF at that URL is no longer the first book.
+- `mode=watch` (default) polls the live book. `date` (`YYYY-MM-DD`, Eastern slate date) adds that date to today and yesterday. A game whose `actualEndTimeUTC` is already more than six hours old the first time this run sees it is not watched; the PDF at that URL is no longer the first book.
 - `mode=backfill` requires `date` and reads Wayback CDX (then `wayback/available`) for that slate.
 
 ## Local daemon
@@ -160,7 +164,7 @@ The suite is offline: HTTP is faked, the clock is faked, and the PDFs under `tes
 - `gameEt` on nba.com is an Eastern clock time with a `Z` suffix. The slate date is that calendar date. `gameTimeUTC` is the real tip.
 - PDF CreationDate and ModDate come from `pdfinfo -isodates`, which keeps the file's offset, and are stored as UTC. Plain `pdfinfo` prints those instants in the process timezone.
 - The book is not polled from tip-off. Until `QUIET_MINUTES` after tip (default 105, about the length of a game) the box score is checked at most every 10 minutes and the PDF is not requested. From then until Final, both are checked every 60 seconds. Quarter 4 or later starts that active window early. If the game is still pre-game 30 minutes after the listed tip, that tip is ignored and the book waits for quarter 4 or a revised tip. Once Final is seen, even before the quiet window ends, the book is checked every 30 seconds until the first final PDF is stored.
-- A first `final` fetched more than `LATE_CAPTURE_MINUTES` (default 20) after its anchor is late, measured from the earlier of the live final observation and the box score's `actualEndTimeUTC`. It is stored as `final` with `late_capture=1` and alert type `late_first_capture`. A live book for a game discovered already final, with no live observation and no `actualEndTimeUTC`, is late as well: the final was not seen. `show` labels it `LATE: not proof of first book`. Games whose final was more than 6 hours before the daemon started are not watched; `backfill` can still archive them.
+- A first `final` fetched more than `LATE_CAPTURE_MINUTES` (default 20) after its anchor is late, measured from the earlier of the live final observation and the box score's `actualEndTimeUTC`. It is stored as `final` with `late_capture=1` and alert type `late_first_capture`. A live book for a game discovered already final, with no live observation and no `actualEndTimeUTC`, is late as well: the final was not seen. `show` labels it `LATE: not proof of first book`. Games whose `actualEndTimeUTC` is more than 6 hours before the daemon started are not watched; `backfill` can still archive them. When that end time is missing, a game discovered already final is still watched and is dropped 12 hours after discovery.
 - Wayback network failures back off up to 30 minutes and are marked failed after 24 hours. One warning is logged when the job starts failing, and one when it gives up.
 - Gamma's `tag_slug=nba&closed=false` listing is futures-first, so the client also sends `series_slug=nba-{year}` and, if needed, looks up `nba-{away}-{home}-{date}`. If that fetch fails or returns no events, every game on the slate is watched.
 - `scripts/watchdog.sh` calls `scripts/run.sh` every five minutes. `run.sh` does nothing when the daemon is already running.
