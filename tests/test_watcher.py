@@ -265,3 +265,67 @@ def test_postponed_game_stops_without_requests(tmp_path):
     clock = Clock(TIP + timedelta(hours=6, seconds=1))
     Watcher(store, client, clock, sleeper=lambda _s: None).tick(clock.now())
     assert store.get_game(game.game_id).state == "DONE"
+
+
+def test_due_games_are_fetched_concurrently_in_one_tick(tmp_path):
+    import threading
+
+    # Every box request waits for the other game's. A sequential tick would time out.
+    barrier = threading.Barrier(2, timeout=5)
+    threads = set()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "box-score" in url:
+            threads.add(threading.get_ident())
+            barrier.wait()
+            return httpx.Response(200, text=BOX)
+        return httpx.Response(404)
+
+    store = Store(tmp_path)
+    first = _game()
+    second = _game()
+    second.game_id = "0022600259"
+    second.away, second.home = "MIL", "MIA"
+    second.slug = "mil-vs-mia-0022600259"
+    second.book_url = book_url(datetime(2026, 11, 18).date(), "MIL", "MIA")
+    store.save_game(first)
+    store.save_game(second)
+    clock = Clock(TIP + timedelta(minutes=20))
+    watcher = Watcher(store, httpx.Client(transport=httpx.MockTransport(handler)), clock, sleeper=lambda _s: None)
+    watcher.tick(clock.now())
+
+    assert len(threads) == 2
+    assert not barrier.broken
+    for game_id in (first.game_id, second.game_id):
+        saved = store.get_game(game_id)
+        # Both results applied (the fake box says Final), SQLite written from the main thread.
+        assert saved.game_status == 3
+        assert saved.next_box_poll_utc is None or saved.next_box_poll_utc >= clock.now()
+    assert watcher._fail == {}
+
+
+def test_one_failing_game_does_not_block_or_fail_the_others(tmp_path):
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "box-score" in url and "0022600259" in url:
+            return httpx.Response(500)
+        if "box-score" in url:
+            return httpx.Response(200, text=BOX)
+        return httpx.Response(404)
+
+    store = Store(tmp_path)
+    good = _game()
+    bad = _game()
+    bad.game_id = "0022600259"
+    bad.slug = "mil-vs-mia-0022600259"
+    store.save_game(good)
+    store.save_game(bad)
+    clock = Clock(TIP + timedelta(minutes=20))
+    watcher = Watcher(store, httpx.Client(transport=httpx.MockTransport(handler)), clock, sleeper=lambda _s: None)
+    watcher.tick(clock.now())
+    assert store.get_game(good.game_id).game_status == 3
+    assert store.get_game(bad.game_id).game_status == 2
+    assert store.get_game(bad.game_id).next_box_poll_utc is not None
+    assert (bad.game_id, "box") in watcher._fail
+    assert (good.game_id, "box") not in watcher._fail

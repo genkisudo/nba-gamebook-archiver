@@ -14,7 +14,7 @@ The book URL is overwritten in place:
 
 ## Where to find the archived game books
 
-The PDFs are on the [`gamebooks`](https://github.com/genkisudo/nba-gamebook-archiver/tree/gamebooks) branch, under `YYYYMMDD/AWAYHOME/` (Eastern slate date and away/home abbreviations). That folder has the PDF and a `manifest.json`. The branch root `manifest.jsonl` lists every stored version.
+The PDFs are on the [`gamebooks`](https://github.com/genkisudo/nba-gamebook-archiver/tree/gamebooks) branch, under `YYYYMMDD/AWAYHOME/` (Eastern slate date and away/home abbreviations). That folder has the PDF, a `manifest.json`, and a `stats.json` with the parsed box score. The branch root `manifest.jsonl` lists every stored version.
 
 ## Setup
 
@@ -78,6 +78,7 @@ gamebooks
 ├── gbwatch.sqlite                          # games, versions, alerts, Wayback queue
 └── YYYYMMDD/AWAYHOME/
     ├── manifest.json                       # the same records for this game
+    ├── stats.json                          # parsed player box score of the first FINAL BOX
     └── YYYYMMDDTHHMMSSZ_<sha8>.pdf
 ```
 
@@ -125,6 +126,7 @@ gbwatch import --game WASTOR --date 20261118 --fetched-utc 2026-11-19T03:09:00Z 
 - SQLite at `data/gbwatch.sqlite` (games, versions, alerts, wayback jobs)
 - `data/alerts.jsonl`, one JSON object per line
 - `data/manifest.jsonl` and `data/YYYYMMDD/AWAYHOME/manifest.json`, rewritten from SQLite by an Actions shift
+- `data/YYYYMMDD/AWAYHOME/stats.json`, the player lines parsed from the first final book (`players`, `teams`, `score`, plus `game_id`, `matchup`, `et_date`, `sha256`, `pdf_filename`, `fetched_utc`, `late_capture`). It is rewritten only when the first final's sha256 changes, and only when the book has player lines
 
 On GitHub Actions that tree is the `gamebooks` branch. That is the durable copy.
 

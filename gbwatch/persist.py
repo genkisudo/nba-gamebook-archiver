@@ -20,8 +20,9 @@ import tempfile
 import time
 from pathlib import Path
 
+from gbwatch import classify
 from gbwatch.models import Game, Version, WaybackJob
-from gbwatch.paths import relative_book_path
+from gbwatch.paths import relative_book_path, resolve_stored_path
 from gbwatch.store import Store
 from gbwatch.timeutil import format_utc, utcnow
 
@@ -39,6 +40,7 @@ This branch is data written by the GitHub Actions watcher. The application lives
 | --- | --- |
 | `manifest.jsonl` | One JSON object per stored book version |
 | `YYYYMMDD/AWAYHOME/manifest.json` | The same records for a single game |
+| `YYYYMMDD/AWAYHOME/stats.json` | Player box-score lines parsed from the first FINAL BOX (`players`, `teams`, `score`), with `sha256`, `pdf_filename`, `fetched_utc`, and `late_capture` of the source book |
 | `YYYYMMDD/AWAYHOME/*.pdf` | PDF bytes. The live watcher keeps the first FINAL BOX, plus an in-game copy only when the box score was already final |
 | `alerts.jsonl` | `first_final` and `late_first_capture` alerts |
 | `gbwatch.sqlite` | Resume state: games, versions, alerts, Wayback queue |
@@ -84,6 +86,50 @@ def write_manifests(store: Store) -> None:
             "versions": records,
         }
         _write_if_changed(folder / "manifest.json", json.dumps(payload, indent=2) + "\n")
+        _write_stats(store, game, folder, records)
+
+
+def _write_stats(store: Store, game: Game, folder: Path, records: list[dict]) -> None:
+    """Write `stats.json` from the first final book. Skip when the book has no player lines.
+
+    The file is rebuilt only when the first final's sha256 changes, so most
+    runs never call pdftotext. A missing or unparsable book leaves any
+    existing `stats.json` alone.
+    """
+    first = next((record for record in records if record["first_final"]), None)
+    if first is None:
+        return
+    target = folder / "stats.json"
+    if target.is_file():
+        try:
+            if json.loads(target.read_text(encoding="utf-8")).get("sha256") == first["sha256"]:
+                return
+        except ValueError:
+            pass
+    path = resolve_stored_path(store.data_dir, first["path"])
+    if not path.is_file():
+        return
+    try:
+        parsed = classify.load_parsed(path)
+    except Exception:
+        log.warning("stats parse failed game=%s", game.game_id)
+        return
+    if not parsed.players:
+        return
+    payload = {
+        "game_id": game.game_id,
+        "matchup": f"{game.away}@{game.home}",
+        "et_date": game.date_et,
+        "sha256": first["sha256"],
+        "pdf_filename": path.name,
+        "fetched_utc": first["fetched_utc"],
+        "late_capture": first["late_capture"],
+        "attendance": parsed.attendance,
+        "score": parsed.score,
+        "teams": parsed.teams,
+        "players": parsed.players,
+    }
+    _write_if_changed(target, json.dumps(payload, indent=2, sort_keys=True) + "\n")
 
 
 def version_record(

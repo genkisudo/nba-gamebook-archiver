@@ -6,6 +6,7 @@ import logging
 import os
 import re
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -25,6 +26,9 @@ log = logging.getLogger("gbwatch.watcher")
 
 # A game already final this long before process start is not worth a live watch.
 STARTUP_FINAL_CUTOFF = timedelta(hours=6)
+
+# Most games polled at once. Only network I/O runs in threads.
+MAX_FETCH_WORKERS = 6
 
 
 def discovered_too_late(game: Game, started_at: datetime) -> bool:
@@ -205,12 +209,67 @@ class Watcher:
         self._fail: dict[tuple[str, str], int] = {}
 
     def tick(self, now: datetime | None = None) -> None:
+        """Poll every due game. HTTP fetches overlap; SQLite stays on this thread."""
         moment = now or self.clock.now()
+        pending: list[Game] = []
         for game in self.store.active_games():
             try:
-                self._tick_game(game, moment)
+                game.state = _state(moment, game)
+                if game.state == "DONE":
+                    self.store.save_game(game)
+                else:
+                    pending.append(game)
             except Exception:
                 log.warning("tick failed game=%s", game.game_id)
+        # Box first: a flip to final changes whether the book is polled.
+        pending = self._round(pending, moment, self._box_due, self._fetch_box, self._apply_box_result)
+        pending = self._round(
+            pending,
+            moment,
+            self._book_due,
+            self._fetch_book,
+            self._apply_book_result,
+            context=lambda game: self.store.latest_version(game.game_id),
+        )
+        for game in pending:
+            try:
+                self.store.save_game(game)
+            except Exception:
+                log.warning("tick failed game=%s", game.game_id)
+
+    def _round(self, games, now, is_due, fetch, apply, context=None) -> list[Game]:
+        """Fetch for the due games concurrently, then apply results one by one.
+
+        Returns the games that still need their final save.
+        """
+        due = [game for game in games if is_due(game, now)]
+        contexts = {game.game_id: context(game) if context else None for game in due}
+        fetched = self._fetch_all(due, fetch, now, contexts)
+        alive: list[Game] = []
+        for game in games:
+            try:
+                if game.game_id in fetched:
+                    if apply(game, now, fetched[game.game_id]):
+                        self.store.save_game(game)
+                        continue
+                alive.append(game)
+            except Exception:
+                log.warning("tick failed game=%s", game.game_id)
+        return alive
+
+    def _fetch_all(self, due: list[Game], fetch, now, contexts: dict) -> dict:
+        """game_id -> fetch result, or the exception it raised. Inline for 0 or 1 games."""
+
+        def one(game: Game):
+            try:
+                return fetch(game, now, contexts[game.game_id])
+            except Exception as exc:
+                return exc
+
+        if len(due) <= 1:
+            return {game.game_id: one(game) for game in due}
+        with ThreadPoolExecutor(max_workers=min(len(due), MAX_FETCH_WORKERS)) as pool:
+            return dict(zip((game.game_id for game in due), pool.map(one, due)))
 
     def seconds_until_due(self, now: datetime) -> float:
         soonest: float | None = None
@@ -226,46 +285,54 @@ class Watcher:
             return 30.0
         return max(1.0, soonest)
 
-    def _tick_game(self, game: Game, now: datetime) -> None:
-        # final_seen_utc is only set when we watch the status flip to final.
-        # Discovering a game that is already final must not pretend we saw it now.
-        game.state = _state(now, game)
-        if game.state == "DONE":
-            self.store.save_game(game)
-            return
-        if _due(now, game.next_box_poll_utc) and _box_wait(now, game):
-            try:
-                self._poll_box(game, now)
-                self._fail.pop((game.game_id, "box"), None)
-            except Exception:
-                game.next_box_poll_utc = now + self._backoff(game, "box")
-                log.warning("box poll failed game=%s", game.game_id)
-            else:
-                interval = _box_wait(now, game)
-                if interval is not None:
-                    game.next_box_poll_utc = now + interval
-            game.state = _state(now, game)
-            if game.state == "DONE":
-                self.store.save_game(game)
-                return
-        if _due(now, game.next_book_poll_utc) and _book_wait(now, game):
-            try:
-                self._poll_book(game, now)
-                self._fail.pop((game.game_id, "book"), None)
-            except Exception:
-                game.next_book_poll_utc = now + self._backoff(game, "book")
-                log.warning("book poll failed game=%s", game.game_id)
-            else:
-                if game.state != "DONE":
-                    interval = _book_wait(now, game)
-                    if interval is not None:
-                        game.next_book_poll_utc = now + interval
-        self.store.save_game(game)
+    def _box_due(self, game: Game, now: datetime) -> bool:
+        return _due(now, game.next_box_poll_utc) and bool(_box_wait(now, game))
 
-    def _poll_box(self, game: Game, now: datetime) -> None:
+    def _book_due(self, game: Game, now: datetime) -> bool:
+        return _due(now, game.next_book_poll_utc) and bool(_book_wait(now, game))
+
+    def _apply_box_result(self, game: Game, now: datetime, result) -> bool:
+        """Apply a box fetch. True when the game went DONE and was saved."""
+        try:
+            if isinstance(result, Exception):
+                raise result
+            self._apply_box(game, now, result)
+            self._fail.pop((game.game_id, "box"), None)
+        except Exception:
+            game.next_box_poll_utc = now + self._backoff(game, "box")
+            log.warning("box poll failed game=%s", game.game_id)
+        else:
+            interval = _box_wait(now, game)
+            if interval is not None:
+                game.next_box_poll_utc = now + interval
+        game.state = _state(now, game)
+        return game.state == "DONE"
+
+    def _apply_book_result(self, game: Game, now: datetime, result) -> bool:
+        try:
+            if isinstance(result, Exception):
+                raise result
+            if result is not None:
+                self._apply_book(game, *result)
+            self._fail.pop((game.game_id, "book"), None)
+        except Exception:
+            game.next_book_poll_utc = now + self._backoff(game, "book")
+            log.warning("book poll failed game=%s", game.game_id)
+        else:
+            if game.state != "DONE":
+                interval = _book_wait(now, game)
+                if interval is not None:
+                    game.next_book_poll_utc = now + interval
+        return False
+
+    def _fetch_box(self, game: Game, now: datetime, _latest=None) -> httpx.Response:
+        """Network only. Safe to run in a worker thread."""
         response = request(self.client, "GET", BOX_URL.format(slug=game.slug), sleeper=self.sleeper)
         if response.status_code != 200:
             raise RuntimeError(f"box HTTP {response.status_code}")
+        return response
+
+    def _apply_box(self, game: Game, now: datetime, response: httpx.Response) -> None:
         previous_status = game.game_status
         previous_text = game.game_status_text
         parsed = parse_box_score(response.text, game.slug, _date(game.date_et))
@@ -282,23 +349,30 @@ class Watcher:
         elif game.final_seen_utc is None and not became_final:
             game.tip_utc = parsed.tip_utc
 
-    def _poll_book(self, game: Game, now: datetime) -> None:
+    def _fetch_book(self, game: Game, now: datetime, latest: Version | None):
+        """HEAD, then GET when changed. Returns (response, fetched_at) or None.
+
+        Network only, safe in a worker thread. `latest` is read from SQLite by
+        the caller on the main thread.
+        """
         url = cache_bust(game.book_url, now)
-        latest = self.store.latest_version(game.game_id)
         head = request(self.client, "HEAD", url, sleeper=self.sleeper, timeout=10.0, retries=1)
         if head.status_code == 404:
-            return
+            return None
         if head.status_code not in (200, 405, 501):
             raise RuntimeError(f"book HEAD HTTP {head.status_code}")
         probe = None if head.status_code in (405, 501) else head
         if probe is not None and not headers_changed(latest, probe.headers):
-            return
+            return None
         got = request(self.client, "GET", url, sleeper=self.sleeper, timeout=10.0, retries=1)
         fetched_at = self.clock.now()
         if got.status_code == 404:
-            return
+            return None
         if got.status_code != 200:
             raise RuntimeError(f"book GET HTTP {got.status_code}")
+        return got, fetched_at
+
+    def _apply_book(self, game: Game, got: httpx.Response, fetched_at: datetime) -> None:
         # Store the GET headers. HEAD is only the change check and can disagree.
         headers = got.headers
         length = headers.get("content-length")

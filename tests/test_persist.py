@@ -178,3 +178,58 @@ def _git_repo(tmp_path: Path) -> tuple[Path, Path]:
     subprocess.check_call(["git", "init", "--bare", str(bare)])
     subprocess.check_call(["git", "remote", "add", "origin", str(bare)], cwd=repo)
     return repo, bare
+
+
+def test_stats_json_is_written_from_the_first_final_and_survives_publish(tmp_path):
+    repo, _bare = _git_repo(tmp_path)
+    data = tmp_path / "data"
+    _seed(data)
+    stats_path = data / "20261118" / "MEMCLE" / "stats.json"
+    stats = json.loads(stats_path.read_text())
+    manifest = json.loads((data / "manifest.jsonl").read_text().splitlines()[0])
+    assert stats["game_id"] == "0022600258"
+    assert stats["matchup"] == "MEM@CLE"
+    assert stats["et_date"] == "2026-11-18"
+    assert stats["sha256"] == manifest["sha256"]
+    assert stats["pdf_filename"] == Path(manifest["path"]).name
+    assert stats["fetched_utc"] == "2026-11-19T03:11:41Z"
+    assert stats["late_capture"] is False
+    assert stats["players"]["Cameron Boozer"]["PTS"] == 18
+    assert stats["players"]["Jaylen Wells"]["MIN"] == "25:50"
+    assert len(stats["players"]) == 25
+    assert stats["score"] == {"Grizzlies": 124, "CAVALIERS": 121}
+    assert stats_path.read_text() == json.dumps(stats, indent=2, sort_keys=True) + "\n"
+
+    # Later manifest updates (late flag, Wayback) leave stats.json byte-identical.
+    raw = stats_path.read_bytes()
+    store = Store(data)
+    store.set_wayback_url(store.versions("0022600258")[0].id, "https://web.archive.org/web/x")
+    write_manifests(store)
+    store.close()
+    assert stats_path.read_bytes() == raw
+
+    assert publish_data(repo, data) is True
+    restored = tmp_path / "restored"
+    assert restore_data(repo, restored) is True
+    assert (restored / "20261118" / "MEMCLE" / "stats.json").read_bytes() == raw
+    store = Store(restored)
+    write_manifests(store)
+    store.close()
+    assert (restored / "20261118" / "MEMCLE" / "stats.json").read_bytes() == raw
+    assert publish_data(repo, restored) is False
+
+
+def test_stats_json_is_skipped_without_a_final_book(tmp_path):
+    store = Store(tmp_path)
+    game = _game()
+    store.save_game(game)
+    body = (FIXTURES / "MEMCLE_1Q_partial.pdf").read_bytes()
+    ingest_bytes(
+        store, game, body, url=game.book_url, fetched_at=WHEN, source="live",
+        last_modified=None, etag=None, size=len(body), now=WHEN,
+    )
+    assert store.versions(game.game_id)[0].kind == "in_game"
+    write_manifests(store)
+    store.close()
+    assert (tmp_path / "20261118" / "MEMCLE" / "manifest.json").is_file()
+    assert not (tmp_path / "20261118" / "MEMCLE" / "stats.json").exists()
