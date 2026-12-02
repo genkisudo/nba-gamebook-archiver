@@ -1,4 +1,4 @@
-# gbwatch
+# gbwatch (aka "archival ace bot")
 
 This README is the spec.
 
