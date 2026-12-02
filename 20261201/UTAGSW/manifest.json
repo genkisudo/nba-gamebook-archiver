@@ -4,7 +4,7 @@
   "away": "UTA",
   "home": "GSW",
   "book_url": "https://statsdmz.nba.com/pdfs/20261201/20261201_UTAGSW_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600326",
