@@ -1,0 +1,30 @@
+{
+  "game_id": "0022600330",
+  "date_et": "2026-12-02",
+  "away": "ORL",
+  "home": "DAL",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261202/20261202_ORLDAL_book.pdf",
+  "state": "DONE",
+  "versions": [
+    {
+      "game_id": "0022600330",
+      "date_et": "2026-12-02",
+      "away": "ORL",
+      "home": "DAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261202/20261202_ORLDAL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-03T05:25:40Z",
+      "last_modified": "Thu, 03 Dec 2026 04:14:00 GMT",
+      "etag": "\"f9fc49b9dc82dd1:0\"",
+      "pdf_created": "2026-12-03T04:13:40Z",
+      "sha256": "863105076b8ebaeaeec287a832722dc713b776fbebcd4c5ca72fb509fa82c13c",
+      "wayback_url": "https://web.archive.org/web/20261203052625/https://statsdmz.nba.com/pdfs/20261202/20261202_ORLDAL_book.pdf?t=1796275574350",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "late_capture": true,
+      "first_final": true,
+      "path": "20261202/ORLDAL/20261203T052540Z_86310507.pdf"
+    }
+  ]
+}

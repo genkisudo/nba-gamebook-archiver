@@ -1,0 +1,30 @@
+{
+  "game_id": "0022600333",
+  "date_et": "2026-12-02",
+  "away": "BKN",
+  "home": "OKC",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261202/20261202_BKNOKC_book.pdf",
+  "state": "DONE",
+  "versions": [
+    {
+      "game_id": "0022600333",
+      "date_et": "2026-12-02",
+      "away": "BKN",
+      "home": "OKC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261202/20261202_BKNOKC_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-03T05:25:41Z",
+      "last_modified": "Thu, 03 Dec 2026 04:44:15 GMT",
+      "etag": "\"dde2f1f2e082dd1:0\"",
+      "pdf_created": "2026-12-03T04:44:14Z",
+      "sha256": "1c12e1f8ae07ae38d701762edd94e8eb39240ae273e1da35caa8ca6fac6aa795",
+      "wayback_url": "https://web.archive.org/web/20261203052723/https://statsdmz.nba.com/pdfs/20261202/20261202_BKNOKC_book.pdf?t=1796275631774",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "late_capture": true,
+      "first_final": true,
+      "path": "20261202/BKNOKC/20261203T052541Z_1c12e1f8.pdf"
+    }
+  ]
+}

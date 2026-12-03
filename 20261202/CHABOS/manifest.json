@@ -1,0 +1,30 @@
+{
+  "game_id": "0022600329",
+  "date_et": "2026-12-02",
+  "away": "CHA",
+  "home": "BOS",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261202/20261202_CHABOS_book.pdf",
+  "state": "DONE",
+  "versions": [
+    {
+      "game_id": "0022600329",
+      "date_et": "2026-12-02",
+      "away": "CHA",
+      "home": "BOS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261202/20261202_CHABOS_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-03T05:25:40Z",
+      "last_modified": "Thu, 03 Dec 2026 03:42:20 GMT",
+      "etag": "\"a8a094dd882dd1:0\"",
+      "pdf_created": "2026-12-03T03:39:49Z",
+      "sha256": "9170165c10efec1eed1bdf2a316f4232e2e32fd6ce84db09458954aa18372cbe",
+      "wayback_url": "https://web.archive.org/web/20261203052553/https://statsdmz.nba.com/pdfs/20261202/20261202_CHABOS_book.pdf?t=1796275543556",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "late_capture": true,
+      "first_final": true,
+      "path": "20261202/CHABOS/20261203T052540Z_9170165c.pdf"
+    }
+  ]
+}
