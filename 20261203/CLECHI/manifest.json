@@ -4,7 +4,7 @@
   "away": "CLE",
   "home": "CHI",
   "book_url": "https://statsdmz.nba.com/pdfs/20261203/20261203_CLECHI_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600338",
@@ -265,6 +265,26 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600338",
+      "date_et": "2026-12-03",
+      "away": "CLE",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261203/20261203_CLECHI_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-04T06:12:24Z",
+      "last_modified": "Fri, 04 Dec 2026 04:23:00 GMT",
+      "etag": "\"1047425a783dd1:0\"",
+      "pdf_created": "2026-12-04T04:23:00Z",
+      "sha256": "63a2d9a0768834e649950a3b2edc9645c085490b0ffb79b08f41e765f58c7d14",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "late_capture": true,
+      "first_final": true,
+      "path": "20261203/CLECHI/20261204T061224Z_63a2d9a0.pdf"
     }
   ]
 }

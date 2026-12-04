@@ -1,0 +1,30 @@
+{
+  "game_id": "0022600340",
+  "date_et": "2026-12-03",
+  "away": "UTA",
+  "home": "POR",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261203/20261203_UTAPOR_book.pdf",
+  "state": "DONE",
+  "versions": [
+    {
+      "game_id": "0022600340",
+      "date_et": "2026-12-03",
+      "away": "UTA",
+      "home": "POR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261203/20261203_UTAPOR_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-04T06:12:24Z",
+      "last_modified": "Fri, 04 Dec 2026 05:32:04 GMT",
+      "etag": "W/\"e3d3a2cbb083dd1:0\"",
+      "pdf_created": "2026-12-04T05:32:04Z",
+      "sha256": "271e1da50d4a96599ecc9c2564cb7e6e14861a8b5636f2a8d34708aeeeb48c70",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "late_capture": true,
+      "first_final": true,
+      "path": "20261203/UTAPOR/20261204T061224Z_271e1da5.pdf"
+    }
+  ]
+}
