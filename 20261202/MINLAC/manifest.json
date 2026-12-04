@@ -260,8 +260,8 @@
       "pdf_created": "2026-12-03T06:01:56Z",
       "sha256": "aebf677d4b4485386dbf30f9eecea4ebfef5b151f5a2bf0e096ac8b6fe6f364f",
       "wayback_url": null,
-      "wayback_mismatch_url": null,
-      "wayback_status": "submitted",
+      "wayback_mismatch_url": "https://web.archive.org/web/20261204002212/https://statsdmz.nba.com/pdfs/20261202/20261202_MINLAC_book.pdf?t=1796343683308",
+      "wayback_status": "failed",
       "late_capture": false,
       "first_final": true,
       "path": "20261202/MINLAC/20261203T060210Z_aebf677d.pdf"
