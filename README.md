@@ -55,6 +55,18 @@ GitHub sometimes delays or drops a cron fire. The concurrency group `gbwatch` (`
 
 Before any watched game is within 15 minutes of tip, the shift only refreshes the slate every five minutes (that refresh is what notices quarter 4 and opens the book early). It does not poll the PDF on the 60-second loop yet. If no game enters that window before the shift's deadline, the watcher exits after one slate check, without sleeping. A shift whose games do fall inside the five hours waits, then polls on these intervals: book quiet until tip+105 minutes, quarter 4, or Final; every 60 seconds through the live window; every 30 seconds after Final; stop when the first `FINAL BOX` is stored.
 
+### Keeping shifts chained
+
+Measured on 20 Nov–5 Dec 2026: GitHub fired only about 18% of the scheduled cron runs (2–6 a day, not 26), and every late first capture happened while no shift was running. Dispatch an extra run from outside GitHub so a gap never lasts long:
+
+```bash
+gh workflow run watch.yml --ref main -R genkisudo/nba-gamebook-archiver
+```
+
+Dispatching every 30 minutes from 15:00 to 10:00 UTC is enough. The concurrency group queues at most one pending run, so extra dispatches never overlap a running shift. A run with nothing to watch inside its five hours exits in about a minute.
+
+`gbwatch watchdog` checks the published data without SQLite. It prints one JSON line per problem (`final_without_book`: the box score says Final and no `final` book is stored after `--grace-minutes`, default 30; `done_without_final`: the game is DONE with no `final` book) and a `summary` line, and exits 1 when it found any (2 when it could not check). It fetches the `gamebooks` branch from `origin` unless you pass `--data DIR`; `--days N` limits the check to the last N ET dates (default 3) and `--no-box-score` skips the NBA.com requests.
+
 ### What a night costs
 
 This repository is public, so GitHub-hosted Actions minutes are free. The figures are wall-clock time, not a bill.
@@ -114,6 +126,7 @@ gbwatch diff 0022600258          # manual stat compare of stored finals
 gbwatch alerts --since 0
 gbwatch ack 1
 gbwatch summary 2026-11-18
+gbwatch watchdog                 # JSON lines for games with no first final book; exit 1 if any
 gbwatch import --game WASTOR --date 20261118 --fetched-utc 2026-11-19T03:09:00Z \
   --source otb --text capture.txt --note "resolver artifact"
 ```

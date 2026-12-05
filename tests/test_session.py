@@ -158,6 +158,26 @@ def test_shift_with_nothing_in_budget_exits_without_waiting(tmp_path, monkeypatc
     assert slept == []
 
 
+def test_shift_sleeps_through_a_long_gap_when_the_game_opens_inside_the_budget(tmp_path, monkeypatch):
+    monkeypatch.delenv("IA_ACCESS", raising=False)
+    monkeypatch.delenv("IA_SECRET", raising=False)
+    now = datetime(2026, 11, 20, 19, 0, tzinfo=timezone.utc)
+    store = Store(tmp_path)
+    store.save_game(_game(tip_utc=now + timedelta(hours=4), state="SCHEDULED"))
+    store.close()
+    clock = Clock(now)
+    outcome = run_session(
+        Config(data_dir=tmp_path, game_filter="all"),
+        client=httpx.Client(transport=httpx.MockTransport(_offline)),
+        clock=clock,
+        sleep=lambda seconds: clock.advance(seconds),
+        deadline=now + DEFAULT_BUDGET,
+        max_ticks=10,
+    )
+    assert outcome == "ticks"
+    assert clock.now() > now
+
+
 def test_shift_waits_until_the_lead_without_polling_the_book(tmp_path, monkeypatch):
     monkeypatch.delenv("IA_ACCESS", raising=False)
     monkeypatch.delenv("IA_SECRET", raising=False)

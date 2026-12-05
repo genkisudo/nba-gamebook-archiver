@@ -8,7 +8,7 @@ import logging
 import os
 import subprocess
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from gbwatch.backfill import backfill_date
@@ -18,7 +18,7 @@ from gbwatch.ingest import ensure_matchup, ingest_bytes, ingest_text
 from gbwatch.notify import render_diff, render_show, render_summary
 from gbwatch.redact import install_redaction
 from gbwatch.store import Store
-from gbwatch.timeutil import SystemClock, format_utc, parse_utc, utcnow
+from gbwatch.timeutil import SystemClock, et_calendar, format_utc, parse_utc, utcnow
 
 
 def cli() -> None:
@@ -36,6 +36,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     actions.add_argument("--date", default=None, help="extra ET slate date YYYY-MM-DD")
     actions.add_argument("--mode", choices=("watch", "backfill"), default=None)
+
+    dog = sub.add_parser(
+        "watchdog",
+        help="JSON lines for games with no first final book; exit 1 when any are found",
+    )
+    dog.add_argument("--data", default=None, help="data dir with manifest.json files; default fetches the gamebooks branch")
+    dog.add_argument("--days", type=int, default=3, help="recent ET dates to check (default 3, 0 = all stored)")
+    dog.add_argument("--grace-minutes", type=int, default=30, help="minutes after Final before a missing book is flagged")
+    dog.add_argument("--no-box-score", action="store_true", help="manifest-only check, no NBA.com requests")
 
     sub.add_parser("restore", help="copy the gamebooks branch into DATA_DIR")
     sub.add_parser("publish", help="commit DATA_DIR to the gamebooks branch and push")
@@ -76,6 +85,8 @@ def main(argv: list[str] | None = None) -> int:
         return _actions(config, args)
     if args.cmd == "restore":
         return _restore(config)
+    if args.cmd == "watchdog":
+        return _watchdog(config, args)
     if args.cmd == "publish":
         return _publish(config)
     store = Store(config.data_dir)
@@ -136,6 +147,53 @@ def _actions(config, args) -> int:
         with open(summary, "a", encoding="utf-8") as handle:
             handle.write(f"## gbwatch\n\n- Outcome: `{outcome}`\n")
     return 0
+
+
+def _watchdog(config, args) -> int:
+    import tempfile
+
+    from gbwatch.persist import restore_data
+    from gbwatch.watchdog import discover_games, find_issues, load_manifests
+
+    now = utcnow()
+    since = None if args.days <= 0 else et_calendar(now) - timedelta(days=args.days - 1)
+    with tempfile.TemporaryDirectory(prefix="gbwatch-watchdog-") as tmp:
+        if args.data:
+            data_dir = Path(args.data).expanduser()
+        else:
+            data_dir = Path(tmp)
+            if not restore_data(_repo_root(), data_dir):
+                print("gamebooks branch not found", file=sys.stderr)
+                return 2
+        manifests = load_manifests(data_dir, since)
+    games = []
+    failed_days: list[str] = []
+    if not args.no_box_score:
+        client = make_client()
+        try:
+            games, failed_days = discover_games(client, now, max(args.days, 1), config.id_prefixes, config.game_filter)
+        except Exception as exc:
+            print(f"box score discovery failed: {type(exc).__name__}", file=sys.stderr)
+            return 2
+        finally:
+            client.close()
+        if len(failed_days) >= max(args.days, 1):
+            print("box score discovery failed for every date", file=sys.stderr)
+            return 2
+    issues = find_issues(manifests, games, now, timedelta(minutes=args.grace_minutes))
+    for issue in issues:
+        print(json.dumps(issue, separators=(",", ":")))
+    summary = {
+        "type": "summary",
+        "checked_utc": format_utc(now),
+        "manifests": len(manifests),
+        "box_score_games": len(games),
+        "box_score_failed_dates": failed_days,
+        "issues": len(issues),
+        "ok": not issues,
+    }
+    print(json.dumps(summary, separators=(",", ":")))
+    return 1 if issues else 0
 
 
 def _restore(config) -> int:
