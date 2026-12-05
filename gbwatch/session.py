@@ -234,11 +234,13 @@ def _watch_shift(
                 _log_idle(store, deadline, outcome)
                 break
             if not any(is_actionable(game, now) for game in needed):
+                _drain_ia(watcher)
                 delay = _wait_delay(needed, now, deadline, schedule_at)
                 sleep(delay)
             else:
                 watcher.tick(now)
                 watcher.wayback.drain(budget_seconds=2)
+                _drain_ia(watcher)
                 polled = True
                 now = clock.now()
                 settle_expired(store, now)
@@ -267,6 +269,7 @@ def _watch_shift(
             watcher.wayback.drain(budget_seconds=2)
         except Exception:
             log.warning("wayback drain failed")
+    _flush_ia(watcher, clock, sleep)
     finals = sum(any(v.kind == "final" for v in store.versions(g.game_id)) for g in store.all_games())
     log.info("actions outcome=%s finals=%s active=%s", outcome, finals, len(store.active_games()))
     return outcome
@@ -288,6 +291,30 @@ def _wait_delay(games: list[Game], now: datetime, deadline: datetime, schedule_a
         max(1.0, refresh_in),
     )
     return max(1.0, delay)
+
+
+def _drain_ia(watcher: Watcher) -> None:
+    try:
+        watcher.ia.drain()
+    except Exception:
+        log.warning("archive.org drain failed")
+
+
+def _flush_ia(watcher: Watcher, clock, sleep, *, rounds: int = 12) -> None:
+    """Finish archive.org uploads before the shift ends. Anything left resumes next shift."""
+    ia = watcher.ia
+    try:
+        if ia.enabled():
+            for _ in range(rounds):
+                ia.drain()
+                ia.flush(timedelta(seconds=10))
+                if not ia.pending():
+                    break
+                sleep(10)
+    except Exception:
+        log.warning("archive.org flush failed")
+    finally:
+        ia.close()
 
 
 def _flush_wayback(watcher: Watcher, clock, sleep, *, window: timedelta = timedelta(seconds=30)) -> None:

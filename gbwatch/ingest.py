@@ -28,6 +28,7 @@ def ingest_bytes(
     etag: str | None,
     size: int | None,
     wayback=None,
+    ia=None,
     wayback_url: str | None = None,
     parse_pdf=classify.parse_pdf,
     now: datetime | None = None,
@@ -89,6 +90,11 @@ def ingest_bytes(
             wayback.enqueue(version.id, url)
         except Exception:
             log.warning("wayback queue failed game=%s", game.game_id)
+    if ia is not None and source == "live" and kind == "final":
+        try:
+            ia.enqueue(version.id)
+        except Exception:
+            log.warning("archive.org queue failed game=%s", game.game_id)
     return "stored"
 
 

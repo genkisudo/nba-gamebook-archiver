@@ -9,7 +9,7 @@ import logging
 import os
 import re
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
@@ -17,9 +17,14 @@ from gbwatch.models import WaybackJob
 from gbwatch.store import Store, sha256_bytes
 from gbwatch.timeutil import format_utc, parse_utc
 
-# Network failures back off up to half an hour and stop after a day.
-MAX_BACKOFF_SECONDS = 30 * 60
-GIVE_UP_AFTER = timedelta(hours=24)
+# Retry a failed save after 2, 5, 10, then every 20 minutes. Save Page Now fetches
+# the live URL when the job runs, so a retry hours later archives a later book.
+# Stop after an hour; a job is never retried on a later day.
+RETRY_SECONDS = (120, 300, 600, 1200)
+GIVE_UP_AFTER = timedelta(hours=1)
+# A snapshot taken this long after our fetch that does not match was a retry
+# that caught a different file. It is flagged late_retry, not as a plain mismatch.
+LATE_SNAPSHOT_AFTER = timedelta(minutes=10)
 # A shift can call drain about once a second. Don't hit status that often.
 STATUS_POLL_INTERVAL = timedelta(seconds=15)
 
@@ -66,12 +71,22 @@ class Wayback:
             for job in self.store.wayback_ready(now, slots):
                 if time.monotonic() >= deadline:
                     return
+                if self._expired(job, "expired before submit"):
+                    continue
                 if not self._submit(job):
                     break
         for job in self.store.wayback_submitted_due(now):
             if time.monotonic() >= deadline:
                 return
             self._poll(job)
+
+    def _expired(self, job: WaybackJob, reason: str) -> bool:
+        created = parse_utc(job.created_utc) if job.created_utc else self.clock.now()
+        if self.clock.now() - created < GIVE_UP_AFTER:
+            return False
+        self.store.update_wayback_job(job.id, status="failed", last_error=reason)
+        log.warning("wayback gave up version=%s reason=%s", job.version_id, reason)
+        return True
 
     def _auth(self) -> dict:
         access = os.environ.get("IA_ACCESS") or ""
@@ -139,11 +154,7 @@ class Wayback:
         if state in {"pending", "processing"}:
             # _defer is the only other give-up check, and this path never calls it.
             # A job that stays pending would hold a max_concurrent slot forever.
-            created = parse_utc(job.created_utc) if job.created_utc else self.clock.now()
-            if self.clock.now() - created >= GIVE_UP_AFTER:
-                reason = f"status {state} >24h"
-                self.store.update_wayback_job(job.id, status="failed", last_error=reason)
-                log.warning("wayback gave up version=%s reason=%s", job.version_id, reason)
+            if self._expired(job, f"status {state} >1h"):
                 return
             nxt = self.clock.now() + STATUS_POLL_INTERVAL
             self.store.update_wayback_job(job.id, next_try_utc=format_utc(nxt))
@@ -183,11 +194,15 @@ class Wayback:
             return
         version = self.store.get_version(job.version_id)
         if sha256_bytes(response.content) != version.sha256:
+            late = _snapshot_lag(url, version.fetched_utc) >= LATE_SNAPSHOT_AFTER
             self.store.update_wayback_job(
-                job.id, status="failed", wayback_url=url, last_error="sha256 mismatch"
+                job.id,
+                status="late_retry" if late else "failed",
+                wayback_url=url,
+                last_error="late retry: snapshot differs from the stored book" if late else "sha256 mismatch",
             )
             self.store.set_wayback_mismatch_url(job.version_id, url)
-            log.warning("wayback snapshot mismatch version=%s", job.version_id)
+            log.warning("wayback snapshot mismatch version=%s late=%s", job.version_id, late)
             return
         self.store.update_wayback_job(job.id, status="done", wayback_url=url, last_error=None)
         self.store.set_wayback_url(job.version_id, url)
@@ -205,7 +220,7 @@ class Wayback:
             )
             log.warning("wayback gave up version=%s reason=%s", job.version_id, reason)
             return
-        delay = min(MAX_BACKOFF_SECONDS, 5 * (2 ** min(attempts - 1, 12)))
+        delay = RETRY_SECONDS[min(attempts - 1, len(RETRY_SECONDS) - 1)]
         next_try = self.clock.now() + timedelta(seconds=delay)
         self.store.update_wayback_job(
             job.id,
@@ -216,7 +231,7 @@ class Wayback:
         )
         if attempts == 1 and status == "pending":
             log.warning(
-                "wayback unreachable version=%s reason=%s; retrying for up to 24h",
+                "wayback unreachable version=%s reason=%s; retrying for up to 1h",
                 job.version_id,
                 reason,
             )
@@ -227,6 +242,15 @@ class Wayback:
                 reason,
             )
         # Never sleep here. next_try_utc is what the next drain honors, including 429.
+
+
+def _snapshot_lag(url: str, fetched_utc: str) -> timedelta:
+    """How long after our fetch the snapshot was taken. Zero when the URL has no timestamp."""
+    match = re.search(r"/web/(\d{14})", url)
+    if not match:
+        return timedelta(0)
+    taken = datetime.strptime(match.group(1), "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+    return taken - parse_utc(fetched_utc)
 
 
 _RAW_SNAPSHOT = re.compile(r"^(https://web\.archive\.org/web/)(\d+)(/.*)$")

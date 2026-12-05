@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 from gbwatch import classify
-from gbwatch.models import Game, Version, WaybackJob
+from gbwatch.models import Game, IAUpload, Version, WaybackJob
 from gbwatch.paths import relative_book_path, resolve_stored_path
 from gbwatch.store import Store
 from gbwatch.timeutil import format_utc, utcnow
@@ -45,7 +45,7 @@ This branch is data written by the GitHub Actions watcher. The application lives
 | `alerts.jsonl` | `first_final` and `late_first_capture` alerts |
 | `gbwatch.sqlite` | Resume state: games, versions, alerts, Wayback queue |
 
-`fetched_utc` is when the GET completed (UTC). `last_modified` and `etag` are the response headers from that GET. `pdf_created` is the PDF CreationDate from `pdfinfo -isodates`, stored in UTC. `late_capture` means the file arrived too late to prove it was the first post-game book. `wayback_url` is a verified snapshot of this stored file. A snapshot that does not hash to this file is recorded as `wayback_mismatch_url` instead. `wayback_status` is `pending`, `submitted`, `done`, `failed`, or `skipped` (Save Page Now was not attempted). `first_final` marks the first `kind=final` version for that game.
+`fetched_utc` is when the GET completed (UTC). `last_modified` and `etag` are the response headers from that GET. `pdf_created` is the PDF CreationDate from `pdfinfo -isodates`, stored in UTC. `late_capture` means the file arrived too late to prove it was the first post-game book. `wayback_url` is a verified snapshot of this stored file. A snapshot that does not hash to this file is recorded as `wayback_mismatch_url` instead. `wayback_status` is `pending`, `submitted`, `done`, `failed`, `late_retry` (a retry's snapshot was taken more than 10 minutes after our fetch and differs from it), or `skipped` (Save Page Now was not attempted). `ia_status` (`pending`, `uploaded`, `verified`, `failed`, `skipped`), `ia_item_url`, `ia_file_url`, and `ia_uploaded_utc` describe an archive.org copy of the exact stored bytes of the first final (item `nba-gamebooks-YYYYMMDD`, with a `.json` sidecar holding sha256, md5, `fetched_utc`, and `Last-Modified`). Proof, strongest first: a verified archive.org copy, a verified Wayback snapshot, then this branch's PDF. `first_final` marks the first `kind=final` version for that game.
 
 A shift that is still polling leaves games in `gbwatch.sqlite` with a state other than `DONE`. The next run restores this branch and continues.
 """
@@ -62,13 +62,14 @@ def write_manifests(store: Store) -> None:
         return
     games = {game.game_id: game for game in store.all_games()}
     jobs = {job.version_id: job for job in store.all_wayback_jobs()}
+    uploads = {upload.version_id: upload for upload in store.all_ia_uploads()}
     lines: list[str] = []
     grouped: dict[str, list[dict]] = {}
     for version in versions:
         game = games.get(version.game_id)
         if game is None:
             continue
-        record = version_record(store, game, version, jobs.get(version.id), versions)
+        record = version_record(store, game, version, jobs.get(version.id), versions, uploads.get(version.id))
         lines.append(json.dumps(record, separators=(",", ":")))
         grouped.setdefault(version.game_id, []).append(record)
     _write_if_changed(store.data_dir / "manifest.jsonl", "\n".join(lines) + "\n")
@@ -138,6 +139,7 @@ def version_record(
     version: Version,
     job: WaybackJob | None,
     versions: list[Version],
+    upload: IAUpload | None = None,
 ) -> dict:
     finals = [item for item in versions if item.game_id == version.game_id and item.kind == "final"]
     return {
@@ -156,6 +158,10 @@ def version_record(
         "wayback_url": version.wayback_url,
         "wayback_mismatch_url": version.wayback_mismatch_url,
         "wayback_status": job.status if job is not None else "skipped",
+        "ia_status": upload.status if upload is not None else "skipped",
+        "ia_item_url": upload.ia_item_url if upload is not None else None,
+        "ia_file_url": upload.ia_file_url if upload is not None else None,
+        "ia_uploaded_utc": upload.uploaded_utc if upload is not None else None,
         "late_capture": bool(version.late_capture),
         "first_final": bool(finals) and finals[0].id == version.id,
         "path": relative_book_path(store.data_dir, version.path),

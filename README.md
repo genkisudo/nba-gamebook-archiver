@@ -16,6 +16,16 @@ The book URL is overwritten in place:
 
 The PDFs are on the [`gamebooks`](https://github.com/genkisudo/nba-gamebook-archiver/tree/gamebooks) branch, under `YYYYMMDD/AWAYHOME/` (Eastern slate date and away/home abbreviations). That folder has the PDF, a `manifest.json`, and a `stats.json` with the parsed box score. The branch root `manifest.jsonl` lists every stored version.
 
+### Proof hierarchy
+
+For the first `final` book of each game, strongest evidence first:
+
+1. **`ia_file_url`, `ia_status: verified`**: gbwatch uploaded the exact bytes it fetched to archive.org (item `nba-gamebooks-YYYYMMDD`, file `YYYYMMDD_AWAYHOME_book_<sha8>.pdf`, plus a `.json` sidecar with `sha256`, `md5`, `fetched_utc`, `Last-Modified`, `etag`, and the source URL). It checks archive.org's public metadata for the same size and md5 before calling the copy verified, and the item's own upload time is independent of this repository.
+2. **`wayback_url`**: Save Page Now fetched the live book URL and the snapshot hashes to our file. `wayback_mismatch_url` / `late_retry` mean it did not, so it proves nothing about our file.
+3. **The PDF on the `gamebooks` branch** with `fetched_utc` and `Last-Modified`. `late_capture: true` weakens this: the fetch came long after the game ended, so it may not be the first book.
+
+Uploads run on a worker thread and never delay a poll. Each attempt lists the item's metadata first, so a retry never uploads a file that is already there. They need the same `IA_ACCESS` / `IA_SECRET` as Save Page Now and are skipped without them. A shift waits up to about two minutes at the end for in-flight uploads; whatever is left resumes in the next shift. To upload books that were stored before this existed, restore the branch and run `gbwatch ia-upload --date YYYYMMDD` (or `--game AWAYHOME`); publish afterwards so the manifests record it. `gbwatch watchdog` reports `ia_copy_missing` when a first final is over an hour old and still not verified.
+
 ## Setup
 
 ```bash
@@ -94,7 +104,7 @@ gamebooks
     └── YYYYMMDDTHHMMSSZ_<sha8>.pdf
 ```
 
-`fetched_utc` is when the GET completed, in UTC. `last_modified` and `etag` are that response's headers. `pdf_created` is CreationDate from `pdfinfo -isodates`, stored in UTC. `late_capture: true` means the file arrived too late to prove it was the first post-game book. `wayback_url` is a verified Wayback snapshot of this stored file. A snapshot of the same book URL that does not hash to this file is recorded as `wayback_mismatch_url` instead (the NBA overwrites the live URL). `wayback_status` is `pending`, `submitted`, `done`, `failed`, or `skipped`. `first_final` marks the first `kind=final` row. Paths in the branch are relative to the branch root.
+`fetched_utc` is when the GET completed, in UTC. `last_modified` and `etag` are that response's headers. `pdf_created` is CreationDate from `pdfinfo -isodates`, stored in UTC. `late_capture: true` means the file arrived too late to prove it was the first post-game book. `wayback_url` is a verified Wayback snapshot of this stored file. A snapshot of the same book URL that does not hash to this file is recorded as `wayback_mismatch_url` instead (the NBA overwrites the live URL). `wayback_status` is `pending`, `submitted`, `done`, `failed`, `late_retry` (a retry's snapshot was taken more than 10 minutes after our fetch and differs from it), or `skipped`. Save Page Now is retried after 2, 5, 10, then every 20 minutes, for at most one hour, and never on a later day. `ia_status` is `pending`, `uploaded`, `verified`, `failed`, or `skipped`; `ia_item_url`, `ia_file_url`, and `ia_uploaded_utc` describe the archive.org copy (see below). `first_final` marks the first `kind=final` row. Paths in the branch are relative to the branch root.
 
 A game that is still being polled is not `DONE` in `gbwatch.sqlite`. The next shift continues it. Opening SQLite without a real change does not produce an empty commit.
 
@@ -126,6 +136,7 @@ gbwatch diff 0022600258          # manual stat compare of stored finals
 gbwatch alerts --since 0
 gbwatch ack 1
 gbwatch summary 2026-11-18
+gbwatch ia-upload --date 20261204   # upload stored first finals to archive.org
 gbwatch watchdog                 # JSON lines for games with no first final book; exit 1 if any
 gbwatch import --game WASTOR --date 20261118 --fetched-utc 2026-11-19T03:09:00Z \
   --source otb --text capture.txt --note "resolver artifact"

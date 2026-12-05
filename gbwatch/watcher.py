@@ -20,6 +20,7 @@ from gbwatch.schedule import BOX_URL, is_final_status, parse_box_score
 from gbwatch.paths import resolve_stored_path
 from gbwatch.store import Store, sha256_bytes
 from gbwatch.timeutil import format_utc
+from gbwatch.ia_upload import IAUploader
 from gbwatch.wayback import Wayback
 
 log = logging.getLogger("gbwatch.watcher")
@@ -206,6 +207,7 @@ class Watcher:
         self.sleeper = sleeper or (lambda _seconds: None)
         self.parse_pdf = parse_pdf
         self.wayback = Wayback(store, client, clock, sleeper=self.sleeper)
+        self.ia = IAUploader(store, client, clock)
         self._fail: dict[tuple[str, str], int] = {}
 
     def tick(self, now: datetime | None = None) -> None:
@@ -434,6 +436,7 @@ class Watcher:
             etag=headers.get("etag"),
             size=size,
             wayback=self.wayback,
+            ia=self.ia,
             parse_pdf=self.parse_pdf,
             now=fetched_at,
         )
@@ -466,6 +469,7 @@ class Watcher:
             record_final_alert(self.store, game, self.store.get_version(existing.id), fetched_at)
             if self.wayback.enabled():
                 self.wayback.enqueue(existing.id, game.book_url)
+            self.ia.enqueue(existing.id)
             game.state = "DONE"
             return
         if existing.kind == "final":

@@ -163,30 +163,55 @@ def test_network_retries_back_off_and_log_once(tmp_path, monkeypatch, caplog):
     wayback.drain()
     first = store.wayback_by_status("pending")[0]
     assert first.attempts == 1
-    assert first.next_try_utc == "2026-11-19T03:00:05Z"
+    assert first.next_try_utc == "2026-11-19T03:02:00Z"
     warnings = [rec for rec in caplog.records if rec.levelname == "WARNING"]
     assert len(warnings) == 1
 
-    delay = 5
-    for _ in range(12):
+    gaps = []
+    delay = 120
+    for _ in range(4):
         clock.now_at = clock.now_at + __import__("datetime").timedelta(seconds=delay)
         wayback.drain()
         pending = store.wayback_by_status("pending")
-        assert pending, "gave up before 24h"
-        gap = (
+        assert pending, "gave up before an hour"
+        delay = (
             __import__("datetime").datetime.fromisoformat(pending[0].next_try_utc.replace("Z", "+00:00"))
             - clock.now_at
         ).total_seconds()
-        delay = gap
-        assert delay <= 30 * 60
-    assert store.wayback_by_status("pending")[0].attempts > 1
-    assert delay == 30 * 60
+        gaps.append(delay)
+    assert gaps == [300, 600, 1200, 1200]
     assert len([rec for rec in caplog.records if rec.levelname == "WARNING"]) == 1
 
-    clock.now_at = datetime(2026, 11, 20, 3, 0, 1, tzinfo=timezone.utc)
+    clock.now_at = datetime(2026, 11, 19, 4, 0, 1, tzinfo=timezone.utc)
     wayback.drain()
-    assert len(store.wayback_by_status("failed")) == 1
+    failed = store.wayback_by_status("failed")
+    assert len(failed) == 1 and failed[0].last_error == "expired before submit"
     assert store.wayback_by_status("pending") == []
+
+
+def test_job_older_than_an_hour_is_never_submitted_the_next_day(tmp_path, monkeypatch):
+    monkeypatch.setenv("IA_ACCESS", ACCESS)
+    monkeypatch.setenv("IA_SECRET", SECRET)
+    posts = []
+    store = Store(tmp_path)
+    game = _game()
+    store.save_game(game)
+    version = store.insert_version(
+        game_id=game.game_id, url=game.book_url, fetched_utc="2026-11-19T03:11:41Z",
+        sha256="abc", kind="final", path="/tmp/x.pdf", source="live",
+    )
+    clock = Clock()
+    wayback = Wayback(
+        store,
+        httpx.Client(transport=httpx.MockTransport(lambda r: posts.append(r) or httpx.Response(200, json={}))),
+        clock,
+        sleeper=lambda _s: None,
+    )
+    wayback.enqueue(version.id, game.book_url)
+    clock.now_at = datetime(2026, 11, 20, 3, 0, tzinfo=timezone.utc)
+    wayback.drain()
+    assert posts == []
+    assert store.wayback_by_status("failed")[0].last_error == "expired before submit"
 
 
 def test_concurrent_cap(tmp_path, monkeypatch):
@@ -227,7 +252,7 @@ def test_concurrent_cap(tmp_path, monkeypatch):
     assert len(store.wayback_by_status("pending")) == 2
 
 
-def test_pending_status_expires_after_a_day_and_frees_the_slot(tmp_path, monkeypatch, caplog):
+def test_pending_status_expires_after_an_hour_and_frees_the_slot(tmp_path, monkeypatch, caplog):
     """A Save Page Now job that stays pending must not hold a slot forever."""
     monkeypatch.setenv("IA_ACCESS", ACCESS)
     monkeypatch.setenv("IA_SECRET", SECRET)
@@ -262,11 +287,11 @@ def test_pending_status_expires_after_a_day_and_frees_the_slot(tmp_path, monkeyp
     wayback.drain()
     assert len(store.wayback_by_status("submitted")) == 1
 
-    clock.now_at = clock.now_at + __import__("datetime").timedelta(hours=25)
+    clock.now_at = clock.now_at + __import__("datetime").timedelta(minutes=61)
     wayback.drain()
     failed = store.wayback_by_status("failed")
     assert len(failed) == 1
-    assert failed[0].last_error == "status pending >24h"
+    assert failed[0].last_error == "status pending >1h"
     assert store.wayback_by_status("submitted") == []
     assert len([rec for rec in caplog.records if rec.levelname == "WARNING"]) == 1
     assert SECRET not in caplog.text
@@ -388,7 +413,7 @@ def test_wayback_download_failure_retries_without_a_new_save(tmp_path, monkeypat
     assert stored.wayback_mismatch_url is None
     job = store.wayback_by_status("submitted")[0]
     assert job.version_id == version.id
-    assert job.next_try_utc == "2026-11-19T03:00:05Z"
+    assert job.next_try_utc == "2026-11-19T03:02:00Z"
     assert posts["n"] == 1
     # Still inside the backoff, so drain must not start another Save Page Now.
     wayback.drain()
@@ -446,3 +471,29 @@ def test_missing_credentials_skip_the_request(tmp_path, monkeypatch):
     wayback.enqueue(1, "https://statsdmz.nba.com/pdfs/20261118/20261118_MEMCLE_book.pdf")
     wayback.drain()
     assert os.environ.get("IA_SECRET") is None
+
+
+def test_snapshot_taken_long_after_the_fetch_that_differs_is_flagged_late_retry(tmp_path, monkeypatch):
+    monkeypatch.setenv("IA_ACCESS", ACCESS)
+    monkeypatch.setenv("IA_SECRET", SECRET)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "POST":
+            return httpx.Response(200, json={"job_id": "late"})
+        if "id_/" in str(request.url):
+            return httpx.Response(200, content=b"%PDF a later revision")
+        return httpx.Response(
+            200,
+            json={
+                "status": "success",
+                "timestamp": "20261119034500",
+                "original_url": "https://statsdmz.nba.com/pdfs/20261118/20261118_MEMCLE_book.pdf",
+            },
+        )
+
+    store, _game_row, version, wayback = _queued(tmp_path, handler, sha256_bytes(ARCHIVED))
+    wayback.drain()
+    job = store.all_wayback_jobs()[0]
+    assert job.status == "late_retry"
+    assert store.get_version(version.id).wayback_url is None
+    assert store.get_version(version.id).wayback_mismatch_url.startswith("https://web.archive.org/web/20261119034500/")

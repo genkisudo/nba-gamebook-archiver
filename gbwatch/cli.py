@@ -46,6 +46,14 @@ def main(argv: list[str] | None = None) -> int:
     dog.add_argument("--grace-minutes", type=int, default=30, help="minutes after Final before a missing book is flagged")
     dog.add_argument("--no-box-score", action="store_true", help="manifest-only check, no NBA.com requests")
 
+    upload = sub.add_parser(
+        "ia-upload",
+        help="upload stored first-final books that are not on archive.org yet (needs IA_ACCESS / IA_SECRET)",
+    )
+    upload.add_argument("--date", default=None, help="only this ET date, YYYYMMDD or YYYY-MM-DD")
+    upload.add_argument("--game", default=None, help="only this AWAYHOME, for example SASDAL")
+    upload.add_argument("--wait-seconds", type=int, default=300, help="how long to wait for archive.org to list the files")
+
     sub.add_parser("restore", help="copy the gamebooks branch into DATA_DIR")
     sub.add_parser("publish", help="commit DATA_DIR to the gamebooks branch and push")
 
@@ -115,9 +123,65 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.cmd == "import":
             return _import(store, args)
+        if args.cmd == "ia-upload":
+            return _ia_upload(store, args)
     finally:
         store.close()
     return 2
+
+
+def _ia_upload(store: Store, args) -> int:
+    import time
+
+    from gbwatch.ia_upload import IAUploader
+    from gbwatch.persist import write_manifests
+
+    clock = SystemClock()
+    client = make_client()
+    uploader = IAUploader(store, client, clock)
+    try:
+        if not uploader.enabled():
+            print("IA_ACCESS and IA_SECRET are not set", file=sys.stderr)
+            return 2
+        day = args.date.replace("-", "") if args.date else None
+        queued = {upload.version_id for upload in store.all_ia_uploads()}
+        for game in store.all_games():
+            if day and game.date_et.replace("-", "") != day:
+                continue
+            if args.game and f"{game.away}{game.home}" != args.game.upper():
+                continue
+            first = next((v for v in store.versions(game.game_id) if v.kind == "final"), None)
+            if first is not None and first.id not in queued:
+                uploader.enqueue(first.id)
+        end = time.monotonic() + max(args.wait_seconds, 0)
+        while uploader.pending() and time.monotonic() < end:
+            uploader.drain()
+            uploader.flush(timedelta(seconds=10))
+            time.sleep(2)
+        write_manifests(store)
+        bad = 0
+        for upload in store.all_ia_uploads():
+            if day and upload.item != f"nba-gamebooks-{day}":
+                continue
+            if args.game and f"_{args.game.upper()}_" not in upload.filename:
+                continue
+            bad += upload.status != "verified"
+            print(
+                json.dumps(
+                    {
+                        "item": upload.item,
+                        "file": upload.filename,
+                        "status": upload.status,
+                        "ia_file_url": upload.ia_file_url,
+                        "last_error": upload.last_error,
+                    },
+                    separators=(",", ":"),
+                )
+            )
+        return 1 if bad else 0
+    finally:
+        uploader.close()
+        client.close()
 
 
 def _actions(config, args) -> int:

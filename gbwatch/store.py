@@ -9,7 +9,7 @@ from dataclasses import fields
 from datetime import datetime, timezone
 from pathlib import Path
 
-from gbwatch.models import Game, Version, WaybackJob
+from gbwatch.models import Game, IAUpload, Version, WaybackJob
 from gbwatch.timeutil import format_utc, parse_utc, stamp
 
 SCHEMA = """
@@ -73,6 +73,21 @@ CREATE TABLE IF NOT EXISTS wayback_jobs (
     attempts INTEGER NOT NULL DEFAULT 0,
     next_try_utc TEXT,
     wayback_url TEXT,
+    last_error TEXT,
+    created_utc TEXT
+);
+
+CREATE TABLE IF NOT EXISTS ia_uploads (
+    id INTEGER PRIMARY KEY,
+    version_id INTEGER NOT NULL UNIQUE,
+    item TEXT NOT NULL,
+    filename TEXT NOT NULL,
+    status TEXT NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    next_try_utc TEXT,
+    ia_item_url TEXT,
+    ia_file_url TEXT,
+    uploaded_utc TEXT,
     last_error TEXT,
     created_utc TEXT
 );
@@ -287,6 +302,36 @@ class Store:
         columns = ", ".join(f"{key} = ?" for key in fields)
         self._exec(f"UPDATE wayback_jobs SET {columns} WHERE id = ?", (*fields.values(), row_id))
 
+    # --- archive.org uploads --------------------------------------------
+
+    def enqueue_ia(self, version_id: int, item: str, filename: str, created_at: datetime | None = None) -> bool:
+        """Queue one upload per version. False when it is already queued or done."""
+        cur = self._exec(
+            "INSERT OR IGNORE INTO ia_uploads (version_id, item, filename, status, attempts, created_utc)"
+            " VALUES (?, ?, ?, 'pending', 0, ?)",
+            (version_id, item, filename, format_utc(created_at or datetime.now(timezone.utc))),
+        )
+        return cur.rowcount > 0
+
+    def ia_work(self, now: datetime, limit: int) -> list[IAUpload]:
+        """Uploads to try now: pending, or uploaded and waiting to be seen on archive.org."""
+        return self._all(
+            _ia,
+            "SELECT * FROM ia_uploads WHERE status IN ('pending', 'uploaded')"
+            " AND (next_try_utc IS NULL OR next_try_utc <= ?) ORDER BY id LIMIT ?",
+            (format_utc(now), limit),
+        )
+
+    def ia_open(self) -> list[IAUpload]:
+        return self._all(_ia, "SELECT * FROM ia_uploads WHERE status IN ('pending', 'uploaded') ORDER BY id")
+
+    def all_ia_uploads(self) -> list[IAUpload]:
+        return self._all(_ia, "SELECT * FROM ia_uploads ORDER BY id")
+
+    def update_ia(self, row_id: int, **fields) -> None:
+        columns = ", ".join(f"{key} = ?" for key in fields)
+        self._exec(f"UPDATE ia_uploads SET {columns} WHERE id = ?", (*fields.values(), row_id))
+
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -318,3 +363,7 @@ def _version(row: sqlite3.Row) -> Version:
 
 def _job(row: sqlite3.Row) -> WaybackJob:
     return WaybackJob(**{f.name: row[f.name] for f in fields(WaybackJob)})
+
+
+def _ia(row: sqlite3.Row) -> IAUpload:
+    return IAUpload(**{f.name: row[f.name] for f in fields(IAUpload)})

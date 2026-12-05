@@ -80,3 +80,21 @@ class WaybackJob:
     wayback_url: str | None
     last_error: str | None
     created_utc: str | None = None
+
+
+@dataclass
+class IAUpload:
+    """One first-final book copied to archive.org. `version_id` is unique."""
+
+    id: int
+    version_id: int
+    item: str
+    filename: str
+    status: str
+    attempts: int
+    next_try_utc: str | None
+    ia_item_url: str | None
+    ia_file_url: str | None
+    uploaded_utc: str | None
+    last_error: str | None
+    created_utc: str | None = None

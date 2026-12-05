@@ -110,3 +110,18 @@ def test_games_before_the_first_archived_day_are_not_misses():
     early = _game("0")
     early.date_et = "2026-11-01"
     assert find_issues([_manifest("1", ["final"])], [early], NOW) == []
+
+
+def _with_ia(status, fetched="2026-12-06T03:00:00Z"):
+    manifest = _manifest("1", ["final"])
+    manifest["versions"] = [{"kind": "final", "first_final": True, "fetched_utc": fetched, "ia_status": status}]
+    return manifest
+
+
+def test_unverified_archive_org_copy_is_flagged_after_an_hour():
+    issues = find_issues([_with_ia("pending")], [], NOW)
+    assert [(i["type"], i["ia_status"], i["minutes_since_fetch"]) for i in issues] == [("ia_copy_missing", "pending", 180)]
+    assert find_issues([_with_ia("pending", "2026-12-06T05:30:00Z")], [], NOW) == []
+    assert find_issues([_with_ia("verified")], [], NOW) == []
+    assert find_issues([_with_ia("skipped")], [], NOW) == []
+    assert find_issues([_manifest("1", ["final"])], [], NOW) == []

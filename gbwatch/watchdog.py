@@ -6,6 +6,9 @@ NBA.com box score, and prints one JSON object per problem:
 - final_without_book: the box score says Final, the grace period has passed,
   and no `final` book is stored.
 - done_without_final: the game is DONE in its manifest and has no `final` book.
+- ia_copy_missing: the first final was fetched more than an hour ago and its
+  archive.org copy is still not `verified` (manifests written before uploads
+  existed have no `ia_status` and are ignored).
 """
 
 from __future__ import annotations
@@ -20,12 +23,13 @@ import httpx
 from gbwatch.models import Game
 from gbwatch.polymarket import fetch_events, select_games
 from gbwatch.schedule import get_games, is_final_status
-from gbwatch.timeutil import et_calendar, format_utc
+from gbwatch.timeutil import et_calendar, format_utc, parse_utc
 
 log = logging.getLogger("gbwatch.watchdog")
 
 DEFAULT_GRACE_MINUTES = 30
 DEFAULT_DAYS = 3
+IA_GRACE = timedelta(hours=1)
 _FALLBACK_GAME_LENGTH = timedelta(hours=2, minutes=30)
 
 
@@ -97,6 +101,24 @@ def find_issues(
                 "date_et": manifest.get("date_et"),
                 "versions": len(manifest.get("versions", [])),
                 "book_url": manifest.get("book_url"),
+            }
+        )
+    for manifest in manifests:
+        first = next((v for v in manifest.get("versions", []) if v.get("first_final")), None)
+        status = first.get("ia_status") if first else None
+        if first is None or status in (None, "skipped", "verified") or not first.get("fetched_utc"):
+            continue
+        age = now - parse_utc(first["fetched_utc"])
+        if age < IA_GRACE:
+            continue
+        issues.append(
+            {
+                "type": "ia_copy_missing",
+                "game_id": manifest["game_id"],
+                "matchup": f"{manifest.get('away')}@{manifest.get('home')}",
+                "date_et": manifest.get("date_et"),
+                "ia_status": status,
+                "minutes_since_fetch": int(age.total_seconds() // 60),
             }
         )
     return issues
