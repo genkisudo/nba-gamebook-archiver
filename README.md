@@ -77,6 +77,10 @@ Dispatching every 30 minutes from 15:00 to 10:00 UTC is enough. The concurrency 
 
 `gbwatch watchdog` checks the published data without SQLite. It prints one JSON line per problem (`final_without_book`: the box score says Final and no `final` book is stored after `--grace-minutes`, default 30; `done_without_final`: the game is DONE with no `final` book) and a `summary` line, and exits 1 when it found any (2 when it could not check). It fetches the `gamebooks` branch from `origin` unless you pass `--data DIR`; `--days N` limits the check to the last N ET dates (default 3) and `--no-box-score` skips the NBA.com requests.
 
+### Publishing during a shift
+
+A shift runs up to five hours, but readers (and `gbwatch watchdog`) only see the `gamebooks` branch. So `gbwatch actions` also publishes mid-shift: about a minute after a new book, alert, Wayback status, or archive.org status appears (changes inside that minute are batched), it writes the manifests, snapshots the data directory, and runs the same `publish_data` as the Publish step on a worker thread. A slow or failed push never delays a poll: it is logged, retried after two minutes, and the Publish step at the end of the shift still publishes everything. Pushes are plain fast-forwards (a non-fast-forward is fetched and rebased, never forced), and the concurrency group means one shift writes the branch at a time. It uses the checkout credentials already in the Watch step (`persist-credentials: true`, `contents: write`), only runs after `gbwatch restore`, and is turned off with `GBWATCH_LIVE_PUBLISH=0`. `gbwatch watchdog` keeps its 30-minute grace and prints `branch_commit_utc` in its summary, so a stale branch is visible.
+
 ### What a night costs
 
 This repository is public, so GitHub-hosted Actions minutes are free. The figures are wall-clock time, not a bill.

@@ -302,6 +302,24 @@ class Store:
         columns = ", ".join(f"{key} = ?" for key in fields)
         self._exec(f"UPDATE wayback_jobs SET {columns} WHERE id = ?", (*fields.values(), row_id))
 
+    def progress_fingerprint(self) -> tuple:
+        """Changes whenever something a reader of the published branch would see changes."""
+
+        def one(sql: str) -> tuple:
+            return tuple(self.conn.execute(sql).fetchone())
+
+        def many(sql: str) -> tuple:
+            return tuple(tuple(row) for row in self.conn.execute(sql).fetchall())
+
+        return (
+            one("SELECT COUNT(*), COALESCE(MAX(id), 0) FROM versions"),
+            one("SELECT COUNT(*) FROM games WHERE state = 'DONE'"),
+            one("SELECT COUNT(*) FROM alerts"),
+            many("SELECT status, COUNT(*) FROM wayback_jobs GROUP BY status ORDER BY status"),
+            many("SELECT status, COUNT(*) FROM ia_uploads GROUP BY status ORDER BY status"),
+            one("SELECT COUNT(*) FROM versions WHERE wayback_url IS NOT NULL OR wayback_mismatch_url IS NOT NULL"),
+        )
+
     # --- archive.org uploads --------------------------------------------
 
     def enqueue_ia(self, version_id: int, item: str, filename: str, created_at: datetime | None = None) -> bool:

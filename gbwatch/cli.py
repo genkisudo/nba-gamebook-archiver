@@ -202,7 +202,12 @@ def _actions(config, args) -> int:
     if mode not in {"watch", "backfill"}:
         print("mode must be watch or backfill", file=sys.stderr)
         return 2
-    outcome = run_session(config, slate_date=slate, mode=mode)
+    publisher = None
+    if mode == "watch":
+        from gbwatch.livepublish import LivePublisher
+
+        publisher = LivePublisher.for_data_dir(_repo_root(), config.data_dir)
+    outcome = run_session(config, slate_date=slate, mode=mode, publisher=publisher)
     if outcome == "error":
         return 2
     print(f"gbwatch actions: {outcome}")
@@ -220,6 +225,7 @@ def _watchdog(config, args) -> int:
     from gbwatch.watchdog import discover_games, find_issues, load_manifests
 
     now = utcnow()
+    branch_commit = None
     since = None if args.days <= 0 else et_calendar(now) - timedelta(days=args.days - 1)
     with tempfile.TemporaryDirectory(prefix="gbwatch-watchdog-") as tmp:
         if args.data:
@@ -229,6 +235,7 @@ def _watchdog(config, args) -> int:
             if not restore_data(_repo_root(), data_dir):
                 print("gamebooks branch not found", file=sys.stderr)
                 return 2
+            branch_commit = _branch_commit_utc(_repo_root())
         manifests = load_manifests(data_dir, since)
     games = []
     failed_days: list[str] = []
@@ -253,11 +260,24 @@ def _watchdog(config, args) -> int:
         "manifests": len(manifests),
         "box_score_games": len(games),
         "box_score_failed_dates": failed_days,
+        "branch_commit_utc": branch_commit,
         "issues": len(issues),
         "ok": not issues,
     }
     print(json.dumps(summary, separators=(",", ":")))
     return 1 if issues else 0
+
+
+def _branch_commit_utc(repo: Path) -> str | None:
+    """When the gamebooks branch was last published, so a stale branch is visible in the summary."""
+    proc = subprocess.run(
+        ["git", "-C", str(repo), "log", "-1", "--format=%cI", "refs/remotes/origin/gamebooks"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    text = proc.stdout.strip()
+    return format_utc(parse_utc(text)) if proc.returncode == 0 and text else None
 
 
 def _restore(config) -> int:

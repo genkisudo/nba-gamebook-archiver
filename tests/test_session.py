@@ -446,3 +446,35 @@ def _duration(start: int, required_start: int, required_end: int, budget: int) -
     if required_end <= start + budget:
         return max(2, required_end - start)
     return budget
+
+
+def test_session_polls_the_live_publisher_each_loop(tmp_path, monkeypatch):
+    monkeypatch.delenv("IA_ACCESS", raising=False)
+    monkeypatch.delenv("IA_SECRET", raising=False)
+    now = datetime(2026, 11, 20, 18, 0, tzinfo=timezone.utc)
+    store = Store(tmp_path)
+    store.save_game(_game(tip_utc=now + timedelta(minutes=40), state="SCHEDULED"))
+    store.close()
+    clock = Clock(now)
+
+    class Publisher:
+        polls = 0
+        closed = False
+
+        def poll(self, _store, _now):
+            self.polls += 1
+
+        def close(self):
+            self.closed = True
+
+    publisher = Publisher()
+    run_session(
+        Config(data_dir=tmp_path, game_filter="all"),
+        client=httpx.Client(transport=httpx.MockTransport(_offline)),
+        clock=clock,
+        sleep=lambda seconds: clock.advance(seconds),
+        deadline=now + timedelta(hours=3),
+        max_ticks=3,
+        publisher=publisher,
+    )
+    assert publisher.polls >= 3 and publisher.closed
