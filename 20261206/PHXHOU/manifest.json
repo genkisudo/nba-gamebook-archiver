@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601205",
+      "date_et": "2026-12-06",
+      "away": "PHX",
+      "home": "HOU",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261206/20261206_PHXHOU_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-06T22:30:07Z",
+      "last_modified": "Sun, 06 Dec 2026 22:29:44 GMT",
+      "etag": "W/\"5c18cc4ad185dd1:0\"",
+      "pdf_created": null,
+      "sha256": "9a4410c5928280adf1d788e2fde6865e352d01f489a8d04b3cb29ddfdfdf24db",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
