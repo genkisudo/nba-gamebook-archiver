@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601206",
+      "date_et": "2026-12-06",
+      "away": "MIL",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261206/20261206_MILUTA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-07T00:14:14Z",
+      "last_modified": "Mon, 07 Dec 2026 00:13:57 GMT",
+      "etag": "W/\"d64d1cdadf85dd1:0\"",
+      "pdf_created": null,
+      "sha256": "a8dc040d9ba866acce17e138a25da66f8e86d54c818d6b030e2afc851f7f9925",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
