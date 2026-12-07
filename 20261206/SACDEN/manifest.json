@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601211",
+      "date_et": "2026-12-06",
+      "away": "SAC",
+      "home": "DEN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261206/20261206_SACDEN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-07T03:57:06Z",
+      "last_modified": "Mon, 07 Dec 2026 03:56:23 GMT",
+      "etag": "W/\"1da044edfe85dd1:0\"",
+      "pdf_created": null,
+      "sha256": "72ff140b1d90cba86b8a4e866876bbbe8b1fd47766b39d6358d0d9e89f689407",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
