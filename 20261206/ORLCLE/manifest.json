@@ -4,7 +4,7 @@
   "away": "ORL",
   "home": "CLE",
   "book_url": "https://statsdmz.nba.com/pdfs/20261206/20261206_ORLCLE_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022601207",
@@ -341,6 +341,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601207",
+      "date_et": "2026-12-06",
+      "away": "ORL",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261206/20261206_ORLCLE_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-07T01:31:14Z",
+      "last_modified": "Mon, 07 Dec 2026 01:30:28 GMT",
+      "etag": "W/\"836fcb8aea85dd1:0\"",
+      "pdf_created": "2026-12-07T01:30:28Z",
+      "sha256": "7b722bb1c23d4353376c48a0a7201c0a0d4af2c86d9a7e6efbf810bd60c760f7",
+      "wayback_url": "https://web.archive.org/web/20261207013229/https://statsdmz.nba.com/pdfs/20261206/20261206_ORLCLE_book.pdf?t=1796607074524",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-07T01:31:45Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261206/ORLCLE/20261207T013114Z_7b722bb1.pdf"
     }
   ]
 }
