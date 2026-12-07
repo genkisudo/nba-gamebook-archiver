@@ -29,6 +29,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601209",
+      "date_et": "2026-12-06",
+      "away": "LAC",
+      "home": "MIN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261206/20261206_LACMIN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-07T01:49:06Z",
+      "last_modified": "Mon, 07 Dec 2026 01:48:18 GMT",
+      "etag": "\"a084708ed85dd1:0\"",
+      "pdf_created": null,
+      "sha256": "04351e20652675e4fc359fa31f748ac66d1c35d109ef888cc682f43c989a138e",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
