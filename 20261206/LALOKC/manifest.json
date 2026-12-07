@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601210",
+      "date_et": "2026-12-06",
+      "away": "LAL",
+      "home": "OKC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261206/20261206_LALOKC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-07T02:16:06Z",
+      "last_modified": "Mon, 07 Dec 2026 02:15:52 GMT",
+      "etag": "W/\"583e22e2f085dd1:0\"",
+      "pdf_created": null,
+      "sha256": "5d5e6e3310f45f0add0edf033a53bf81457ae057f86f0205d94125438b17a236",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
