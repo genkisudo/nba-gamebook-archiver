@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601215",
+      "date_et": "2026-12-07",
+      "away": "GSW",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_GSWNOP_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-08T03:04:02Z",
+      "last_modified": "Tue, 08 Dec 2026 03:03:27 GMT",
+      "etag": "\"8b1f4cb2c086dd1:0\"",
+      "pdf_created": null,
+      "sha256": "4fa4a22c966fc37ae44c4d7958464c9c683b561f05557b1c243a4c783fa55c2b",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
