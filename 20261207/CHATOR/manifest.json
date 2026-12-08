@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601213",
+      "date_et": "2026-12-07",
+      "away": "CHA",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_CHATOR_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-08T02:31:01Z",
+      "last_modified": "Tue, 08 Dec 2026 02:31:20 GMT",
+      "etag": "\"dd62436bc86dd1:0\"",
+      "pdf_created": null,
+      "sha256": "1f005d81a66db151d4698ac93e913c56a59f2cb2ec6616b30d375822421f78c2",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
