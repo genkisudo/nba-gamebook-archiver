@@ -1,0 +1,34 @@
+{
+  "game_id": "0022601212",
+  "date_et": "2026-12-07",
+  "away": "MIA",
+  "home": "IND",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_MIAIND_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022601212",
+      "date_et": "2026-12-07",
+      "away": "MIA",
+      "home": "IND",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_MIAIND_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-08T01:45:01Z",
+      "last_modified": "Tue, 08 Dec 2026 01:44:11 GMT",
+      "etag": "\"e3d87f9fb586dd1:0\"",
+      "pdf_created": null,
+      "sha256": "4eed393a81196fbb1b29cf63c00f8e14937102c5a444cb22f6e55d9016587c14",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
