@@ -4,7 +4,7 @@
   "away": "BKN",
   "home": "CHI",
   "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_BKNCHI_book.pdf",
-  "state": "FINAL_SEEN",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022601214",
@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601214",
+      "date_et": "2026-12-07",
+      "away": "BKN",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_BKNCHI_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-08T03:24:33Z",
+      "last_modified": "Tue, 08 Dec 2026 03:24:07 GMT",
+      "etag": "W/\"be583795c386dd1:0\"",
+      "pdf_created": "2026-12-08T03:24:07Z",
+      "sha256": "79d9897ce94f84acaf29e9ce3ed2653ff7d2ba380550ce39efc75ca9a725352e",
+      "wayback_url": "https://web.archive.org/web/20261208032446/https://statsdmz.nba.com/pdfs/20261207/20261207_BKNCHI_book.pdf?t=1796700273453",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-08T03:25:05Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261207/BKNCHI/20261208T032433Z_79d9897c.pdf"
     }
   ]
 }
