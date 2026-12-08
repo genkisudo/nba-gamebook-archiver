@@ -4,7 +4,7 @@
   "away": "MIA",
   "home": "IND",
   "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_MIAIND_book.pdf",
-  "state": "LIVE",
+  "state": "FINAL_SEEN",
   "versions": [
     {
       "game_id": "0022601212",
