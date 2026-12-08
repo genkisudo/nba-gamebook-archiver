@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601212",
+      "date_et": "2026-12-07",
+      "away": "MIA",
+      "home": "IND",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_MIAIND_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-08T02:06:32Z",
+      "last_modified": "Tue, 08 Dec 2026 02:05:41 GMT",
+      "etag": "\"c06c3ea0b886dd1:0\"",
+      "pdf_created": null,
+      "sha256": "57f919c9feec2d754f86f9dc85b02b358a31803a45f2b994ccc968b5f04a2c85",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
