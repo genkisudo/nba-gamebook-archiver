@@ -4,7 +4,7 @@
   "away": "CHA",
   "home": "TOR",
   "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_CHATOR_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022601213",
@@ -413,6 +413,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601213",
+      "date_et": "2026-12-07",
+      "away": "CHA",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_CHATOR_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-08T03:14:06Z",
+      "last_modified": "Tue, 08 Dec 2026 03:13:17 GMT",
+      "etag": "\"e9d3f211c286dd1:0\"",
+      "pdf_created": "2026-12-08T03:13:17Z",
+      "sha256": "763dd1480b9ccce8b461f49e41b7a1fa59b7a478c1d471a550e109f241aeaf2b",
+      "wayback_url": "https://web.archive.org/web/20261208031422/https://statsdmz.nba.com/pdfs/20261207/20261207_CHATOR_book.pdf?t=1796699647331",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-08T03:14:46Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261207/CHATOR/20261208T031406Z_763dd148.pdf"
     }
   ]
 }

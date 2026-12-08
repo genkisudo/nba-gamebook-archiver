@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601214",
+      "date_et": "2026-12-07",
+      "away": "BKN",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_BKNCHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-08T03:14:04Z",
+      "last_modified": "Tue, 08 Dec 2026 03:13:48 GMT",
+      "etag": "\"f07d7e24c286dd1:0\"",
+      "pdf_created": null,
+      "sha256": "04a33632a6dc18b8a24a381968b54652332cd0c625302a913ecd6c920c144a01",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
