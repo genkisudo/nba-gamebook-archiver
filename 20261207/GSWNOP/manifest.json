@@ -4,7 +4,7 @@
   "away": "GSW",
   "home": "NOP",
   "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_GSWNOP_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022601215",
@@ -461,6 +461,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601215",
+      "date_et": "2026-12-07",
+      "away": "GSW",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261207/20261207_GSWNOP_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-08T03:47:13Z",
+      "last_modified": "Tue, 08 Dec 2026 03:46:38 GMT",
+      "etag": "W/\"8b376bbac686dd1:0\"",
+      "pdf_created": "2026-12-08T03:46:37Z",
+      "sha256": "abc9dbdc0f77e52d13e3f860a4fd3c252b9bbb29bfa6087161cdf8020f6aa8d1",
+      "wayback_url": "https://web.archive.org/web/20261208034726/https://statsdmz.nba.com/pdfs/20261207/20261207_GSWNOP_book.pdf?t=1796701633912",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-08T03:47:35Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261207/GSWNOP/20261208T034713Z_abc9dbdc.pdf"
     }
   ]
 }
