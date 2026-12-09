@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601230",
+      "date_et": "2026-12-08",
+      "away": "SAS",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261208/20261208_SASMEM_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-09T04:28:03Z",
+      "last_modified": "Wed, 09 Dec 2026 04:27:57 GMT",
+      "etag": "W/\"17ae0ab9587dd1:0\"",
+      "pdf_created": null,
+      "sha256": "1ad573f553dd7603ebf0a5e06a4f3ab389d07705591669c3ccd63495b7d46000",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
