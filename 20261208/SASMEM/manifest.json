@@ -4,7 +4,7 @@
   "away": "SAS",
   "home": "MEM",
   "book_url": "https://statsdmz.nba.com/pdfs/20261208/20261208_SASMEM_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022601230",
@@ -533,6 +533,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601230",
+      "date_et": "2026-12-08",
+      "away": "SAS",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261208/20261208_SASMEM_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-09T05:41:22Z",
+      "last_modified": "Wed, 09 Dec 2026 05:41:05 GMT",
+      "etag": "W/\"6eec4fe29f87dd1:0\"",
+      "pdf_created": "2026-12-09T05:41:05Z",
+      "sha256": "f7f703bb5eb186a7a7162ceaabd01e568dca69b94243f54e22325761a632ae77",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-09T05:41:56Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261208/SASMEM/20261209T054122Z_f7f703bb.pdf"
     }
   ]
 }
