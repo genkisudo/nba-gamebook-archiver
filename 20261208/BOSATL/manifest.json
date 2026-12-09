@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601229",
+      "date_et": "2026-12-08",
+      "away": "BOS",
+      "home": "ATL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261208/20261208_BOSATL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-09T02:19:07Z",
+      "last_modified": "Wed, 09 Dec 2026 02:18:53 GMT",
+      "etag": "\"806824a38387dd1:0\"",
+      "pdf_created": null,
+      "sha256": "6bba0a2475c506ca7555f755219b526ec1e5f544da556ce05ae1c039d747367d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
