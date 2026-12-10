@@ -24,7 +24,7 @@ For the first `final` book of each game, strongest evidence first:
 2. **`wayback_url`**: Save Page Now fetched the live book URL and the snapshot hashes to our file. `wayback_mismatch_url` / `late_retry` mean it did not, so it proves nothing about our file.
 3. **The PDF on the `gamebooks` branch** with `fetched_utc` and `Last-Modified`. `late_capture: true` weakens this: the fetch came long after the game ended, so it may not be the first book.
 
-Uploads run on a worker thread and never delay a poll. Each attempt lists the item's metadata first, so a retry never uploads a file that is already there. They need the same `IA_ACCESS` / `IA_SECRET` as Save Page Now and are skipped without them. A shift waits up to about two minutes at the end for in-flight uploads; whatever is left resumes in the next shift. To upload books that were stored before this existed, restore the branch and run `gbwatch ia-upload --date YYYYMMDD` (or `--game AWAYHOME`); publish afterwards so the manifests record it. `gbwatch watchdog` reports `ia_copy_missing` when a first final is over an hour old and still not verified.
+Uploads run on a worker thread and never delay a poll. Each attempt lists the item's metadata first, so a retry never uploads a file that is already there. They need the same `IA_ACCESS` / `IA_SECRET` as Save Page Now and are skipped without them. A shift waits up to about four minutes at the end for in-flight uploads; whatever is left resumes in the next shift. To upload books that were stored before this existed, restore the branch and run `gbwatch ia-upload --date YYYYMMDD` (or `--game AWAYHOME`); publish afterwards so the manifests record it. `gbwatch watchdog` reports `ia_copy_missing` when a first final is over an hour old and still not verified.
 
 ## Setup
 
@@ -42,6 +42,7 @@ export IA_ACCESS=...
 export IA_SECRET=...
 export DATA_DIR=./data          # default ./data
 export GAME_FILTER=polymarket   # polymarket | all | comma-separated game ids
+export GAME_ID_PREFIXES=00226,00426,00526   # default: 2026-27 regular season, playoffs, play-in (bump the season digits yearly)
 ```
 
 `GAME_FILTER=polymarket` (the default) watches a game only when Gamma has a player-prop market for it (`Points`, `Rebounds`, `Assists`, `Steals`, `Blocks`, `3PM`, or `3-Pointers Made`, with `O/U`). A game already being watched is not dropped if the market later closes.
@@ -75,7 +76,7 @@ gh workflow run watch.yml --ref main -R genkisudo/nba-gamebook-archiver
 
 Dispatching every 2 hours from 15:00 to 07:00 UTC (9 a day) is enough. A shift lasts up to five hours and waits for any game that tips inside that window, and the concurrency group queues at most one pending run, which starts as soon as the running shift ends, so extra dispatches never overlap a running shift and coverage stays continuous. A run with nothing to watch inside its five hours exits in about a minute. The trade-off: if a shift dies early, the next one starts within two hours.
 
-`gbwatch watchdog` checks the published data without SQLite. It prints one JSON line per problem (`final_without_book`: the box score says Final and no `final` book is stored after `--grace-minutes`, default 30; `done_without_final`: the game is DONE with no `final` book) and a `summary` line, and exits 1 when it found any (2 when it could not check). It fetches the `gamebooks` branch from `origin` unless you pass `--data DIR`; `--days N` limits the check to the last N ET dates (default 3) and `--no-box-score` skips the NBA.com requests. The morning report runs it once a day (about 09:30 Madrid) alongside the list of new first books.
+`gbwatch watchdog` checks the published data without SQLite. It prints one JSON line per problem (`final_without_book`: the box score says Final and no `final` book is stored after `--grace-minutes`, default 30; `done_without_final`: the game is DONE with no `final` book; `ia_copy_missing`: the first final is more than an hour old and its archive.org copy is not `verified`, ignoring manifests with no `ia_status` or `skipped`) and a `summary` line, and exits 1 when it found any (2 when it could not check). It fetches the `gamebooks` branch from `origin` unless you pass `--data DIR`; `--days N` limits the check to the last N ET dates (default 3; 0 checks every stored manifest but still reads only today's box score) and `--no-box-score` skips the NBA.com requests. The morning report runs it once a day (about 09:30 Madrid) alongside the list of new first books.
 
 ### Publishing during a shift
 
@@ -141,7 +142,7 @@ gbwatch alerts --since 0
 gbwatch ack 1
 gbwatch summary 2026-11-18
 gbwatch ia-upload --date 20261204   # upload stored first finals to archive.org
-gbwatch watchdog                 # JSON lines for games with no first final book; exit 1 if any
+gbwatch watchdog                 # JSON lines for missing first books or archive.org copies; exit 1 if any, 2 if it could not check
 gbwatch import --game WASTOR --date 20261118 --fetched-utc 2026-11-19T03:09:00Z \
   --source otb --text capture.txt --note "resolver artifact"
 ```
@@ -154,7 +155,7 @@ gbwatch import --game WASTOR --date 20261118 --fetched-utc 2026-11-19T03:09:00Z 
 - SQLite at `data/gbwatch.sqlite` (games, versions, alerts, wayback jobs)
 - `data/alerts.jsonl`, one JSON object per line
 - `data/manifest.jsonl` and `data/YYYYMMDD/AWAYHOME/manifest.json`, rewritten from SQLite by an Actions shift
-- `data/YYYYMMDD/AWAYHOME/stats.json`, the player lines parsed from the first final book (`players`, `teams`, `score`, plus `game_id`, `matchup`, `et_date`, `sha256`, `pdf_filename`, `fetched_utc`, `late_capture`). It is rewritten only when the first final's sha256 changes, and only when the book has player lines
+- `data/YYYYMMDD/AWAYHOME/stats.json`, the player lines parsed from the first final book (`players`, `teams`, `score`, `attendance`, plus `game_id`, `matchup`, `et_date`, `sha256`, `pdf_filename`, `fetched_utc`, `late_capture`). It is rewritten only when the first final's sha256 changes, and only when the book has player lines
 
 On GitHub Actions that tree is the `gamebooks` branch. That is the durable copy.
 
@@ -178,7 +179,7 @@ The suite is offline: HTTP is faked, the clock is faked, and the PDFs under `tes
 - PDF CreationDate and ModDate come from `pdfinfo -isodates`, which keeps the file's offset, and are stored as UTC. Plain `pdfinfo` prints those instants in the process timezone.
 - The book is not polled from tip-off. Until `QUIET_MINUTES` after tip (default 105, about the length of a game) the box score is checked at most every 10 minutes and the PDF is not requested. From then until Final, both are checked every 60 seconds. Quarter 4 or later starts that active window early. If the game is still pre-game 30 minutes after the listed tip, that tip is ignored and the book waits for quarter 4 or a revised tip. Once Final is seen, even before the quiet window ends, the book is checked every 30 seconds until the first final PDF is stored.
 - A first `final` fetched more than `LATE_CAPTURE_MINUTES` (default 20) after its anchor is late, measured from the earlier of the live final observation and the box score's `actualEndTimeUTC`. It is stored as `final` with `late_capture=1` and alert type `late_first_capture`. A live book for a game discovered already final, with no live observation and no `actualEndTimeUTC`, is late as well: the final was not seen. `show` labels it `LATE: not proof of first book`. Games whose `actualEndTimeUTC` is more than 6 hours before the process started are not watched; `backfill` can still archive them. When that end time is missing, a game discovered already final is still watched and is dropped 12 hours after discovery.
-- Wayback network failures back off up to 30 minutes and are marked failed after 24 hours. One warning is logged when the job starts failing, and one when it gives up.
+- Wayback failures (network errors, 429, bad responses) are retried after 2, 5, 10, then every 20 minutes, and the job is marked failed one hour after it was queued. One warning is logged when the job starts failing, and one when it gives up. A shift that ends with every game `DONE` only gives in-flight saves about 30 seconds more; jobs still waiting resume in the next shift that has a game to watch, and fail if they are over an hour old by then.
 - Gamma's `tag_slug=nba&closed=false` listing is futures-first, so the client also sends `series_slug=nba-{year}` and, if needed, looks up `nba-{away}-{home}-{date}`. If that fetch fails or returns no events, every game on the slate is watched.
 - Player-prop questions on Gamma say `3-Pointers Made` as well as the `3PM` form in the spec. Both count.
 - Wayback jobs are queued (at most 10 submitted at once) and retried with backoff on HTTP 429. A Save Page Now failure leaves the local PDF in place.
