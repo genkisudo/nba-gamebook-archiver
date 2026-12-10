@@ -73,9 +73,9 @@ Measured on 20 Nov–5 Dec 2026: GitHub fired only about 18% of the scheduled cr
 gh workflow run watch.yml --ref main -R genkisudo/nba-gamebook-archiver
 ```
 
-Dispatching every 30 minutes from 15:00 to 10:00 UTC is enough. The concurrency group queues at most one pending run, so extra dispatches never overlap a running shift. A run with nothing to watch inside its five hours exits in about a minute.
+Dispatching every 2 hours from 15:00 to 07:00 UTC (9 a day) is enough. A shift lasts up to five hours and waits for any game that tips inside that window, and the concurrency group queues at most one pending run, which starts as soon as the running shift ends, so extra dispatches never overlap a running shift and coverage stays continuous. A run with nothing to watch inside its five hours exits in about a minute. The trade-off: if a shift dies early, the next one starts within two hours.
 
-`gbwatch watchdog` checks the published data without SQLite. It prints one JSON line per problem (`final_without_book`: the box score says Final and no `final` book is stored after `--grace-minutes`, default 30; `done_without_final`: the game is DONE with no `final` book) and a `summary` line, and exits 1 when it found any (2 when it could not check). It fetches the `gamebooks` branch from `origin` unless you pass `--data DIR`; `--days N` limits the check to the last N ET dates (default 3) and `--no-box-score` skips the NBA.com requests.
+`gbwatch watchdog` checks the published data without SQLite. It prints one JSON line per problem (`final_without_book`: the box score says Final and no `final` book is stored after `--grace-minutes`, default 30; `done_without_final`: the game is DONE with no `final` book) and a `summary` line, and exits 1 when it found any (2 when it could not check). It fetches the `gamebooks` branch from `origin` unless you pass `--data DIR`; `--days N` limits the check to the last N ET dates (default 3) and `--no-box-score` skips the NBA.com requests. The morning report runs it once a day (about 09:30 Madrid) alongside the list of new first books.
 
 ### Publishing during a shift
 
