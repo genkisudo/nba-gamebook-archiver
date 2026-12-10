@@ -478,3 +478,41 @@ def test_session_polls_the_live_publisher_each_loop(tmp_path, monkeypatch):
         publisher=publisher,
     )
     assert publisher.polls >= 3 and publisher.closed
+
+
+def test_publisher_baseline_is_taken_before_the_first_tick(tmp_path, monkeypatch):
+    # A book stored on the very first tick must count as a change to publish.
+    # If the publisher's first look came after that tick, it would take the new
+    # book as the starting state and wait for the end of the shift.
+    monkeypatch.delenv("IA_ACCESS", raising=False)
+    monkeypatch.delenv("IA_SECRET", raising=False)
+    now = datetime(2026, 11, 20, 18, 0, tzinfo=timezone.utc)
+    store = Store(tmp_path)
+    store.save_game(_game(tip_utc=now + timedelta(minutes=40), state="SCHEDULED"))
+    store.close()
+    requests = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request.url)
+        return httpx.Response(500, text="offline")
+
+    seen = []
+
+    class Publisher:
+        def poll(self, _store, _now):
+            seen.append(len(requests))
+
+        def close(self):
+            pass
+
+    clock = Clock(now)
+    run_session(
+        Config(data_dir=tmp_path, game_filter="all"),
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+        clock=clock,
+        sleep=lambda seconds: clock.advance(seconds),
+        deadline=now + timedelta(hours=3),
+        max_ticks=2,
+        publisher=Publisher(),
+    )
+    assert seen[0] == 0 and len(requests) > 0

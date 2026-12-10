@@ -333,11 +333,16 @@ def sqlite_snapshot(database: Path) -> str | None:
             "versions": "SELECT * FROM versions ORDER BY id",
             "alerts": "SELECT * FROM alerts ORDER BY id",
             "wayback_jobs": "SELECT * FROM wayback_jobs ORDER BY id",
+            "ia_uploads": "SELECT * FROM ia_uploads ORDER BY id",
         }
         for name, sql in queries.items():
             try:
                 rows = conn.execute(sql).fetchall()
             except sqlite3.Error:
+                if name == "ia_uploads":
+                    # A branch written before uploads existed has no such table.
+                    tables[name] = []
+                    continue
                 return None
             tables[name] = [dict(row) for row in rows]
         return json.dumps(tables, sort_keys=True, default=str)

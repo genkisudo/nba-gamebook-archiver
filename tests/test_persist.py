@@ -233,3 +233,28 @@ def test_stats_json_is_skipped_without_a_final_book(tmp_path):
     store.close()
     assert (tmp_path / "20261118" / "MEMCLE" / "manifest.json").is_file()
     assert not (tmp_path / "20261118" / "MEMCLE" / "stats.json").exists()
+
+
+def test_archive_org_status_alone_still_updates_the_published_sqlite(tmp_path):
+    # Only ia_uploads changes here. The sqlite on the branch must follow, or the
+    # next shift restores a stale row and re-stamps ia_uploaded_utc.
+    repo, _bare = _git_repo(tmp_path)
+    data = tmp_path / "data"
+    _seed(data)
+    store = Store(data)
+    version = store.versions("0022600258")[0]
+    store.enqueue_ia(version.id, "nba-gamebooks-20261118", "20261118_MEMCLE_book_x.pdf", created_at=WHEN)
+    store.close()
+    assert publish_data(repo, data) is True
+    store = Store(data)
+    row = store.all_ia_uploads()[0]
+    store.update_ia(row.id, status="verified", uploaded_utc="2026-11-19T03:12:30Z")
+    write_manifests(store)
+    store.close()
+    assert publish_data(repo, data) is True
+    restored = tmp_path / "restored"
+    assert restore_data(repo, restored) is True
+    store = Store(restored)
+    row = store.all_ia_uploads()[0]
+    assert (row.status, row.uploaded_utc) == ("verified", "2026-11-19T03:12:30Z")
+    store.close()

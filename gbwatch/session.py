@@ -210,6 +210,9 @@ def _watch_shift(
     ticks = 0
     polled = False
     outcome = "idle"
+    # Record what was restored before the first tick, so a book stored during
+    # that tick counts as a change to publish rather than as the starting state.
+    _poll_publisher(publisher, store, clock)
     while True:
         try:
             now = clock.now()
