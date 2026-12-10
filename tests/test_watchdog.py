@@ -123,5 +123,21 @@ def test_unverified_archive_org_copy_is_flagged_after_an_hour():
     assert [(i["type"], i["ia_status"], i["minutes_since_fetch"]) for i in issues] == [("ia_copy_missing", "pending", 180)]
     assert find_issues([_with_ia("pending", "2026-12-06T05:30:00Z")], [], NOW) == []
     assert find_issues([_with_ia("verified")], [], NOW) == []
-    assert find_issues([_with_ia("skipped")], [], NOW) == []
+
+
+def test_skipped_archive_org_copy_is_flagged_after_an_hour():
+    issues = find_issues([_with_ia("skipped")], [], NOW)
+    assert [(i["type"], i["ia_status"], i["minutes_since_fetch"]) for i in issues] == [("ia_copy_skipped", "skipped", 180)]
+    assert find_issues([_with_ia("skipped", "2026-12-06T05:30:00Z")], [], NOW) == []
     assert find_issues([_manifest("1", ["final"])], [], NOW) == []
+
+
+def test_cli_watchdog_reports_skipped_archive_org_copy(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("DATA_DIR", str(tmp_path / "unused"))
+    data = tmp_path / "data"
+    _write(data, "20261205", "UTAGSW", _with_ia("skipped", "2020-01-01T00:00:00Z"))
+    code = main(["watchdog", "--data", str(data), "--days", "0", "--no-box-score"])
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert code == 1
+    assert lines[0]["type"] == "ia_copy_skipped" and lines[0]["ia_status"] == "skipped"
+    assert lines[-1]["type"] == "summary" and lines[-1]["ok"] is False and lines[-1]["issues"] == 1

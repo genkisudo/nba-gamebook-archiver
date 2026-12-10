@@ -9,6 +9,9 @@ NBA.com box score, and prints one JSON object per problem:
 - ia_copy_missing: the first final was fetched more than an hour ago and its
   archive.org copy is still not `verified` (manifests written before uploads
   existed have no `ia_status` and are ignored).
+- ia_copy_skipped: the first final was fetched more than an hour ago and its
+  `ia_status` is `skipped`, so no archive.org upload was ever queued (for
+  example the IA credentials were missing). Same grace as `ia_copy_missing`.
 """
 
 from __future__ import annotations
@@ -106,14 +109,14 @@ def find_issues(
     for manifest in manifests:
         first = next((v for v in manifest.get("versions", []) if v.get("first_final")), None)
         status = first.get("ia_status") if first else None
-        if first is None or status in (None, "skipped", "verified") or not first.get("fetched_utc"):
+        if first is None or status in (None, "verified") or not first.get("fetched_utc"):
             continue
         age = now - parse_utc(first["fetched_utc"])
         if age < IA_GRACE:
             continue
         issues.append(
             {
-                "type": "ia_copy_missing",
+                "type": "ia_copy_skipped" if status == "skipped" else "ia_copy_missing",
                 "game_id": manifest["game_id"],
                 "matchup": f"{manifest.get('away')}@{manifest.get('home')}",
                 "date_et": manifest.get("date_et"),

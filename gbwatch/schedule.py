@@ -10,7 +10,7 @@ from datetime import date, datetime
 
 import httpx
 
-from gbwatch.config import DEFAULT_PREFIXES
+from gbwatch.config import default_prefixes
 from gbwatch.http import request
 from gbwatch.models import Game
 from gbwatch.timeutil import et_calendar, parse_utc
@@ -31,7 +31,9 @@ def teams_from_slug(slug: str) -> tuple[str, str]:
     return away.upper(), home.upper()
 
 
-def find_slugs(html: str, prefixes: tuple[str, ...] = DEFAULT_PREFIXES) -> list[str]:
+def find_slugs(html: str, prefixes: tuple[str, ...] | None = None) -> list[str]:
+    if prefixes is None:
+        prefixes = default_prefixes()
     prefix = "|".join(re.escape(item) for item in prefixes)
     pattern = re.compile(rf"\b([a-z]{{3}}-vs-[a-z]{{3}}-(?:{prefix})\d+)\b")
     found: list[str] = []
@@ -130,7 +132,7 @@ def is_final_status(status: int | None, text: str | None) -> bool:
 def get_games(
     date_et: date,
     client: httpx.Client,
-    prefixes: tuple[str, ...] = DEFAULT_PREFIXES,
+    prefixes: tuple[str, ...] | None = None,
     *,
     sleeper=None,
     timeout: float = 10.0,

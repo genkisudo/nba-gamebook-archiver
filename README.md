@@ -24,7 +24,7 @@ For the first `final` book of each game, strongest evidence first:
 2. **`wayback_url`**: Save Page Now fetched the live book URL and the snapshot hashes to our file. `wayback_mismatch_url` / `late_retry` mean it did not, so it proves nothing about our file.
 3. **The PDF on the `gamebooks` branch** with `fetched_utc` and `Last-Modified`. `late_capture: true` weakens this: the fetch came long after the game ended, so it may not be the first book.
 
-Uploads run on a worker thread and never delay a poll. Each attempt lists the item's metadata first, so a retry never uploads a file that is already there. They need the same `IA_ACCESS` / `IA_SECRET` as Save Page Now and are skipped without them. A shift waits up to about four minutes at the end for in-flight uploads; whatever is left resumes in the next shift. To upload books that were stored before this existed, restore the branch and run `gbwatch ia-upload --date YYYYMMDD` (or `--game AWAYHOME`); publish afterwards so the manifests record it. `gbwatch watchdog` reports `ia_copy_missing` when a first final is over an hour old and still not verified.
+Uploads run on a worker thread and never delay a poll. Each attempt lists the item's metadata first, so a retry never uploads a file that is already there. They need the same `IA_ACCESS` / `IA_SECRET` as Save Page Now and are skipped without them. A shift waits up to about four minutes at the end for in-flight uploads; whatever is left resumes in the next shift. To upload books that were stored before this existed, restore the branch and run `gbwatch ia-upload --date YYYYMMDD` (or `--game AWAYHOME`); publish afterwards so the manifests record it. `gbwatch watchdog` reports `ia_copy_missing` when a first final is over an hour old and still not verified, and `ia_copy_skipped` when its `ia_status` is `skipped`.
 
 ## Setup
 
@@ -42,8 +42,10 @@ export IA_ACCESS=...
 export IA_SECRET=...
 export DATA_DIR=./data          # default ./data
 export GAME_FILTER=polymarket   # polymarket | all | comma-separated game ids
-export GAME_ID_PREFIXES=00226,00426,00526   # default: 2026-27 regular season, playoffs, play-in (bump the season digits yearly)
+export GAME_ID_PREFIXES=00226,00426,00526   # optional override; default is derived from today's ET date (see below)
 ```
+
+The default `GAME_ID_PREFIXES` is worked out from today's ET date: the season start year is the calendar year from 1 September, otherwise the previous year, and the prefixes are `002YY` (regular season), `004YY` (playoffs) and `005YY` (play-in). For example, 2026-12-10 and 2027-06-15 both give `00226,00426,00526`, and 2027-10-20 gives `00227,00427,00527`. Set `GAME_ID_PREFIXES` only to override this.
 
 `GAME_FILTER=polymarket` (the default) watches a game only when Gamma has a player-prop market for it (`Points`, `Rebounds`, `Assists`, `Steals`, `Blocks`, `3PM`, or `3-Pointers Made`, with `O/U`). A game already being watched is not dropped if the market later closes.
 
@@ -76,7 +78,7 @@ gh workflow run watch.yml --ref main -R genkisudo/nba-gamebook-archiver
 
 Dispatching every 2 hours from 15:00 to 07:00 UTC (9 a day) is enough. A shift lasts up to five hours and waits for any game that tips inside that window, and the concurrency group queues at most one pending run, which starts as soon as the running shift ends, so extra dispatches never overlap a running shift and coverage stays continuous. A run with nothing to watch inside its five hours exits in about a minute. The trade-off: if a shift dies early, the next one starts within two hours.
 
-`gbwatch watchdog` checks the published data without SQLite. It prints one JSON line per problem (`final_without_book`: the box score says Final and no `final` book is stored after `--grace-minutes`, default 30; `done_without_final`: the game is DONE with no `final` book; `ia_copy_missing`: the first final is more than an hour old and its archive.org copy is not `verified`, ignoring manifests with no `ia_status` or `skipped`) and a `summary` line, and exits 1 when it found any (2 when it could not check). It fetches the `gamebooks` branch from `origin` unless you pass `--data DIR`; `--days N` limits the check to the last N ET dates (default 3; 0 checks every stored manifest but still reads only today's box score) and `--no-box-score` skips the NBA.com requests. The morning report runs it once a day (about 09:30 Madrid) alongside the list of new first books.
+`gbwatch watchdog` checks the published data without SQLite. It prints one JSON line per problem (`final_without_book`: the box score says Final and no `final` book is stored after `--grace-minutes`, default 30; `done_without_final`: the game is DONE with no `final` book; `ia_copy_missing`: the first final is more than an hour old and its archive.org copy is not `verified`, ignoring manifests with no `ia_status`; `ia_copy_skipped`: the first final is more than an hour old and its `ia_status` is `skipped`, so no archive.org upload was queued, e.g. the IA credentials were missing) and a `summary` line, and exits 1 when it found any (2 when it could not check). It fetches the `gamebooks` branch from `origin` unless you pass `--data DIR`; `--days N` limits the check to the last N ET dates (default 3; 0 checks every stored manifest but still reads only today's box score) and `--no-box-score` skips the NBA.com requests. The morning report runs it once a day (about 09:30 Madrid) alongside the list of new first books.
 
 ### Publishing during a shift
 

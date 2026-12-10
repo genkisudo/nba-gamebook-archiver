@@ -12,7 +12,6 @@ from datetime import date, datetime, timezone
 
 import httpx
 
-from gbwatch.config import DEFAULT_PREFIXES
 from gbwatch.http import request
 from gbwatch.ingest import ensure_matchup, ingest_bytes
 from gbwatch.models import Game
@@ -35,7 +34,7 @@ def backfill_date(
     store: Store,
     client: httpx.Client,
     *,
-    prefixes: tuple[str, ...] = DEFAULT_PREFIXES,
+    prefixes: tuple[str, ...] | None = None,
     sleeper=None,
     clock=None,
 ) -> int:
