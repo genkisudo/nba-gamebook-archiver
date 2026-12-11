@@ -4,7 +4,7 @@
   "away": "CLE",
   "home": "MIA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_CLEMIA_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022601220",
@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601220",
+      "date_et": "2026-12-10",
+      "away": "CLE",
+      "home": "MIA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_CLEMIA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-11T02:51:10Z",
+      "last_modified": "Fri, 11 Dec 2026 02:50:59 GMT",
+      "etag": "\"fadfe731a89dd1:0\"",
+      "pdf_created": "2026-12-11T02:50:58Z",
+      "sha256": "eb824fde0803b2906c6322134cc547fdc6edf4f2039ec8495db21ae28b2d4bcf",
+      "wayback_url": "https://web.archive.org/web/20261211025123/https://statsdmz.nba.com/pdfs/20261210/20261210_CLEMIA_book.pdf?t=1796957470815",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-11T02:51:46Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261210/CLEMIA/20261211T025110Z_eb824fde.pdf"
     }
   ]
 }
