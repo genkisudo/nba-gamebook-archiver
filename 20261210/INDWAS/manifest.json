@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601218",
+      "date_et": "2026-12-10",
+      "away": "IND",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_INDWAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T01:55:06Z",
+      "last_modified": "Fri, 11 Dec 2026 01:54:24 GMT",
+      "etag": "\"8a915d8c1289dd1:0\"",
+      "pdf_created": null,
+      "sha256": "2335c1679a73b008932d402a5ef92a23167b8bfcd4d25233b17683c7cc9e41b7",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
