@@ -29,6 +29,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601219",
+      "date_et": "2026-12-10",
+      "away": "NOP",
+      "home": "BKN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_NOPBKN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T02:19:00Z",
+      "last_modified": "Fri, 11 Dec 2026 02:18:25 GMT",
+      "etag": "\"54f04ce71589dd1:0\"",
+      "pdf_created": null,
+      "sha256": "afcccc3cc4b61f8e3991912042b8a7080b0b5d92fc021f5e5965f68c39b9b1b5",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

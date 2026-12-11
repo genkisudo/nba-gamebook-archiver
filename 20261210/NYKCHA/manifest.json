@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601216",
+      "date_et": "2026-12-10",
+      "away": "NYK",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_NYKCHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T02:18:19Z",
+      "last_modified": "Fri, 11 Dec 2026 02:17:54 GMT",
+      "etag": "\"32105ad41589dd1:0\"",
+      "pdf_created": null,
+      "sha256": "63f665c83d1f4e50f20bc78edc2b0ccd66d7296a55c965990ed591692a54ae1e",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
