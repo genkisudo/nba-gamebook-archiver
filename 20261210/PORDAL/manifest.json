@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601228",
+      "date_et": "2026-12-10",
+      "away": "POR",
+      "home": "DAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_PORDAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T02:59:02Z",
+      "last_modified": "Fri, 11 Dec 2026 02:58:55 GMT",
+      "etag": "\"27a3d8f1b89dd1:0\"",
+      "pdf_created": null,
+      "sha256": "f614c6ef142b7c60d9951769fd362359dc04023f3f3279c814dc3a80ef87bf0c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
