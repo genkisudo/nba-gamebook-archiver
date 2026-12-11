@@ -4,7 +4,7 @@
   "away": "UTA",
   "home": "LAL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_UTALAL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022601224",
@@ -437,6 +437,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601224",
+      "date_et": "2026-12-10",
+      "away": "UTA",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_UTALAL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-11T05:47:03Z",
+      "last_modified": "Fri, 11 Dec 2026 05:46:28 GMT",
+      "etag": "W/\"15269f73289dd1:0\"",
+      "pdf_created": "2026-12-11T05:46:28Z",
+      "sha256": "7e4f24a11cb937f15b16147bba7900b0ce1da43cffaf146f62bb24975f085b75",
+      "wayback_url": "https://web.archive.org/web/20261211054720/https://statsdmz.nba.com/pdfs/20261210/20261210_UTALAL_book.pdf?t=1796968024346",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-11T05:47:43Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261210/UTALAL/20261211T054703Z_7e4f24a1.pdf"
     }
   ]
 }
