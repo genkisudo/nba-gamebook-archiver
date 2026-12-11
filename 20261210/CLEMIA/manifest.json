@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601220",
+      "date_et": "2026-12-10",
+      "away": "CLE",
+      "home": "MIA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_CLEMIA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T02:23:04Z",
+      "last_modified": "Fri, 11 Dec 2026 02:22:55 GMT",
+      "etag": "\"b3e64a881689dd1:0\"",
+      "pdf_created": null,
+      "sha256": "80b405fe75f868b62586476597da763052a8576637120b6bb350c46c52e64317",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
