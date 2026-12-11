@@ -197,6 +197,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601227",
+      "date_et": "2026-12-10",
+      "away": "DET",
+      "home": "PHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_DETPHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T02:15:19Z",
+      "last_modified": "Fri, 11 Dec 2026 02:14:32 GMT",
+      "etag": "\"305d195c1589dd1:0\"",
+      "pdf_created": null,
+      "sha256": "71f38280b6997e64fbc1d65ba661177381d65c5b9c2fdd2ca6eebc4a10afc4e7",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
