@@ -358,10 +358,10 @@
       "wayback_url": null,
       "wayback_mismatch_url": null,
       "wayback_status": "pending",
-      "ia_status": "pending",
+      "ia_status": "uploaded",
       "ia_item_url": null,
       "ia_file_url": null,
-      "ia_uploaded_utc": null,
+      "ia_uploaded_utc": "2026-12-11T02:38:10Z",
       "late_capture": false,
       "first_final": true,
       "path": "20261210/NYKCHA/20261211T023722Z_bc3579bf.pdf"
