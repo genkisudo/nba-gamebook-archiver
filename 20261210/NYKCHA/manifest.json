@@ -1,0 +1,34 @@
+{
+  "game_id": "0022601216",
+  "date_et": "2026-12-10",
+  "away": "NYK",
+  "home": "CHA",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_NYKCHA_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022601216",
+      "date_et": "2026-12-10",
+      "away": "NYK",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_NYKCHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T01:45:01Z",
+      "last_modified": "Fri, 11 Dec 2026 01:43:21 GMT",
+      "etag": "\"af432511189dd1:0\"",
+      "pdf_created": null,
+      "sha256": "346650773e25b1d024611b39c87565713702ee3e092000822455e73c7e4e636d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
