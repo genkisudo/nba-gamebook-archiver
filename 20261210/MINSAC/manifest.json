@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601225",
+      "date_et": "2026-12-10",
+      "away": "MIN",
+      "home": "SAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_MINSAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T04:58:04Z",
+      "last_modified": "Fri, 11 Dec 2026 04:57:43 GMT",
+      "etag": "\"28a3cb272c89dd1:0\"",
+      "pdf_created": null,
+      "sha256": "62a32d3d9809d3a416efdda29a0a0a5cd97dd45fa6fa2b58cfe1c1b55733fc03",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
