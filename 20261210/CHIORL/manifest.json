@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601217",
+      "date_et": "2026-12-10",
+      "away": "CHI",
+      "home": "ORL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_CHIORL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T01:52:06Z",
+      "last_modified": "Fri, 11 Dec 2026 01:51:51 GMT",
+      "etag": "\"38142311289dd1:0\"",
+      "pdf_created": null,
+      "sha256": "3ebfaaf7c023a088895ca562029f7ac486e79f077fe7641d345e4fd7752238e4",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
