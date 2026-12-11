@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601221",
+      "date_et": "2026-12-10",
+      "away": "TOR",
+      "home": "MIL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_TORMIL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T02:54:02Z",
+      "last_modified": "Fri, 11 Dec 2026 02:53:51 GMT",
+      "etag": "W/\"9b487dda1a89dd1:0\"",
+      "pdf_created": null,
+      "sha256": "812d9a90bafa9ee684f7e8a8d68937c17df7e765f94e9a24a1740d2f415f7b79",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
