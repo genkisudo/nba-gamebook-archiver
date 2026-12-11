@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601226",
+      "date_et": "2026-12-10",
+      "away": "HOU",
+      "home": "LAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_HOULAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T05:25:01Z",
+      "last_modified": "Fri, 11 Dec 2026 05:24:59 GMT",
+      "etag": "W/\"aa185ef72f89dd1:0\"",
+      "pdf_created": null,
+      "sha256": "d8ee1dd16bf2ec1123b26e01faa964aaf2311e403ad09c71b5ed50cf4c260113",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
