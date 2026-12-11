@@ -4,7 +4,7 @@
   "away": "DET",
   "home": "PHI",
   "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_DETPHI_book.pdf",
-  "state": "FINAL_SEEN",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022601227",
@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601227",
+      "date_et": "2026-12-10",
+      "away": "DET",
+      "home": "PHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_DETPHI_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-11T02:27:23Z",
+      "last_modified": "Fri, 11 Dec 2026 02:27:14 GMT",
+      "etag": "W/\"4777a5221789dd1:0\"",
+      "pdf_created": "2026-12-11T02:27:14Z",
+      "sha256": "3600ea4301c0b119f27152298cd89f08f0b162c784dd676e817913e2a4ffc03f",
+      "wayback_url": "https://web.archive.org/web/20261211022737/https://statsdmz.nba.com/pdfs/20261210/20261210_DETPHI_book.pdf?t=1796956045908",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-11T02:28:00Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261210/DETPHI/20261211T022723Z_3600ea43.pdf"
     }
   ]
 }
