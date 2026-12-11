@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601224",
+      "date_et": "2026-12-10",
+      "away": "UTA",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_UTALAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T05:13:04Z",
+      "last_modified": "Fri, 11 Dec 2026 05:12:53 GMT",
+      "etag": "\"b05536462e89dd1:0\"",
+      "pdf_created": null,
+      "sha256": "83253e6067bd8fc12647c46665e174e795b870e892abde6c6045ae0d6ef446e9",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
