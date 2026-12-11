@@ -4,7 +4,7 @@
   "away": "CHI",
   "home": "ORL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_CHIORL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022601217",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601217",
+      "date_et": "2026-12-10",
+      "away": "CHI",
+      "home": "ORL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_CHIORL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-11T02:33:52Z",
+      "last_modified": "Fri, 11 Dec 2026 02:33:22 GMT",
+      "etag": "\"f351a3fd1789dd1:0\"",
+      "pdf_created": "2026-12-11T02:33:22Z",
+      "sha256": "d7ab5c58fa073b7072bc62ae94cecc33fb09c49ff731503f4406c680ba46351d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-11T02:34:04Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261210/CHIORL/20261211T023352Z_d7ab5c58.pdf"
     }
   ]
 }
