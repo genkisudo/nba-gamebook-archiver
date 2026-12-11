@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022601222",
+      "date_et": "2026-12-10",
+      "away": "OKC",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_OKCPHX_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T03:53:06Z",
+      "last_modified": "Fri, 11 Dec 2026 03:52:47 GMT",
+      "etag": "\"3f48c3152389dd1:0\"",
+      "pdf_created": null,
+      "sha256": "f2ef412e92611f2b6ee9a6c4cf1dc7a117a8b9e86726b9a8b16efc7cb4c4151f",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
