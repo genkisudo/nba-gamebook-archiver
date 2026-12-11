@@ -1,0 +1,34 @@
+{
+  "game_id": "0022601226",
+  "date_et": "2026-12-10",
+  "away": "HOU",
+  "home": "LAC",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_HOULAC_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022601226",
+      "date_et": "2026-12-10",
+      "away": "HOU",
+      "home": "LAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261210/20261210_HOULAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-11T05:15:00Z",
+      "last_modified": "Fri, 11 Dec 2026 05:13:17 GMT",
+      "etag": "W/\"c05fe0542e89dd1:0\"",
+      "pdf_created": null,
+      "sha256": "f7b5b934d244d38fa5ab67828fcdab87ea053ac61ebca5e2c2889903cdf34390",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
