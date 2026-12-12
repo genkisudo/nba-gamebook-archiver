@@ -52,6 +52,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     upload.add_argument("--date", default=None, help="only this ET date, YYYYMMDD or YYYY-MM-DD")
     upload.add_argument("--game", default=None, help="only this AWAYHOME, for example SASDAL")
+    upload.add_argument(
+        "--retry-failed",
+        action="store_true",
+        help="also re-queue uploads that gave up (status failed), with a fresh 24 hour window",
+    )
     upload.add_argument("--wait-seconds", type=int, default=300, help="how long to wait for archive.org to list the files")
 
     sub.add_parser("restore", help="copy the gamebooks branch into DATA_DIR")
@@ -145,6 +150,15 @@ def _ia_upload(store: Store, args) -> int:
             return 2
         day = args.date.replace("-", "") if args.date else None
         queued = {upload.version_id for upload in store.all_ia_uploads()}
+        if args.retry_failed:
+            for upload in store.all_ia_uploads():
+                if upload.status != "failed":
+                    continue
+                if day and upload.item != f"nba-gamebooks-{day}":
+                    continue
+                if args.game and f"_{args.game.upper()}_" not in upload.filename:
+                    continue
+                store.requeue_failed_ia(upload.id, clock.now())
         for game in store.all_games():
             if day and game.date_et.replace("-", "") != day:
                 continue

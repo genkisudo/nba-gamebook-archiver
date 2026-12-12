@@ -3,6 +3,8 @@ from pathlib import Path
 
 import httpx
 
+from gbwatch import schedule
+from gbwatch.config import default_prefixes
 from gbwatch.http import NBA_UA
 from gbwatch.schedule import book_url, find_slugs, get_games, parse_box_score, teams_from_slug
 
@@ -61,3 +63,44 @@ def test_get_games_reads_next_data_and_sends_nba_user_agent():
 
     parsed = parse_box_score(box_html, "mem-vs-cle-0022600258", date(2026, 11, 18))
     assert parsed.game_id == game.game_id
+
+
+def test_nba_cup_final_slug_is_found_by_default():
+    html = '<a href="/game/sas-vs-bos-0062600001">cup</a> <a href="/game/mem-vs-cle-0022600258">x</a>'
+    assert find_slugs(html, prefixes=default_prefixes(date(2026, 12, 11))) == [
+        "sas-vs-bos-0062600001",
+        "mem-vs-cle-0022600258",
+    ]
+
+
+def test_unknown_game_type_warns_but_preseason_does_not(caplog):
+    schedule._warned_unwatched.clear()
+    html = (
+        '<a href="/game/sas-vs-bos-0072600001">x</a> <a href="/game/bos-vs-lal-0012600999">pre</a> '
+        '<a href="/game/mem-vs-cle-0022600258">x</a>'
+    )
+    caplog.set_level("INFO", logger="gbwatch.schedule")
+    assert schedule.find_unwatched_slugs(html, ("00226",)) == ["sas-vs-bos-0072600001", "bos-vs-lal-0012600999"]
+    schedule.warn_unwatched(html, ("00226",))
+    warnings = [r for r in caplog.records if r.levelname == "WARNING"]
+    assert len(warnings) == 1
+    message = warnings[0].getMessage()
+    assert "SAS@BOS" in message and "0072600001" in message
+    infos = [r.getMessage() for r in caplog.records if r.levelname == "INFO"]
+    assert any("preseason" in m and "0012600999" in m for m in infos)
+    caplog.clear()
+    schedule.warn_unwatched(html, ("00226",))
+    assert not caplog.records, "each skipped game is reported once"
+
+
+def test_get_games_warns_about_an_unwatched_game_type(caplog):
+    schedule._warned_unwatched.clear()
+    games_html = '<a href="/game/sas-vs-bos-0072600001">x</a>'
+
+    def handler(request):
+        return httpx.Response(200, text=games_html)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    caplog.set_level("WARNING", logger="gbwatch.schedule")
+    assert get_games(date(2026, 12, 11), client, ("00226",)) == []
+    assert "SAS@BOS" in caplog.text and "0072600001" in caplog.text

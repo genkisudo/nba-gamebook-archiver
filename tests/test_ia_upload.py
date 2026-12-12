@@ -192,7 +192,7 @@ def test_failed_put_is_retried_with_backoff_without_duplicates(tmp_path, monkeyp
     uploader.enqueue(store.versions(game.game_id)[0].id)
     job = _run(uploader, store)
     assert job.status == "pending" and job.attempts == 1
-    assert job.last_error == "s3 status 503"
+    assert job.last_error == "s3 status 503: slow down"
     assert job.next_try_utc == "2026-11-19T03:12:11Z"
     uploader.drain()
     assert len(fake.puts) == 1, "must wait for the backoff"
@@ -246,7 +246,9 @@ def test_upload_gives_up_after_a_day(tmp_path, monkeypatch):
     uploader.enqueue(store.versions(game.game_id)[0].id)
     _run(uploader, store)
     clock.advance(25 * 3600)
-    assert _run(uploader, store).status == "failed"
+    job = _run(uploader, store)
+    assert job.status == "failed"
+    assert job.last_error.startswith("gave up after 24h; last: s3 status 503: slow down")
 
 
 def test_ingest_queues_only_live_first_finals_and_manifest_records_the_copy(tmp_path, monkeypatch):
@@ -293,4 +295,77 @@ def test_cli_ia_upload_backfills_a_stored_game(tmp_path, monkeypatch, capsys):
     assert code == 0
     assert out[0]["status"] == "verified" and out[0]["ia_file_url"].endswith(NAME)
     assert main(["ia-upload", "--wait-seconds", "0"]) == 0
+    assert len([p for p in fake.puts if p.url.path.endswith(".pdf")]) == 1
+
+
+def test_s3_error_body_is_kept_one_line_short_and_without_keys(tmp_path, monkeypatch, caplog):
+    caplog.set_level("INFO")
+    body = "<Error>\n<Code>BadRequest</Code>\n<Message>" + ACCESS + " " + "x" * 600 + "</Message>\n</Error>"
+
+    class Bad(FakeIA):
+        def __call__(self, request):
+            if request.url.host == "s3.us.archive.org":
+                return httpx.Response(400, text=body)
+            return super().__call__(request)
+
+    store, game, clock, uploader = _setup(tmp_path, Bad(), monkeypatch)
+    uploader.enqueue(store.versions(game.game_id)[0].id)
+    job = _run(uploader, store)
+    assert job.last_error.startswith("s3 status 400: <Error> <Code>BadRequest</Code>")
+    assert "\n" not in job.last_error and ACCESS not in job.last_error and SECRET not in job.last_error
+    assert len(job.last_error) <= len("s3 status 400: ") + 300
+    assert "BadRequest" in caplog.text and ACCESS not in caplog.text
+
+
+def test_repeated_identical_failures_are_logged_once(tmp_path, monkeypatch, caplog):
+    caplog.set_level("WARNING")
+    store, game, clock, uploader = _setup(tmp_path, FakeIA(fail_puts=100), monkeypatch)
+    uploader.enqueue(store.versions(game.game_id)[0].id)
+    for _ in range(4):
+        _run(uploader, store)
+        clock.advance(700)
+    assert store.all_ia_uploads()[0].attempts >= 3
+    assert caplog.text.count("archive.org upload failed") == 1
+
+
+def test_give_up_without_a_prior_error_keeps_the_plain_reason(tmp_path, monkeypatch):
+    store, game, clock, uploader = _setup(tmp_path, FakeIA(), monkeypatch)
+    uploader.enqueue(store.versions(game.game_id)[0].id)
+    clock.advance(25 * 3600)
+    assert _run(uploader, store).last_error == "gave up after 24h"
+
+
+def test_cli_retry_failed_requeues_and_uploads_a_failed_book(tmp_path, monkeypatch, capsys):
+    fake = FakeIA()
+    store, game, clock, uploader = _setup(tmp_path, fake, monkeypatch)
+    uploader.enqueue(store.versions(game.game_id)[0].id)
+    row = store.all_ia_uploads()[0]
+    store.update_ia(row.id, status="failed", attempts=19, last_error="gave up after 24h; last: s3 status 400: boom")
+    store.close()
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    monkeypatch.setattr("gbwatch.cli.make_client", lambda: httpx.Client(transport=httpx.MockTransport(fake)))
+
+    assert main(["ia-upload", "--wait-seconds", "0"]) == 1  # failed books are left alone by default
+    assert fake.puts == []
+    assert json.loads(capsys.readouterr().out.splitlines()[0])["status"] == "failed"
+
+    assert main(["ia-upload", "--retry-failed", "--date", "20261201", "--wait-seconds", "0"]) == 0
+    assert fake.puts == [], "the date filter must apply"
+    assert capsys.readouterr().out == ""
+
+    assert main(["ia-upload", "--retry-failed", "--game", "memcle", "--wait-seconds", "5"]) == 0
+    out = json.loads(capsys.readouterr().out.splitlines()[0])
+    assert out["status"] == "verified" and out["ia_file_url"].endswith(NAME) and out["last_error"] is None
+    assert len([p for p in fake.puts if p.url.path.endswith(".pdf")]) == 1
+
+
+def test_retry_failed_leaves_verified_books_alone(tmp_path, monkeypatch, capsys):
+    fake = FakeIA()
+    store, game, clock, uploader = _setup(tmp_path, fake, monkeypatch)
+    uploader.enqueue(store.versions(game.game_id)[0].id)
+    assert _run(uploader, store).status == "verified"
+    store.close()
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    monkeypatch.setattr("gbwatch.cli.make_client", lambda: httpx.Client(transport=httpx.MockTransport(fake)))
+    assert main(["ia-upload", "--retry-failed", "--wait-seconds", "0"]) == 0
     assert len([p for p in fake.puts if p.url.path.endswith(".pdf")]) == 1

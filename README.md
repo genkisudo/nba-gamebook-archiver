@@ -24,7 +24,7 @@ For the first `final` book of each game, strongest evidence first:
 2. **`wayback_url`**: Save Page Now fetched the live book URL and the snapshot hashes to our file. `wayback_mismatch_url` / `late_retry` mean it did not, so it proves nothing about our file.
 3. **The PDF on the `gamebooks` branch** with `fetched_utc` and `Last-Modified`. `late_capture: true` weakens this: the fetch came long after the game ended, so it may not be the first book.
 
-Uploads run on a worker thread and never delay a poll. Each attempt lists the item's metadata first, so a retry never uploads a file that is already there. They need the same `IA_ACCESS` / `IA_SECRET` as Save Page Now and are skipped without them. A shift waits up to about four minutes at the end for in-flight uploads; whatever is left resumes in the next shift. To upload books that were stored before this existed, restore the branch and run `gbwatch ia-upload --date YYYYMMDD` (or `--game AWAYHOME`); publish afterwards so the manifests record it. `gbwatch watchdog` reports `ia_copy_missing` when a first final is over an hour old and still not verified, and `ia_copy_skipped` when its `ia_status` is `skipped`.
+Uploads run on a worker thread and never delay a poll. Each attempt lists the item's metadata first, so a retry never uploads a file that is already there. They need the same `IA_ACCESS` / `IA_SECRET` as Save Page Now and are skipped without them. A shift waits up to about four minutes at the end for in-flight uploads; whatever is left resumes in the next shift. A refused upload keeps archive.org's error in `last_error` (the first 300 characters of the response, on one line, as `s3 status 400: ...`), and a job that gives up after 24 hours keeps it too (`gave up after 24h; last: ...`). To re-queue books that gave up, run `gbwatch ia-upload --retry-failed` (optionally with `--date` or `--game`); each gets a fresh 24 hour window, and without `--retry-failed` failed uploads are left alone. To upload books that were stored before this existed, restore the branch and run `gbwatch ia-upload --date YYYYMMDD` (or `--game AWAYHOME`); publish afterwards so the manifests record it. `gbwatch watchdog` reports `ia_copy_missing` when a first final is over an hour old and still not verified, and `ia_copy_skipped` when its `ia_status` is `skipped`.
 
 ## Setup
 
@@ -42,10 +42,10 @@ export IA_ACCESS=...
 export IA_SECRET=...
 export DATA_DIR=./data          # default ./data
 export GAME_FILTER=polymarket   # polymarket | all | comma-separated game ids
-export GAME_ID_PREFIXES=00226,00426,00526   # optional override; default is derived from today's ET date (see below)
+export GAME_ID_PREFIXES=00226,00426,00526,00626   # optional override; default is derived from today's ET date (see below)
 ```
 
-The default `GAME_ID_PREFIXES` is worked out from today's ET date: the season start year is the calendar year from 1 September, otherwise the previous year, and the prefixes are `002YY` (regular season), `004YY` (playoffs) and `005YY` (play-in). For example, 2026-12-10 and 2027-06-15 both give `00226,00426,00526`, and 2027-10-20 gives `00227,00427,00527`. Set `GAME_ID_PREFIXES` only to override this.
+The default `GAME_ID_PREFIXES` is worked out from today's ET date: the season start year is the calendar year from 1 September, otherwise the previous year, and the prefixes are `002YY` (regular season), `004YY` (playoffs), `005YY` (play-in) and `006YY` (NBA Cup championship game). For example, 2026-12-10 and 2027-06-15 both give `00226,00426,00526,00626`, and 2027-10-20 gives `00227,00427,00527,00627`. Any other game id on NBA.com's slate (for example a type 007 game) is skipped with a WARNING that names the game and its prefix, once per run, so a new game type is never ignored silently; preseason (`001`) is logged at INFO only. Set `GAME_ID_PREFIXES` only to override this.
 
 `GAME_FILTER=polymarket` (the default) watches a game only when Gamma has a player-prop market for it (`Points`, `Rebounds`, `Assists`, `Steals`, `Blocks`, `3PM`, or `3-Pointers Made`, with `O/U`). A game already being watched is not dropped if the market later closes.
 
@@ -144,6 +144,7 @@ gbwatch alerts --since 0
 gbwatch ack 1
 gbwatch summary 2026-11-18
 gbwatch ia-upload --date 20261204   # upload stored first finals to archive.org
+gbwatch ia-upload --retry-failed --game PORDAL --date 20261210   # re-queue an upload that gave up
 gbwatch watchdog                 # JSON lines for missing first books or archive.org copies; exit 1 if any, 2 if it could not check
 gbwatch import --game WASTOR --date 20261118 --fetched-utc 2026-11-19T03:09:00Z \
   --source otb --text capture.txt --note "resolver artifact"

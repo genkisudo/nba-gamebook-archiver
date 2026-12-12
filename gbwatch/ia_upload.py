@@ -38,6 +38,9 @@ FILE_URL = "https://archive.org/download/{item}/{name}"
 # A failed upload is retried at these gaps (the last one repeats) for a day.
 RETRY_SECONDS = (30, 60, 120, 300, 600, 1800)
 GIVE_UP_AFTER = timedelta(hours=24)
+# How much of archive.org's error response is kept in last_error.
+ERROR_BODY_CHARS = 300
+LAST_ERROR_CHARS = 400
 # After the PUT, archive.org needs a moment before the file shows in metadata.
 VERIFY_POLL_SECONDS = 30
 UPLOAD_TIMEOUT = 120.0
@@ -121,8 +124,9 @@ class IAUploader:
             if job.id in self._inflight or len(self._inflight) >= self._max_workers:
                 continue
             if self._expired(job):
-                self.store.update_ia(job.id, status="failed", last_error="gave up after 24h")
-                log.warning("archive.org upload gave up version=%s", job.version_id)
+                reason = gave_up_reason(job.last_error)
+                self.store.update_ia(job.id, status="failed", last_error=reason)
+                log.warning("archive.org upload gave up version=%s: %s", job.version_id, reason)
                 continue
             payload = self._payload(job)
             if payload is None:
@@ -215,10 +219,14 @@ class IAUploader:
             job.id,
             attempts=attempts,
             next_try_utc=format_utc(self.clock.now() + timedelta(seconds=delay)),
-            last_error=reason[:200],
+            last_error=reason[:LAST_ERROR_CHARS],
         )
-        if attempts == 1:
-            log.warning("archive.org upload failed version=%s reason=%s; retrying", job.version_id, reason)
+        # Log the first failure and every change of reason, not every retry.
+        if attempts == 1 or reason[:LAST_ERROR_CHARS] != job.last_error:
+            log.warning(
+                "archive.org upload failed version=%s attempt=%d reason=%s; retrying",
+                job.version_id, attempts, reason,
+            )
 
     # --- network (worker thread: no SQLite) ------------------------------
 
@@ -279,11 +287,35 @@ class IAUploader:
             headers.update(_item_headers(payload.date_et))
         response = self.client.put(f"{S3_URL}/{item}/{name}", content=data, headers=headers, timeout=UPLOAD_TIMEOUT)
         if response.status_code >= 300:
-            raise _Refused(f"s3 status {response.status_code}")
+            raise _Refused(f"s3 status {response.status_code}{_body_snippet(response)}")
 
 
 class _Refused(Exception):
     pass
+
+
+def gave_up_reason(last_error: str | None) -> str:
+    """The reason stored when the 24 hour window ends, keeping the last real error."""
+    if not last_error:
+        return "gave up after 24h"
+    return f"gave up after 24h; last: {last_error}"[:LAST_ERROR_CHARS]
+
+
+def _body_snippet(response: httpx.Response) -> str:
+    """': <first 300 chars of the response body>' on one line, or '' when empty.
+
+    Request headers are never part of the response, and the keys are masked in
+    case archive.org ever echoes them.
+    """
+    try:
+        text = response.text
+    except Exception:
+        return ""
+    text = " ".join(text.split())
+    for secret in (os.environ.get("IA_ACCESS"), os.environ.get("IA_SECRET")):
+        if secret:
+            text = text.replace(secret, "***")
+    return f": {text[:ERROR_BODY_CHARS]}" if text else ""
 
 
 def _same(remote: dict, payload: _Payload) -> bool:

@@ -346,6 +346,17 @@ class Store:
     def all_ia_uploads(self) -> list[IAUpload]:
         return self._all(_ia, "SELECT * FROM ia_uploads ORDER BY id")
 
+    def requeue_failed_ia(self, row_id: int, now: datetime) -> None:
+        """Put a failed upload back in the queue with a fresh 24 hour window.
+
+        last_error stays until the next attempt replaces it.
+        """
+        self._exec(
+            "UPDATE ia_uploads SET status = 'pending', attempts = 0, next_try_utc = NULL, created_utc = ?"
+            " WHERE id = ? AND status = 'failed'",
+            (format_utc(now), row_id),
+        )
+
     def update_ia(self, row_id: int, **fields) -> None:
         columns = ", ".join(f"{key} = ?" for key in fields)
         self._exec(f"UPDATE ia_uploads SET {columns} WHERE id = ?", (*fields.values(), row_id))

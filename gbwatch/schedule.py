@@ -31,6 +31,47 @@ def teams_from_slug(slug: str) -> tuple[str, str]:
     return away.upper(), home.upper()
 
 
+# Game types that are expected on the page but never watched: preseason.
+IGNORED_GAME_TYPES = ("001",)
+_ANY_SLUG = re.compile(r"\b([a-z]{3}-vs-[a-z]{3}-(\d{10}))\b")
+_warned_unwatched: set[str] = set()
+
+
+def find_unwatched_slugs(html: str, prefixes: tuple[str, ...] | None = None) -> list[str]:
+    """Game slugs on the page whose id prefix is not watched (preseason included)."""
+    if prefixes is None:
+        prefixes = default_prefixes()
+    found: list[str] = []
+    for match in _ANY_SLUG.finditer(html):
+        slug, game_id = match.groups()
+        if slug not in found and not game_id.startswith(prefixes):
+            found.append(slug)
+    return found
+
+
+def warn_unwatched(html: str, prefixes: tuple[str, ...] | None = None) -> list[str]:
+    """Log the games a slate lists but we skip. Unknown game types warn; preseason does not.
+
+    Each slug is reported once per process, because a shift reloads the page often.
+    """
+    unwatched = find_unwatched_slugs(html, prefixes)
+    for slug in unwatched:
+        if slug in _warned_unwatched:
+            continue
+        _warned_unwatched.add(slug)
+        game_id = slug.rsplit("-", 1)[1]
+        away, home = teams_from_slug(slug)
+        if game_id.startswith(IGNORED_GAME_TYPES):
+            log.info("skipping preseason game %s %s@%s", game_id, away, home)
+        else:
+            log.warning(
+                "skipping %s@%s game %s: id prefix %s is not in GAME_ID_PREFIXES; "
+                "add it if this game type should be watched",
+                away, home, game_id, game_id[:5],
+            )
+    return unwatched
+
+
 def find_slugs(html: str, prefixes: tuple[str, ...] | None = None) -> list[str]:
     if prefixes is None:
         prefixes = default_prefixes()
@@ -148,6 +189,7 @@ def get_games(
         raise RuntimeError(f"games page HTTP {page.status_code} for {date_et.isoformat()}")
     games: list[Game] = []
     skip = skip_slugs or set()
+    warn_unwatched(page.text, prefixes)
     for slug in find_slugs(page.text, prefixes):
         if slug in skip:
             continue

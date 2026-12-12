@@ -10,8 +10,8 @@ from pathlib import Path
 from gbwatch.timeutil import et_calendar, utcnow
 
 # NBA game ids are a 3-digit game type (002 regular season, 004 playoffs,
-# 005 play-in) plus the 2-digit year the season started.
-GAME_TYPES = ("002", "004", "005")
+# 005 play-in, 006 NBA Cup championship) plus the 2-digit year the season started.
+GAME_TYPES = ("002", "004", "005", "006")
 # The season start year is the calendar year if the ET date is in September or
 # later, else the previous year. So the new season's prefixes take over on
 # 1 September (ET), before training camp and preseason, and the December to
@@ -27,7 +27,7 @@ def season_start_year(day: date) -> int:
 def default_prefixes(day: date | None = None) -> tuple[str, ...]:
     """Game-id prefixes for the season covering `day` (default: today in ET).
 
-    For example ("00226", "00426", "00526") for any ET date from 2026-09-01
+    For example ("00226", "00426", "00526", "00626") for any ET date from 2026-09-01
     through 2027-08-31.
     """
     if day is None:
