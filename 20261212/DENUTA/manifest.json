@@ -29,6 +29,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600347",
+      "date_et": "2026-12-12",
+      "away": "DEN",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_DENUTA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T04:17:01Z",
+      "last_modified": "Sun, 13 Dec 2026 04:16:43 GMT",
+      "etag": "\"b0ee6fc2b88add1:0\"",
+      "pdf_created": null,
+      "sha256": "9c7e640434e7c1cf49ec6001a711254b2bad004b3e8c5ea65f35669528cebb3d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
