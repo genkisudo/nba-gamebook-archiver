@@ -59,15 +59,31 @@ class Wayback:
             return
         self.store.enqueue_wayback(version_id, target_url, created_at=self.clock.now())
 
-    def drain(self, budget_seconds: float = 2.0) -> None:
-        """Submit and poll queued saves without blocking the watcher for long."""
+    def open_jobs(self) -> list[WaybackJob]:
+        """Jobs that are still in flight: waiting to be (re)submitted, or submitted and unverified."""
+        return self.store.wayback_by_status("pending") + self.store.wayback_by_status("submitted")
+
+    def give_up_at(self, job: WaybackJob) -> datetime:
+        return self._created(job) + GIVE_UP_AFTER
+
+    def _created(self, job: WaybackJob) -> datetime:
+        return parse_utc(job.created_utc) if job.created_utc else self.clock.now()
+
+    def drain(self, budget_seconds: float = 2.0, *, submit: bool = True) -> None:
+        """Submit and poll queued saves without blocking the watcher for long.
+
+        submit=False only polls and verifies jobs Save Page Now already has, and
+        expires jobs past the one-hour limit. It never starts a save, because a
+        save fetches the live book URL and a late one can archive a revision.
+        """
         if not self.enabled():
             return
         deadline = time.monotonic() + budget_seconds
         now = self.clock.now()
+        self._settle_stale(now)
         submitted = self.store.wayback_by_status("submitted")
         slots = self.max_concurrent - len(submitted)
-        if slots > 0:
+        if submit and slots > 0:
             for job in self.store.wayback_ready(now, slots):
                 if time.monotonic() >= deadline:
                     return
@@ -80,8 +96,23 @@ class Wayback:
                 return
             self._poll(job)
 
+    def _settle_stale(self, now: datetime) -> None:
+        """Close out jobs at the one-hour limit even when their next try is later.
+
+        A waiting job is failed. A submitted job gets one last status check and
+        verification, then fails if it is still not a verified snapshot.
+        """
+        for job in self.store.wayback_by_status("pending"):
+            if now - self._created(job) >= GIVE_UP_AFTER:
+                self._expired(job, "expired before submit")
+        for job in self.store.wayback_by_status("submitted"):
+            if now - self._created(job) >= GIVE_UP_AFTER:
+                self._poll(job)
+                if job.id in {j.id for j in self.store.wayback_by_status("submitted")}:
+                    self._expired(job, "still unverified after 1h")
+
     def _expired(self, job: WaybackJob, reason: str) -> bool:
-        created = parse_utc(job.created_utc) if job.created_utc else self.clock.now()
+        created = self._created(job)
         if self.clock.now() - created < GIVE_UP_AFTER:
             return False
         self.store.update_wayback_job(job.id, status="failed", last_error=reason)

@@ -12,6 +12,7 @@ from gbwatch.schedule import book_url
 from gbwatch.session import (
     DEFAULT_BUDGET,
     POLL_LEAD,
+    WAYBACK_IDLE_WINDOW,
     actionable_at,
     is_actionable,
     needs_this_run,
@@ -516,3 +517,220 @@ def test_publisher_baseline_is_taken_before_the_first_tick(tmp_path, monkeypatch
         publisher=Publisher(),
     )
     assert seen[0] == 0 and len(requests) > 0
+
+
+# --- Wayback keep-alive and idle polling --------------------------------------
+
+SNAP = "https://web.archive.org/web/20261119021030/https://statsdmz.nba.com/pdfs/20261118/20261118_MEMCLE_book.pdf"
+WB_ENV = {"IA_ACCESS": "ACCESSKEYVALUE", "IA_SECRET": "SECRETKEYVALUE"}
+
+
+class WaybackServer:
+    """Archive.org stand-in: a save returns a job, the job resolves after `ready_after`."""
+
+    def __init__(self, clock, ready_after=None, snapshot_bytes=PDF):
+        self.clock = clock
+        self.ready_after = ready_after
+        self.snapshot_bytes = snapshot_bytes
+        self.saves = 0
+        self.status_polls = 0
+        self.book_gets = 0
+        self.t0 = clock.now()
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url.endswith("/save"):
+            self.saves += 1
+            return httpx.Response(200, json={"job_id": "job-%d" % self.saves})
+        if "/save/status/" in url:
+            self.status_polls += 1
+            waited = (self.clock.now() - self.t0).total_seconds()
+            if self.ready_after is not None and waited >= self.ready_after:
+                return httpx.Response(200, json={"status": "success", "job_id": "job-1", "wayback_url": SNAP})
+            return httpx.Response(200, json={"status": "pending", "job_id": "job-1"})
+        if "/web/20261119021030id_/" in url:
+            return httpx.Response(200, content=self.snapshot_bytes)
+        if "statsdmz" in url:
+            self.book_gets += 1
+            if request.method == "GET":
+                return httpx.Response(
+                    200, content=PDF, headers={"ETag": '"final"', "Last-Modified": "Thu, 19 Nov 2026 02:10:00 GMT"}
+                )
+            return httpx.Response(
+                200,
+                headers={"ETag": '"final"', "Last-Modified": "Thu, 19 Nov 2026 02:10:00 GMT", "Content-Length": str(len(PDF))},
+            )
+        return httpx.Response(500, text="offline")
+
+
+class FingerprintPublisher:
+    def __init__(self):
+        self.seen = []
+        self.closed = False
+
+    def poll(self, store, _now):
+        self.seen.append(store.progress_fingerprint())
+
+    def close(self):
+        self.closed = True
+
+
+def _final_shift(tmp_path, monkeypatch, *, ready_after, deadline_after, snapshot_bytes=PDF):
+    for key, value in WB_ENV.items():
+        monkeypatch.setenv(key, value)
+    start = datetime(2026, 11, 19, 2, 0, tzinfo=timezone.utc)
+    store = Store(tmp_path)
+    store.save_game(
+        _game(state="FINAL_SEEN", game_status=3, game_status_text="Final", final_seen_utc=start)
+    )
+    store.close()
+    clock = Clock(start)
+    server = WaybackServer(clock, ready_after=ready_after, snapshot_bytes=snapshot_bytes)
+    publisher = FingerprintPublisher()
+    outcome = run_session(
+        Config(data_dir=tmp_path, game_filter="all"),
+        client=httpx.Client(transport=httpx.MockTransport(server)),
+        clock=clock,
+        sleep=lambda seconds: clock.advance(seconds),
+        deadline=start + deadline_after,
+        publisher=publisher,
+    )
+    return start, clock, server, publisher, outcome
+
+
+def _job_states(tmp_path):
+    store = Store(tmp_path)
+    try:
+        return [job.status for job in store.all_wayback_jobs()], [v.wayback_url for v in store.versions("0022600258")]
+    finally:
+        store.close()
+
+
+def test_last_game_shift_stays_alive_until_the_wayback_job_resolves(tmp_path, monkeypatch):
+    start, clock, server, publisher, outcome = _final_shift(
+        tmp_path, monkeypatch, ready_after=300, deadline_after=timedelta(hours=5)
+    )
+    assert outcome == "complete"
+    statuses, urls = _job_states(tmp_path)
+    assert statuses == ["done"] and urls == [SNAP]
+    # Well past the old 30s flush, but nowhere near the one-hour limit.
+    elapsed = (clock.now() - start).total_seconds()
+    assert 300 <= elapsed < 15 * 60
+    assert server.status_polls > 1 and server.saves == 1
+    assert publisher.closed
+    # The publisher saw the job leave "submitted": its last look is not its first.
+    assert publisher.seen[-1] != publisher.seen[0]
+    assert (("done", 1),) in publisher.seen[-1]
+
+
+def test_last_game_shift_gives_up_at_the_one_hour_wayback_limit(tmp_path, monkeypatch):
+    start, clock, server, _publisher, outcome = _final_shift(
+        tmp_path, monkeypatch, ready_after=None, deadline_after=timedelta(hours=5)
+    )
+    assert outcome == "complete"
+    statuses, urls = _job_states(tmp_path)
+    assert statuses == ["failed"] and urls == [None]
+    elapsed = clock.now() - start
+    assert timedelta(minutes=59) <= elapsed <= timedelta(minutes=62)
+
+
+def test_last_game_shift_never_outlives_its_budget_waiting_for_wayback(tmp_path, monkeypatch):
+    start, clock, _server, _publisher, outcome = _final_shift(
+        tmp_path, monkeypatch, ready_after=None, deadline_after=timedelta(minutes=12)
+    )
+    assert outcome == "complete"
+    statuses, _urls = _job_states(tmp_path)
+    assert statuses == ["submitted"]
+    # The archive.org flush after the loop needs a little time, nothing more.
+    assert clock.now() - start <= timedelta(minutes=12, seconds=150)
+
+
+def test_keep_alive_does_not_attach_a_snapshot_of_a_different_book(tmp_path, monkeypatch):
+    _start, _clock, _server, _publisher, _outcome = _final_shift(
+        tmp_path, monkeypatch, ready_after=60, deadline_after=timedelta(hours=5), snapshot_bytes=b"later revision"
+    )
+    statuses, urls = _job_states(tmp_path)
+    # The snapshot was taken 10+ minutes after our fetch and differs: flagged, never attached.
+    assert statuses == ["late_retry"] and urls == [None]
+
+
+def _idle_store(tmp_path, clock, *, submitted_age, pending_age=None):
+    store = Store(tmp_path)
+    store.save_game(_game(state="DONE", game_status=3, game_status_text="Final"))
+    for index, (age, status) in enumerate(((submitted_age, "submitted"), (pending_age, "pending"))):
+        if age is None:
+            continue
+        version = store.insert_version(
+            game_id="0022600258",
+            url=_game().book_url,
+            fetched_utc="2026-11-19T02:10:20Z",
+            sha256=__import__("hashlib").sha256(PDF).hexdigest() if index == 0 else "b" * 64,
+            kind="final" if index == 0 else "post_final",
+            path="/tmp/x%d.pdf" % index,
+            source="live",
+        )
+        store.enqueue_wayback(version.id, _game().book_url, created_at=clock.now() - age)
+        job = store.wayback_by_status("pending")[0]
+        fields = {"status": "submitted", "job_id": "job-1"} if status == "submitted" else {}
+        if fields:
+            store.update_wayback_job(job.id, **fields)
+    store.close()
+
+
+def _idle_run(tmp_path, clock, server, publisher=None):
+    return run_session(
+        Config(data_dir=tmp_path, game_filter="all"),
+        client=httpx.Client(transport=httpx.MockTransport(server)),
+        clock=clock,
+        sleep=lambda seconds: clock.advance(seconds),
+        deadline=clock.now() + timedelta(hours=5),
+        publisher=publisher,
+    )
+
+
+def test_idle_shift_verifies_a_submitted_wayback_job_and_publishes_it(tmp_path, monkeypatch):
+    for key, value in WB_ENV.items():
+        monkeypatch.setenv(key, value)
+    clock = Clock(datetime(2026, 11, 19, 3, 0, tzinfo=timezone.utc))
+    _idle_store(tmp_path, clock, submitted_age=timedelta(minutes=20))
+    server = WaybackServer(clock, ready_after=0)
+    publisher = FingerprintPublisher()
+    assert _idle_run(tmp_path, clock, server, publisher) == "idle"
+    statuses, urls = _job_states(tmp_path)
+    assert statuses == ["done"] and urls == [SNAP]
+    assert server.saves == 0 and server.book_gets == 0
+    assert publisher.seen[-1] != publisher.seen[0]
+    # Manifests are written at the end of the shift, so the Publish step sees it.
+    manifest_text = "".join(p.read_text() for p in tmp_path.rglob("*.json"))
+    assert SNAP in manifest_text
+
+
+def test_idle_shift_never_starts_a_new_save_and_expires_stale_jobs(tmp_path, monkeypatch):
+    for key, value in WB_ENV.items():
+        monkeypatch.setenv(key, value)
+    clock = Clock(datetime(2026, 11, 19, 3, 0, tzinfo=timezone.utc))
+    # One job waiting to be re-saved 10 minutes after it was queued, one 61 minutes old.
+    _idle_store(tmp_path, clock, submitted_age=timedelta(minutes=61), pending_age=timedelta(minutes=10))
+    server = WaybackServer(clock, ready_after=None)
+    start = clock.now()
+    assert _idle_run(tmp_path, clock, server) == "idle"
+    assert server.saves == 0
+    store = Store(tmp_path)
+    by_status = {job.status: job for job in store.all_wayback_jobs()}
+    store.close()
+    # The 61-minute job is closed out; the 10-minute retry is left, not submitted.
+    assert set(by_status) == {"failed", "pending"}
+    assert clock.now() - start <= WAYBACK_IDLE_WINDOW + timedelta(minutes=3)
+
+
+def test_idle_shift_with_nothing_in_flight_returns_without_waiting(tmp_path, monkeypatch):
+    for key, value in WB_ENV.items():
+        monkeypatch.setenv(key, value)
+    clock = Clock(datetime(2026, 11, 19, 3, 0, tzinfo=timezone.utc))
+    store = Store(tmp_path)
+    store.save_game(_game(state="DONE"))
+    store.close()
+    server = WaybackServer(clock)
+    start = clock.now()
+    assert _idle_run(tmp_path, clock, server) == "idle"
+    assert clock.now() == start and server.saves == 0 and server.status_polls == 0

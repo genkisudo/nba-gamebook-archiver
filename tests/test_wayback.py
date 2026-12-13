@@ -497,3 +497,66 @@ def test_snapshot_taken_long_after_the_fetch_that_differs_is_flagged_late_retry(
     assert job.status == "late_retry"
     assert store.get_version(version.id).wayback_url is None
     assert store.get_version(version.id).wayback_mismatch_url.startswith("https://web.archive.org/web/20261119034500/")
+
+
+def _stale_setup(tmp_path, monkeypatch, handler, *, age_minutes, status):
+    monkeypatch.setenv("IA_ACCESS", ACCESS)
+    monkeypatch.setenv("IA_SECRET", SECRET)
+    store = Store(tmp_path)
+    game = _game()
+    store.save_game(game)
+    version = store.insert_version(
+        game_id=game.game_id, url=game.book_url, fetched_utc="2026-11-19T03:11:41Z",
+        sha256=sha256_bytes(ARCHIVED), kind="final", path="/tmp/x.pdf", source="live",
+    )
+    clock = Clock()
+    store.enqueue_wayback(version.id, game.book_url, created_at=clock.now() - __import__("datetime").timedelta(minutes=age_minutes))
+    job = store.wayback_by_status("pending")[0]
+    if status == "submitted":
+        store.update_wayback_job(job.id, status="submitted", job_id="job-1")
+    wayback = Wayback(store, httpx.Client(transport=httpx.MockTransport(handler)), clock, sleeper=lambda _s: None)
+    return store, clock, wayback
+
+
+def test_drain_without_submit_polls_but_never_starts_a_save(tmp_path, monkeypatch):
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "GET", "a save would archive the live URL"
+        if "/save/status/" in str(request.url):
+            return httpx.Response(200, json={"status": "success", "wayback_url": SNAPSHOT})
+        return httpx.Response(200, content=ARCHIVED)
+
+    store, clock, wayback = _stale_setup(tmp_path, monkeypatch, handler, age_minutes=10, status="submitted")
+    # A second job waiting for its retry is left alone.
+    other = store.insert_version(
+        game_id="0022600258", url="u", fetched_utc="2026-11-19T03:12:00Z", sha256="z" * 64,
+        kind="post_final", path="/tmp/y.pdf", source="live",
+    )
+    store.enqueue_wayback(other.id, "u", created_at=clock.now())
+    wayback.drain(submit=False)
+    assert [job.status for job in store.all_wayback_jobs()] == ["done", "pending"]
+    assert store.get_version(1).wayback_url == SNAPSHOT
+
+
+def test_job_at_the_limit_is_closed_even_when_its_next_try_is_later(tmp_path, monkeypatch):
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise AssertionError("an expired waiting job must not be submitted")
+
+    store, _clock, wayback = _stale_setup(tmp_path, monkeypatch, handler, age_minutes=61, status="pending")
+    store.update_wayback_job(1, next_try_utc="2026-11-19T04:30:00Z")
+    wayback.drain(submit=False)
+    job = store.all_wayback_jobs()[0]
+    assert job.status == "failed" and job.last_error == "expired before submit"
+
+
+def test_submitted_job_at_the_limit_gets_a_last_check_then_fails(tmp_path, monkeypatch):
+    polls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        polls.append(str(request.url))
+        return httpx.Response(200, json={"status": "pending"})
+
+    store, _clock, wayback = _stale_setup(tmp_path, monkeypatch, handler, age_minutes=61, status="submitted")
+    store.update_wayback_job(1, next_try_utc="2026-11-19T04:30:00Z")
+    wayback.drain(submit=False)
+    assert len(polls) == 1
+    assert store.all_wayback_jobs()[0].status == "failed"

@@ -37,6 +37,13 @@ log = logging.getLogger("gbwatch.session")
 # enough to notice quarter 4; the book itself stays on that same quiet window.
 POLL_LEAD = timedelta(minutes=15)
 
+# After the last game, keep polling Save Page Now jobs this often. Each job is
+# still only checked on its own cadence (15s status polls, 2/5/10/20 minute retries).
+WAYBACK_STEP_SECONDS = 10.0
+# A shift that watched nothing only checks jobs already submitted, for this long.
+WAYBACK_IDLE_WINDOW = timedelta(seconds=60)
+_WAYBACK_MAX_LOOPS = 2000
+
 # Leave room under the six-hour Actions cap for setup and publishing.
 DEFAULT_BUDGET = timedelta(hours=5)
 
@@ -253,7 +260,6 @@ def _watch_shift(
                 now = clock.now()
                 settle_expired(store, now)
                 if not store.active_games():
-                    _flush_wayback(watcher, clock, sleep)
                     outcome = "complete"
                     break
                 remaining = (deadline - clock.now()).total_seconds()
@@ -277,6 +283,20 @@ def _watch_shift(
             watcher.wayback.drain(budget_seconds=2)
         except Exception:
             log.warning("wayback drain failed")
+    elif outcome in {"complete", "idle"}:
+        # A shift that stored books keeps retrying its Wayback saves until they
+        # resolve, the one-hour limit, or the shift deadline. A shift that
+        # watched nothing only checks saves an earlier shift already submitted.
+        _wayback_pass(
+            watcher,
+            clock,
+            sleep,
+            deadline=deadline,
+            publisher=publisher,
+            store=store,
+            submit=polled,
+            window=None if polled else WAYBACK_IDLE_WINDOW,
+        )
     _flush_ia(watcher, clock, sleep, publisher=publisher, store=store)
     finals = sum(any(v.kind == "final" for v in store.versions(g.game_id)) for g in store.all_games())
     log.info("actions outcome=%s finals=%s active=%s", outcome, finals, len(store.active_games()))
@@ -333,20 +353,52 @@ def _flush_ia(watcher: Watcher, clock, sleep, *, rounds: int = 12, publisher=Non
             publisher.close()
 
 
-def _flush_wayback(watcher: Watcher, clock, sleep, *, window: timedelta = timedelta(seconds=30)) -> None:
-    """Poll Save Page Now jobs that are already in flight. Do not wait out the long backoff."""
+def _wayback_pass(
+    watcher: Watcher,
+    clock,
+    sleep,
+    *,
+    deadline: datetime,
+    publisher=None,
+    store=None,
+    submit: bool,
+    window: timedelta | None = None,
+) -> None:
+    """Resolve Save Page Now jobs before the shift ends.
+
+    submit=True (a shift that stored books): poll, retry and verify every open
+    job on its normal cadence until none is left, the oldest job reaches the
+    one-hour limit, or the shift deadline passes. A job that resolves is
+    published like any other change.
+
+    submit=False (a shift that watched nothing): poll and verify submitted jobs
+    for at most `window`, and expire jobs past the limit. It never starts a
+    save, since a save now would fetch the live URL and could archive a later
+    revision of the book.
+    """
     wayback: Wayback = watcher.wayback
     if not wayback.enabled():
         return
-    end = clock.now() + window
-    for _ in range(15):
-        if clock.now() >= end:
+    started = clock.now()
+    for _ in range(_WAYBACK_MAX_LOOPS):
+        try:
+            wayback.drain(budget_seconds=2, submit=submit)
+        except Exception:
+            log.warning("wayback drain failed")
             return
-        wayback.drain(budget_seconds=2)
+        _drain_ia(watcher)
+        _poll_publisher(publisher, store, clock)
+        jobs = wayback.open_jobs() if submit else watcher.store.wayback_by_status("submitted")
+        if not jobs:
+            return
         now = clock.now()
-        if not watcher.store.wayback_ready(now, 10) and not watcher.store.wayback_by_status("submitted"):
+        end = min(deadline, max(wayback.give_up_at(job) for job in jobs))
+        if window is not None:
+            end = min(end, started + window)
+        if now >= end:
+            log.info("wayback: %s job(s) still open; leaving them for a later shift", len(jobs))
             return
-        sleep(2)
+        sleep(max(1.0, min(WAYBACK_STEP_SECONDS, (end - now).total_seconds())))
 
 
 def _log_idle(store, deadline: datetime, outcome: str) -> None:
