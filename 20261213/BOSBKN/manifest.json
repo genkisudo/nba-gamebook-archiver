@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600349",
+      "date_et": "2026-12-13",
+      "away": "BOS",
+      "home": "BKN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_BOSBKN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T22:02:09Z",
+      "last_modified": "Sun, 13 Dec 2026 22:01:36 GMT",
+      "etag": "W/\"701d92854d8bdd1:0\"",
+      "pdf_created": null,
+      "sha256": "7a7bfe03d766fb29c2dd1208c82ba91d57ec4e0ece412e2237051a41b5f93263",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
