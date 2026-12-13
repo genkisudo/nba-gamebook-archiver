@@ -4,7 +4,7 @@
   "away": "MIN",
   "home": "PHX",
   "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_MINPHX_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600346",
@@ -365,6 +365,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600346",
+      "date_et": "2026-12-12",
+      "away": "MIN",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_MINPHX_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T04:34:46Z",
+      "last_modified": "Sun, 13 Dec 2026 04:34:25 GMT",
+      "etag": "\"91b7b3bbb8add1:0\"",
+      "pdf_created": null,
+      "sha256": "a4e3e054be1c55257cb8d914f4c4078049da5b35e7cc29c556040cb26ad476d6",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600346",
+      "date_et": "2026-12-12",
+      "away": "MIN",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_MINPHX_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-13T04:35:46Z",
+      "last_modified": "Sun, 13 Dec 2026 04:35:38 GMT",
+      "etag": "\"f01e767bb8add1:0\"",
+      "pdf_created": "2026-12-13T04:35:38Z",
+      "sha256": "47042ce9ce41613490bb4e1c3e3aff92dfdbeff03777872cb362a7137cc60b7b",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261212/MINPHX/20261213T043546Z_47042ce9.pdf"
     }
   ]
 }
