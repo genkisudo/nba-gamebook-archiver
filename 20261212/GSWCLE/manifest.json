@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600344",
+      "date_et": "2026-12-12",
+      "away": "GSW",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_GSWCLE_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T03:18:38Z",
+      "last_modified": "Sun, 13 Dec 2026 03:17:25 GMT",
+      "etag": "\"1e54aa79b08add1:0\"",
+      "pdf_created": null,
+      "sha256": "6e2f719a40cd6e5e21e24ac953e6935fb51c3b536ac1f6179b382f7ac742229b",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
