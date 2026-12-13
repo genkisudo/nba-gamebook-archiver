@@ -4,7 +4,7 @@
   "away": "DEN",
   "home": "UTA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_DENUTA_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600347",
@@ -341,6 +341,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600347",
+      "date_et": "2026-12-12",
+      "away": "DEN",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_DENUTA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T04:59:11Z",
+      "last_modified": "Sun, 13 Dec 2026 04:58:32 GMT",
+      "etag": "\"50f9489abe8add1:0\"",
+      "pdf_created": null,
+      "sha256": "f014438cc209c21764909e71dd684492a828b6c36115b3e1c9114c1c75c6c0d2",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600347",
+      "date_et": "2026-12-12",
+      "away": "DEN",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_DENUTA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-13T05:00:11Z",
+      "last_modified": "Sun, 13 Dec 2026 04:59:33 GMT",
+      "etag": "W/\"9ec0bdbebe8add1:0\"",
+      "pdf_created": "2026-12-13T04:59:33Z",
+      "sha256": "70a69a021d226d392e46c75581a13369388c1329f349ba4678d0716819e2a431",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261212/DENUTA/20261213T050011Z_70a69a02.pdf"
     }
   ]
 }
