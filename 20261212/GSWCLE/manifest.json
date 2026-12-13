@@ -4,7 +4,7 @@
   "away": "GSW",
   "home": "CLE",
   "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_GSWCLE_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600344",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600344",
+      "date_et": "2026-12-12",
+      "away": "GSW",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_GSWCLE_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-13T03:30:10Z",
+      "last_modified": "Sun, 13 Dec 2026 03:29:40 GMT",
+      "etag": "\"5eed1230b28add1:0\"",
+      "pdf_created": "2026-12-13T03:29:40Z",
+      "sha256": "85d87c4d09d28806508190bfba63379438dbcff450742253cbfcb4cab6e897f5",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261212/GSWCLE/20261213T033010Z_85d87c4d.pdf"
     }
   ]
 }
