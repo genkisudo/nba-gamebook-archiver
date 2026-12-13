@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600347",
+  "date_et": "2026-12-12",
+  "away": "DEN",
+  "home": "UTA",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_DENUTA_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600347",
+      "date_et": "2026-12-12",
+      "away": "DEN",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_DENUTA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T04:15:00Z",
+      "last_modified": "Sun, 13 Dec 2026 04:13:09 GMT",
+      "etag": "\"73863243b88add1:0\"",
+      "pdf_created": null,
+      "sha256": "6507f3f81d9f0bad3209bba6c8ac08cc505e3fbbb6c2ba5bdd969c5825811dea",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
