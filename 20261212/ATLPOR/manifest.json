@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600348",
+      "date_et": "2026-12-12",
+      "away": "ATL",
+      "home": "POR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_ATLPOR_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T05:18:20Z",
+      "last_modified": "Sun, 13 Dec 2026 05:18:09 GMT",
+      "etag": "W/\"2dcd6e57c18add1:0\"",
+      "pdf_created": null,
+      "sha256": "09684d4a09783241cd8418d16df2de06ee2f34d954857f86b333127c6ab0fd67",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
