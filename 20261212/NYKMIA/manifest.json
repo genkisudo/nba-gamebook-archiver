@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600345",
+      "date_et": "2026-12-12",
+      "away": "NYK",
+      "home": "MIA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_NYKMIA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T03:22:10Z",
+      "last_modified": "Sun, 13 Dec 2026 03:21:23 GMT",
+      "etag": "\"671988b18add1:0\"",
+      "pdf_created": null,
+      "sha256": "803af20b05ec2ea1e739aa560adcee739a537713b775522aca236e0ebb9d4db4",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
