@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600341",
+      "date_et": "2026-12-12",
+      "away": "MIL",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_MILMEM_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T00:12:50Z",
+      "last_modified": "Sun, 13 Dec 2026 00:12:15 GMT",
+      "etag": "W/\"cd9c8d9b968add1:0\"",
+      "pdf_created": null,
+      "sha256": "a06b817d963e4a58b209535a5913d4477ae5b6a76032fd6caf1d036c5ece3413",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
