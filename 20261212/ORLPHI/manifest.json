@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600343",
+      "date_et": "2026-12-12",
+      "away": "ORL",
+      "home": "PHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_ORLPHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T02:32:52Z",
+      "last_modified": "Sun, 13 Dec 2026 02:32:27 GMT",
+      "etag": "\"a9b28e31aa8add1:0\"",
+      "pdf_created": null,
+      "sha256": "ab1749ab9ce5afa0bd7af7661a88c254a447575c7648c5b69eef35a20ff5a9ca",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

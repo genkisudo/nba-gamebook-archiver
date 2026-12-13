@@ -4,7 +4,7 @@
   "away": "CHA",
   "home": "WAS",
   "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_CHAWAS_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600342",
@@ -341,6 +341,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600342",
+      "date_et": "2026-12-12",
+      "away": "CHA",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_CHAWAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T02:32:45Z",
+      "last_modified": "Sun, 13 Dec 2026 02:32:17 GMT",
+      "etag": "\"7041e72baa8add1:0\"",
+      "pdf_created": null,
+      "sha256": "85e0891cf954a9b7a99727d5b5a7bec556bb182f0ec5852ca038019f7bdf23a9",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600342",
+      "date_et": "2026-12-12",
+      "away": "CHA",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_CHAWAS_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-13T02:33:45Z",
+      "last_modified": "Sun, 13 Dec 2026 02:32:49 GMT",
+      "etag": "\"cffa163faa8add1:0\"",
+      "pdf_created": "2026-12-13T02:32:49Z",
+      "sha256": "2ef405136827b8a339f45004c2aa6f55eb2d0fad0638d1fab8ff28d0f952b418",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261212/CHAWAS/20261213T023345Z_2ef40513.pdf"
     }
   ]
 }
