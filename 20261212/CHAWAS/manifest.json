@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600342",
+      "date_et": "2026-12-12",
+      "away": "CHA",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261212/20261212_CHAWAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-13T02:06:36Z",
+      "last_modified": "Sun, 13 Dec 2026 02:06:14 GMT",
+      "etag": "\"b81df887a68add1:0\"",
+      "pdf_created": null,
+      "sha256": "ccecb736f4b91e0035162e67f5f8de9a1e99ac2d23d7588687fabd843d6548cf",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
