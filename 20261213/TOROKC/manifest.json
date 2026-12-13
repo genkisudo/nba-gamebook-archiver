@@ -4,7 +4,7 @@
   "away": "TOR",
   "home": "OKC",
   "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_TOROKC_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600350",
@@ -437,6 +437,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600350",
+      "date_et": "2026-12-13",
+      "away": "TOR",
+      "home": "OKC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_TOROKC_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-13T23:09:21Z",
+      "last_modified": "Sun, 13 Dec 2026 23:09:05 GMT",
+      "etag": "\"39d85af3568bdd1:0\"",
+      "pdf_created": "2026-12-13T23:09:05Z",
+      "sha256": "545df7e6b36cc649587ac8b69605e6716dabc4b5cc1d7931ceab1519e2ebfcd9",
+      "wayback_url": "https://web.archive.org/web/20261213230936/https://statsdmz.nba.com/pdfs/20261213/20261213_TOROKC_book.pdf?t=1797203361945",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-13T23:10:01Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261213/TOROKC/20261213T230921Z_545df7e6.pdf"
     }
   ]
 }
