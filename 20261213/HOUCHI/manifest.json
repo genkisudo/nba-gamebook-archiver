@@ -197,6 +197,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600352",
+      "date_et": "2026-12-13",
+      "away": "HOU",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_HOUCHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-14T01:10:19Z",
+      "last_modified": "Mon, 14 Dec 2026 01:10:11 GMT",
+      "etag": "W/\"9bee4ede678bdd1:0\"",
+      "pdf_created": null,
+      "sha256": "891eab0169d71f6102e654f9c9af63fbf61690c0f2dd0678d63755cff231baae",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
