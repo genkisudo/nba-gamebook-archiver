@@ -4,7 +4,7 @@
   "away": "HOU",
   "home": "CHI",
   "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_HOUCHI_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600352",
@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600352",
+      "date_et": "2026-12-13",
+      "away": "HOU",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_HOUCHI_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-14T01:19:20Z",
+      "last_modified": "Mon, 14 Dec 2026 01:18:57 GMT",
+      "etag": "W/\"85406517698bdd1:0\"",
+      "pdf_created": "2026-12-14T01:18:56Z",
+      "sha256": "9fa6985e5add40a414c63d37aa902ba208311bc847aa88832aae57da93358556",
+      "wayback_url": "https://web.archive.org/web/20261214011931/https://statsdmz.nba.com/pdfs/20261213/20261213_HOUCHI_book.pdf?t=1797211160854",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-14T01:19:53Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261213/HOUCHI/20261214T011920Z_9fa6985e.pdf"
     }
   ]
 }
