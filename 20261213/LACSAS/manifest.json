@@ -4,7 +4,7 @@
   "away": "LAC",
   "home": "SAS",
   "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_LACSAS_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600353",
@@ -461,6 +461,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600353",
+      "date_et": "2026-12-13",
+      "away": "LAC",
+      "home": "SAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_LACSAS_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-14T02:47:40Z",
+      "last_modified": "Mon, 14 Dec 2026 02:47:22 GMT",
+      "etag": "\"0299171758bdd1:0\"",
+      "pdf_created": "2026-12-14T02:47:22Z",
+      "sha256": "cc1dcccf38e08df323e469e6b63d2080c97ff4b3553d6006fa988a06b304c28a",
+      "wayback_url": "https://web.archive.org/web/20261214024751/https://statsdmz.nba.com/pdfs/20261213/20261213_LACSAS_book.pdf?t=1797216460375",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-14T02:48:14Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261213/LACSAS/20261214T024740Z_cc1dcccf.pdf"
     }
   ]
 }
