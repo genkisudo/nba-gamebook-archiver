@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600353",
+      "date_et": "2026-12-13",
+      "away": "LAC",
+      "home": "SAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_LACSAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-14T01:49:02Z",
+      "last_modified": "Mon, 14 Dec 2026 01:48:54 GMT",
+      "etag": "W/\"7ff5f7466d8bdd1:0\"",
+      "pdf_created": null,
+      "sha256": "95c7e010943f38e7e089bd583e644bf00413aa1be86990800e1b74f32a324021",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
