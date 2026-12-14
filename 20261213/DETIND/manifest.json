@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600351",
+      "date_et": "2026-12-13",
+      "away": "DET",
+      "home": "IND",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_DETIND_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-14T00:23:14Z",
+      "last_modified": "Mon, 14 Dec 2026 00:22:52 GMT",
+      "etag": "\"359d641618bdd1:0\"",
+      "pdf_created": null,
+      "sha256": "088a32a584c528c1721602a215122d45cbefd3925b24e239b81a736ba3a831c0",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
