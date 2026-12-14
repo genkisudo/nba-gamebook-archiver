@@ -4,7 +4,7 @@
   "away": "DET",
   "home": "IND",
   "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_DETIND_book.pdf",
-  "state": "FINAL_SEEN",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600351",
@@ -389,6 +389,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600351",
+      "date_et": "2026-12-13",
+      "away": "DET",
+      "home": "IND",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261213/20261213_DETIND_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-14T00:46:47Z",
+      "last_modified": "Mon, 14 Dec 2026 00:46:17 GMT",
+      "etag": "\"32c08b87648bdd1:0\"",
+      "pdf_created": "2026-12-14T00:46:17Z",
+      "sha256": "3e54d9005e75e1624e92048f559f953eac8fc2c3170664ccf290b67f07dcfbdc",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-14T00:47:39Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261213/DETIND/20261214T004647Z_3e54d900.pdf"
     }
   ]
 }
