@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600357",
+      "date_et": "2026-12-14",
+      "away": "PHI",
+      "home": "ORL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_PHIORL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T01:54:02Z",
+      "last_modified": "Tue, 15 Dec 2026 01:53:27 GMT",
+      "etag": "\"5348c13378cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "2e284238dc9db06048a994684cabd69705e8086fb7e7f5ec54b184779590981d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
