@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600365",
+      "date_et": "2026-12-14",
+      "away": "NOP",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_NOPLAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T04:53:04Z",
+      "last_modified": "Tue, 15 Dec 2026 04:52:52 GMT",
+      "etag": "W/\"77bd3324508cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "2c736a15a64950f743a67cc7a674e7d75fd21ae867775eeabcd06cf14dda0df8",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
