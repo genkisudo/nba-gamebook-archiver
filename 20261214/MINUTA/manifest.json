@@ -197,6 +197,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600364",
+      "date_et": "2026-12-14",
+      "away": "MIN",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_MINUTA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T04:13:32Z",
+      "last_modified": "Tue, 15 Dec 2026 04:12:51 GMT",
+      "etag": "W/\"4a17ff8c4a8cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "4755dadebc1276571c8bcc310febcff3604768a0f6652d02ecab01059359e8c6",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
