@@ -4,7 +4,7 @@
   "away": "ATL",
   "home": "PHX",
   "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_ATLPHX_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600363",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600363",
+      "date_et": "2026-12-14",
+      "away": "ATL",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_ATLPHX_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-15T04:26:32Z",
+      "last_modified": "Tue, 15 Dec 2026 04:26:08 GMT",
+      "etag": "\"dbd153684c8cdd1:0\"",
+      "pdf_created": "2026-12-15T04:26:08Z",
+      "sha256": "f5ce19da68e36388596dba8e4a434cdf7c1bd1c27bd5554b8b403eb973bfae87",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-15T04:27:31Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261214/ATLPHX/20261215T042632Z_f5ce19da.pdf"
     }
   ]
 }
