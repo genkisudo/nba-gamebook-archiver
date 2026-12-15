@@ -4,7 +4,7 @@
   "away": "MIN",
   "home": "UTA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_MINUTA_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600364",
@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600364",
+      "date_et": "2026-12-14",
+      "away": "MIN",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_MINUTA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-15T04:24:32Z",
+      "last_modified": "Tue, 15 Dec 2026 04:24:24 GMT",
+      "etag": "\"a5fa3b2a4c8cdd1:0\"",
+      "pdf_created": "2026-12-15T04:24:24Z",
+      "sha256": "16a5803841c99a4466da697f71659944c692d081927909573718df95e92f5111",
+      "wayback_url": "https://web.archive.org/web/20261215042447/https://statsdmz.nba.com/pdfs/20261214/20261214_MINUTA_book.pdf?t=1797308672923",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-15T04:25:32Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261214/MINUTA/20261215T042432Z_16a58038.pdf"
     }
   ]
 }
