@@ -4,7 +4,7 @@
   "away": "TOR",
   "home": "CHA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_TORCHA_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600355",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600355",
+      "date_et": "2026-12-14",
+      "away": "TOR",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_TORCHA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-15T02:33:15Z",
+      "last_modified": "Tue, 15 Dec 2026 02:33:01 GMT",
+      "etag": "\"4adc79b3c8cdd1:0\"",
+      "pdf_created": "2026-12-15T02:33:01Z",
+      "sha256": "cc24912cc916ad4a834bd4a5a0095811ca2965b7099a559703c9970e77adc4be",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261214/TORCHA/20261215T023315Z_cc24912c.pdf"
     }
   ]
 }
