@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600360",
+      "date_et": "2026-12-14",
+      "away": "MIL",
+      "home": "DAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_MILDAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T03:19:07Z",
+      "last_modified": "Tue, 15 Dec 2026 03:18:32 GMT",
+      "etag": "W/\"19c81f6428cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "03cd7127921003e52715d1ae758ee25c89a00ee2b73c2c5524e171051956ecbe",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
