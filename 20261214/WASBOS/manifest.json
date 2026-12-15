@@ -4,7 +4,7 @@
   "away": "WAS",
   "home": "BOS",
   "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_WASBOS_book.pdf",
-  "state": "LIVE",
+  "state": "FINAL_SEEN",
   "versions": [
     {
       "game_id": "0022600358",
