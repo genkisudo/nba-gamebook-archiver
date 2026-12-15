@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600362",
+      "date_et": "2026-12-14",
+      "away": "NYK",
+      "home": "HOU",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_NYKHOU_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T03:58:12Z",
+      "last_modified": "Tue, 15 Dec 2026 03:58:00 GMT",
+      "etag": "\"e33b3e7a488cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "ec8972d4a8d235ddfe2f99cd67ce107e8c244bbddc32cf8812b639bc3e4925d4",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
