@@ -4,7 +4,7 @@
   "away": "NYK",
   "home": "HOU",
   "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_NYKHOU_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600362",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600362",
+      "date_et": "2026-12-14",
+      "away": "NYK",
+      "home": "HOU",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_NYKHOU_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-15T04:02:12Z",
+      "last_modified": "Tue, 15 Dec 2026 04:02:06 GMT",
+      "etag": "W/\"d7fe95c498cdd1:0\"",
+      "pdf_created": "2026-12-15T04:02:06Z",
+      "sha256": "18b71448adb5a7bf3bac6bb330c2038d7d44f1ce880ae3102e0f01892465a5b9",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-15T04:03:03Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261214/NYKHOU/20261215T040212Z_18b71448.pdf"
     }
   ]
 }
