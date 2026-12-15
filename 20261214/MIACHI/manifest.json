@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600359",
+      "date_et": "2026-12-14",
+      "away": "MIA",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_MIACHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T03:10:07Z",
+      "last_modified": "Tue, 15 Dec 2026 03:10:04 GMT",
+      "etag": "W/\"cd34c7c7418cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "06e700a743e09f7647f7b68c1d50a22a8fac6415211a270d8333bd5ab867d267",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
