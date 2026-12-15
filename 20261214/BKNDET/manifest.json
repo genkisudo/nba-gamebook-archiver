@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600356",
+      "date_et": "2026-12-14",
+      "away": "BKN",
+      "home": "DET",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_BKNDET_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T02:04:06Z",
+      "last_modified": "Tue, 15 Dec 2026 02:03:58 GMT",
+      "etag": "W/\"7457fd8b388cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "24d968b888c36bb65866dd2c049aba9cbfd123e67dbf4116d9b641c255a90c2e",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
