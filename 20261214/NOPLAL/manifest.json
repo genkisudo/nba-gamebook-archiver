@@ -4,7 +4,7 @@
   "away": "NOP",
   "home": "LAL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_NOPLAL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600365",
@@ -389,6 +389,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600365",
+      "date_et": "2026-12-14",
+      "away": "NOP",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_NOPLAL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-15T05:31:14Z",
+      "last_modified": "Tue, 15 Dec 2026 05:30:34 GMT",
+      "etag": "W/\"19446b68558cdd1:0\"",
+      "pdf_created": "2026-12-15T05:30:34Z",
+      "sha256": "f57f6dafa038382f2dec253c5ae553b09e68135c54ad1f33a9fdbeba4f0039a1",
+      "wayback_url": "https://web.archive.org/web/20261215053130/https://statsdmz.nba.com/pdfs/20261214/20261214_NOPLAL_book.pdf?t=1797312674580",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-15T05:32:33Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261214/NOPLAL/20261215T053114Z_f57f6daf.pdf"
     }
   ]
 }
