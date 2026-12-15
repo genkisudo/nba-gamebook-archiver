@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600363",
+      "date_et": "2026-12-14",
+      "away": "ATL",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_ATLPHX_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T04:16:32Z",
+      "last_modified": "Tue, 15 Dec 2026 04:16:15 GMT",
+      "etag": "\"875fa164b8cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "527c6adc9b6710772616340507145d75a84aeaf5a0dacfffc1b84a8d5b8e3d65",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
