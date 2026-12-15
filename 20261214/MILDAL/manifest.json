@@ -4,7 +4,7 @@
   "away": "MIL",
   "home": "DAL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_MILDAL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600360",
@@ -269,6 +269,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600360",
+      "date_et": "2026-12-14",
+      "away": "MIL",
+      "home": "DAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_MILDAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T03:23:08Z",
+      "last_modified": "Tue, 15 Dec 2026 03:22:48 GMT",
+      "etag": "W/\"79f3168f438cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "c78e0cd0f71098cbcb197c4e67844ac6a8d3ca5e72043975de112f97b1b830eb",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600360",
+      "date_et": "2026-12-14",
+      "away": "MIL",
+      "home": "DAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_MILDAL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-15T03:24:38Z",
+      "last_modified": "Tue, 15 Dec 2026 03:24:15 GMT",
+      "etag": "\"a4e253c3438cdd1:0\"",
+      "pdf_created": "2026-12-15T03:24:15Z",
+      "sha256": "ebb32bfea3e01eb237f4dee4bcc3deedb1292e0603808b3debeaae205e465217",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261214/MILDAL/20261215T032438Z_ebb32bfe.pdf"
     }
   ]
 }
