@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600355",
+      "date_et": "2026-12-14",
+      "away": "TOR",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261214/20261214_TORCHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-15T02:10:12Z",
+      "last_modified": "Tue, 15 Dec 2026 02:10:08 GMT",
+      "etag": "W/\"f6d2a068398cdd1:0\"",
+      "pdf_created": null,
+      "sha256": "8685358e2e47748d374849cbb6a27b242071a0fdeaa2f7b81a641ba9a00f7fe5",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
