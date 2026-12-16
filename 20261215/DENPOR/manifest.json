@@ -509,6 +509,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600367",
+      "date_et": "2026-12-15",
+      "away": "DEN",
+      "home": "POR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261215/20261215_DENPOR_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-16T06:48:55Z",
+      "last_modified": "Wed, 16 Dec 2026 06:48:22 GMT",
+      "etag": "\"fcbb971298ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "e479e046ba3990365e7a322cd209f5f1a7a17f37254591066c1151451b44c18d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
