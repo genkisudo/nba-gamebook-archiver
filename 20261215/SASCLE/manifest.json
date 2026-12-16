@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600366",
+  "date_et": "2026-12-15",
+  "away": "SAS",
+  "home": "CLE",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261215/20261215_SASCLE_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600366",
+      "date_et": "2026-12-15",
+      "away": "SAS",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261215/20261215_SASCLE_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-16T02:45:01Z",
+      "last_modified": "Wed, 16 Dec 2026 02:44:15 GMT",
+      "etag": "W/\"f0d3b65678ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "0aa7fc1cfa092dc58983365617e017198193e96485a4d20823bfc0be4901fe0a",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
