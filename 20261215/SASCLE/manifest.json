@@ -29,6 +29,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600366",
+      "date_et": "2026-12-15",
+      "away": "SAS",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261215/20261215_SASCLE_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-16T02:48:05Z",
+      "last_modified": "Wed, 16 Dec 2026 02:47:25 GMT",
+      "etag": "\"77aa85c878ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "8b7ff54a8f5af468de03a888f4eb0c3db14ae15ef2d17fbbdd8938c9f0af59f3",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
