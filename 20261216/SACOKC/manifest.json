@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600378",
+      "date_et": "2026-12-16",
+      "away": "SAC",
+      "home": "OKC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_SACOKC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T02:56:27Z",
+      "last_modified": "Thu, 17 Dec 2026 02:56:22 GMT",
+      "etag": "W/\"3c15b532d28ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "273882b4ae49999d6bef0ce9c8fe0bd3abe15d99e2808fb0b84029448b1876bb",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600377",
+      "date_et": "2026-12-16",
+      "away": "NYK",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_NYKNOP_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T02:56:27Z",
+      "last_modified": "Thu, 17 Dec 2026 02:56:11 GMT",
+      "etag": "\"5e58632cd28ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "62f04ccabd35ec9a3df6494ffa9b2d62a46bcf9af8e9b1c7c308c7773547a379",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
