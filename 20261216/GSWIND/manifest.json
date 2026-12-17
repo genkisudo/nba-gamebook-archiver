@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600371",
+      "date_et": "2026-12-16",
+      "away": "GSW",
+      "home": "IND",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_GSWIND_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T02:15:08Z",
+      "last_modified": "Thu, 17 Dec 2026 02:14:12 GMT",
+      "etag": "\"cd87f64ecc8ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "ff24428f14cf288d24fc0320a251cbdbb1614073b2a78955ce38ecf7d4f623b8",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

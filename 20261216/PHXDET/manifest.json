@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600370",
+      "date_et": "2026-12-16",
+      "away": "PHX",
+      "home": "DET",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_PHXDET_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T02:14:08Z",
+      "last_modified": "Thu, 17 Dec 2026 02:14:01 GMT",
+      "etag": "\"19646948cc8ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "10aa9f2fe0effbdfbce74e5436346e33739ad63d5fc4f67733a1c163206b9156",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
