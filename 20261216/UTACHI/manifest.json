@@ -4,7 +4,7 @@
   "away": "UTA",
   "home": "CHI",
   "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_UTACHI_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600375",
@@ -245,6 +245,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600375",
+      "date_et": "2026-12-16",
+      "away": "UTA",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_UTACHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T03:26:33Z",
+      "last_modified": "Thu, 17 Dec 2026 03:25:36 GMT",
+      "etag": "\"78e8248d68ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "0969b93e751ff9cdbfb098f5df0aa2e79664c40e85b4e24018760326945bdd51",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": "20261216/UTACHI/20261217T032633Z_0969b93e.pdf"
+    },
+    {
+      "game_id": "0022600375",
+      "date_et": "2026-12-16",
+      "away": "UTA",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_UTACHI_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-17T03:27:02Z",
+      "last_modified": "Thu, 17 Dec 2026 03:26:56 GMT",
+      "etag": "W/\"785fb277d68ddd1:0\"",
+      "pdf_created": "2026-12-17T03:26:56Z",
+      "sha256": "2380e9c790d1d1bb95e5626b085fcd54dbb1afd3aa0b8808f0a353f30fc75f9f",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261216/UTACHI/20261217T032702Z_2380e9c7.pdf"
     }
   ]
 }
