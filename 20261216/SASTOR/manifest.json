@@ -4,7 +4,7 @@
   "away": "SAS",
   "home": "TOR",
   "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_SASTOR_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600374",
@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600374",
+      "date_et": "2026-12-16",
+      "away": "SAS",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_SASTOR_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-17T02:58:59Z",
+      "last_modified": "Thu, 17 Dec 2026 02:58:41 GMT",
+      "etag": "W/\"6d63a085d28ddd1:0\"",
+      "pdf_created": "2026-12-17T02:58:41Z",
+      "sha256": "870325e1ef83352ab5e92fca609da9bb5935ca6a8927bd4b5e431d33c55cd37f",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-17T02:59:29Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261216/SASTOR/20261217T025859Z_870325e1.pdf"
     }
   ]
 }
