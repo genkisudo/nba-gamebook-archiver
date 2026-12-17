@@ -4,7 +4,7 @@
   "away": "LAC",
   "home": "CHA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_LACCHA_book.pdf",
-  "state": "LIVE",
+  "state": "FINAL_SEEN",
   "versions": [
     {
       "game_id": "0022600369",
