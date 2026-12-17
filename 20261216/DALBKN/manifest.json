@@ -4,7 +4,7 @@
   "away": "DAL",
   "home": "BKN",
   "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_DALBKN_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600373",
@@ -317,6 +317,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600373",
+      "date_et": "2026-12-16",
+      "away": "DAL",
+      "home": "BKN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_DALBKN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T03:09:31Z",
+      "last_modified": "Thu, 17 Dec 2026 03:08:38 GMT",
+      "etag": "\"4167a0e9d38ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "d1a67b461e598e05a74a269e11d8bee6a26051fc978e6911725ef418c9a9af81",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": "20261216/DALBKN/20261217T030931Z_d1a67b46.pdf"
+    },
+    {
+      "game_id": "0022600373",
+      "date_et": "2026-12-16",
+      "away": "DAL",
+      "home": "BKN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_DALBKN_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-17T03:10:31Z",
+      "last_modified": "Thu, 17 Dec 2026 03:10:23 GMT",
+      "etag": "\"574fbb27d48ddd1:0\"",
+      "pdf_created": "2026-12-17T03:10:22Z",
+      "sha256": "3ed3d3b41dfd3727f0c04e1e90691f448194c721da9d705965cb88ee1fba514c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261216/DALBKN/20261217T031031Z_3ed3d3b4.pdf"
     }
   ]
 }

@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600376",
+      "date_et": "2026-12-16",
+      "away": "MIA",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_MIAMEM_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T03:09:31Z",
+      "last_modified": "Thu, 17 Dec 2026 03:09:03 GMT",
+      "etag": "\"903b64f8d38ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "b0ce0c340837a3ab97af657e25f0276ccd5326752c4468513a5f416c1a65ad65",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
