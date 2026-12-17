@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600379",
+      "date_et": "2026-12-16",
+      "away": "MIL",
+      "home": "HOU",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_MILHOU_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T03:37:32Z",
+      "last_modified": "Thu, 17 Dec 2026 03:37:20 GMT",
+      "etag": "\"c2b4cecd78ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "b5223100a81692ef7dfa0aeb189ee7c096bc5ba2cf6d0c594f018907810e68b6",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
