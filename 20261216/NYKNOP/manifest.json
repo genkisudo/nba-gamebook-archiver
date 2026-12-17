@@ -4,7 +4,7 @@
   "away": "NYK",
   "home": "NOP",
   "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_NYKNOP_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600377",
@@ -485,6 +485,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600377",
+      "date_et": "2026-12-16",
+      "away": "NYK",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_NYKNOP_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-17T03:57:57Z",
+      "last_modified": "Thu, 17 Dec 2026 03:57:34 GMT",
+      "etag": "W/\"8976dbfda8ddd1:0\"",
+      "pdf_created": "2026-12-17T03:57:34Z",
+      "sha256": "d7274e27e84d2ffff6f04982dab584e323b3ea56777f74cfab5b677bc5fad6f1",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-17T03:58:34Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261216/NYKNOP/20261217T035757Z_d7274e27.pdf"
     }
   ]
 }
