@@ -29,6 +29,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600373",
+      "date_et": "2026-12-16",
+      "away": "DAL",
+      "home": "BKN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_DALBKN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T02:20:08Z",
+      "last_modified": "Thu, 17 Dec 2026 02:19:24 GMT",
+      "etag": "\"abafdf8cd8ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "5c665b49d329fe93e9ecc0173f4e1b380e23688844a920dcd1451a1acc644b4d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

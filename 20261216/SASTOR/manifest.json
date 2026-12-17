@@ -29,6 +29,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600374",
+      "date_et": "2026-12-16",
+      "away": "SAS",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_SASTOR_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T02:20:08Z",
+      "last_modified": "Thu, 17 Dec 2026 02:19:35 GMT",
+      "etag": "\"0fcfcecd8ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "d5f09c2a616f039d98655a7098aa1ce6be826a86e12d7d715deda631da261f3c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
