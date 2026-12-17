@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600369",
+      "date_et": "2026-12-16",
+      "away": "LAC",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_LACCHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T01:50:00Z",
+      "last_modified": "Thu, 17 Dec 2026 01:49:16 GMT",
+      "etag": "\"2e3321d3c88ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "c668af697dc9b70fe3122c0708e336171e62a64d6a1a367ee5db55539fa2a966",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

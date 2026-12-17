@@ -29,6 +29,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600372",
+      "date_et": "2026-12-16",
+      "away": "CLE",
+      "home": "ORL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261216/20261216_CLEORL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-17T01:50:00Z",
+      "last_modified": "Thu, 17 Dec 2026 01:49:45 GMT",
+      "etag": "\"541c14e4c88ddd1:0\"",
+      "pdf_created": null,
+      "sha256": "450f8675df7be5c01540d098d4f97975132cf4fecf18891a9fc1e49c1163b7f5",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
