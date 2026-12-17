@@ -17,11 +17,14 @@ from gbwatch.models import WaybackJob
 from gbwatch.store import Store, sha256_bytes
 from gbwatch.timeutil import format_utc, parse_utc
 
-# Retry a failed save after 2, 5, 10, then every 20 minutes. Save Page Now fetches
+# Retry a failed save after 45 seconds, then 2, 5 and 10 minutes, then every 20
+# minutes. The quick first retry catches a transient Save Page Now error before
+# the NBA usually revises the book (about 5-10 minutes). Save Page Now fetches
 # the live URL when the job runs, so a retry hours later archives a later book.
 # Stop after an hour; a job is never retried on a later day.
-RETRY_SECONDS = (120, 300, 600, 1200)
+RETRY_SECONDS = (45, 120, 300, 600, 1200)
 GIVE_UP_AFTER = timedelta(hours=1)
+ERROR_BODY_CHARS = 200
 # A snapshot taken this long after our fetch that does not match was a retry
 # that caught a different file. It is flagged late_retry, not as a plain mismatch.
 LATE_SNAPSHOT_AFTER = timedelta(minutes=10)
@@ -137,19 +140,19 @@ class Wayback:
                 headers=self._auth(),
                 data={"url": target, "capture_all": "1"},
             )
-        except httpx.HTTPError:
-            self._defer(job, "network")
+        except httpx.HTTPError as exc:
+            self._defer(job, "network", exc=exc)
             return True
         if response.status_code == 429:
-            self._defer(job, "429")
+            self._defer(job, "429", response=response)
             return False
         if response.status_code >= 400:
-            self._defer(job, f"status {response.status_code}")
+            self._defer(job, f"status {response.status_code}", response=response)
             return True
         try:
             body = response.json()
         except Exception:
-            self._defer(job, "bad json")
+            self._defer(job, "bad json", response=response)
             return True
         snapshot = snapshot_url(body)
         job_id = body.get("job_id")
@@ -157,7 +160,7 @@ class Wayback:
             self._finish(job, snapshot)
             return True
         if not job_id:
-            self._defer(job, "no job_id")
+            self._defer(job, "no job_id", response=response)
             return True
         self.store.update_wayback_job(job.id, status="submitted", job_id=str(job_id), last_error=None)
         return True
@@ -167,19 +170,19 @@ class Wayback:
             return
         try:
             response = self.client.get(STATUS_URL.format(job_id=job.job_id), headers=self._auth())
-        except httpx.HTTPError:
-            self._defer(job, "status network")
+        except httpx.HTTPError as exc:
+            self._defer(job, "status network", exc=exc)
             return
         if response.status_code == 429:
-            self._defer(job, "status 429")
+            self._defer(job, "status 429", response=response)
             return
         if response.status_code >= 400:
-            self._defer(job, f"status {response.status_code}")
+            self._defer(job, f"status {response.status_code}", response=response)
             return
         try:
             body = response.json()
         except Exception:
-            self._defer(job, "status bad json")
+            self._defer(job, "status bad json", response=response)
             return
         state = str(body.get("status") or "").lower()
         if state in {"pending", "processing"}:
@@ -195,9 +198,9 @@ class Wayback:
             if snapshot:
                 self._finish(job, snapshot)
             else:
-                self._defer(job, "success without url")
+                self._defer(job, "success without url", response=response)
             return
-        self._defer(job, state or "error")
+        self._defer(job, state or "error", response=response)
 
     def _finish(self, job: WaybackJob, url: str) -> None:
         """Attach the snapshot only when its archived bytes are this version.
@@ -215,13 +218,13 @@ class Wayback:
             return
         try:
             response = self.client.get(raw)
-        except httpx.HTTPError:
+        except httpx.HTTPError as exc:
             # Stay submitted and retry the download. A new save would fetch the
             # live URL again and could archive a later book.
-            self._defer(job, "verify network", status="submitted")
+            self._defer(job, "verify network", status="submitted", exc=exc)
             return
         if response.status_code != 200:
-            self._defer(job, f"verify status {response.status_code}", status="submitted")
+            self._defer(job, f"verify status {response.status_code}", status="submitted", response=response)
             return
         version = self.store.get_version(job.version_id)
         if sha256_bytes(response.content) != version.sha256:
@@ -239,7 +242,15 @@ class Wayback:
         self.store.set_wayback_url(job.version_id, url)
         log.info("wayback stored version=%s", job.version_id)
 
-    def _defer(self, job: WaybackJob, reason: str, *, status: str = "pending") -> None:
+    def _defer(
+        self,
+        job: WaybackJob,
+        reason: str,
+        *,
+        status: str = "pending",
+        response: httpx.Response | None = None,
+        exc: BaseException | None = None,
+    ) -> None:
         attempts = job.attempts + 1
         created = parse_utc(job.created_utc) if job.created_utc else self.clock.now()
         if self.clock.now() - created >= GIVE_UP_AFTER:
@@ -249,6 +260,7 @@ class Wayback:
                 attempts=attempts,
                 last_error=reason[:200],
             )
+            self._log_failure(job, attempts, reason, response, exc, outcome="giving up (1h limit)")
             log.warning("wayback gave up version=%s reason=%s", job.version_id, reason)
             return
         delay = RETRY_SECONDS[min(attempts - 1, len(RETRY_SECONDS) - 1)]
@@ -260,19 +272,62 @@ class Wayback:
             next_try_utc=format_utc(next_try),
             last_error=reason[:200],
         )
-        if attempts == 1 and status == "pending":
-            log.warning(
-                "wayback unreachable version=%s reason=%s; retrying for up to 1h",
-                job.version_id,
-                reason,
-            )
-        elif attempts == 1:
-            log.warning(
-                "wayback verify failed version=%s reason=%s; retrying",
-                job.version_id,
-                reason,
-            )
+        self._log_failure(job, attempts, reason, response, exc, outcome=f"retrying in {delay}s")
         # Never sleep here. next_try_utc is what the next drain honors, including 429.
+
+    def _log_failure(
+        self,
+        job: WaybackJob,
+        attempt: int,
+        reason: str,
+        response: httpx.Response | None,
+        exc: BaseException | None,
+        *,
+        outcome: str,
+    ) -> None:
+        """Log every failed submit, status or verify attempt, so the whole retry history is in the log."""
+        detail = ""
+        if exc is not None:
+            detail = f" error={type(exc).__name__}: {_clean(str(exc))[:ERROR_BODY_CHARS]}"
+        elif response is not None:
+            detail = f" http={response.status_code}"
+            snippet = _body_snippet(response)
+            if snippet:
+                detail += f" body={snippet!r}"
+        log.warning(
+            "wayback attempt failed game=%s version=%s attempt=%s reason=%s%s; %s",
+            self._matchup(job),
+            job.version_id,
+            attempt,
+            reason,
+            detail,
+            outcome,
+        )
+
+    def _matchup(self, job: WaybackJob) -> str:
+        try:
+            game = self.store.get_game(self.store.get_version(job.version_id).game_id)
+        except Exception:
+            return "?"
+        return game.matchup if game is not None else "?"
+
+
+def _clean(text: str) -> str:
+    """One line, with the IA keys masked in case they are ever echoed."""
+    text = " ".join(text.split())
+    for secret in (os.environ.get("IA_ACCESS"), os.environ.get("IA_SECRET")):
+        if secret:
+            text = text.replace(secret, "***")
+    return text
+
+
+def _body_snippet(response: httpx.Response) -> str:
+    """The first 200 characters of the response body, sanitized. Headers are never included."""
+    try:
+        text = response.text
+    except Exception:
+        return ""
+    return _clean(text)[:ERROR_BODY_CHARS]
 
 
 def _snapshot_lag(url: str, fetched_utc: str) -> timedelta:

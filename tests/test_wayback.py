@@ -137,7 +137,7 @@ def test_wayback_failure_does_not_raise_and_429_backs_off(tmp_path, monkeypatch)
     assert SECRET not in (jobs[0].last_error or "")
 
 
-def test_network_retries_back_off_and_log_once(tmp_path, monkeypatch, caplog):
+def test_network_retries_back_off_from_45s_and_log_every_attempt(tmp_path, monkeypatch, caplog):
     monkeypatch.setenv("IA_ACCESS", ACCESS)
     monkeypatch.setenv("IA_SECRET", SECRET)
     caplog.set_level("WARNING")
@@ -163,13 +163,16 @@ def test_network_retries_back_off_and_log_once(tmp_path, monkeypatch, caplog):
     wayback.drain()
     first = store.wayback_by_status("pending")[0]
     assert first.attempts == 1
-    assert first.next_try_utc == "2026-11-19T03:02:00Z"
-    warnings = [rec for rec in caplog.records if rec.levelname == "WARNING"]
-    assert len(warnings) == 1
+    # The first retry comes after 45 seconds, not 2 minutes.
+    assert first.next_try_utc == "2026-11-19T03:00:45Z"
+    # Not due yet at 44 seconds.
+    clock.now_at = clock.now_at + __import__("datetime").timedelta(seconds=44)
+    wayback.drain()
+    assert store.wayback_by_status("pending")[0].attempts == 1
 
     gaps = []
-    delay = 120
-    for _ in range(4):
+    delay = 1
+    for _ in range(5):
         clock.now_at = clock.now_at + __import__("datetime").timedelta(seconds=delay)
         wayback.drain()
         pending = store.wayback_by_status("pending")
@@ -179,14 +182,74 @@ def test_network_retries_back_off_and_log_once(tmp_path, monkeypatch, caplog):
             - clock.now_at
         ).total_seconds()
         gaps.append(delay)
-    assert gaps == [300, 600, 1200, 1200]
-    assert len([rec for rec in caplog.records if rec.levelname == "WARNING"]) == 1
+    assert gaps == [120, 300, 600, 1200, 1200]
+    # Every failed attempt is logged, with the matchup, attempt number and exception.
+    failures = [rec.getMessage() for rec in caplog.records if "wayback attempt failed" in rec.getMessage()]
+    assert len(failures) == 6
+    for number, message in enumerate(failures, start=1):
+        assert "game=MEM@CLE" in message
+        assert f"attempt={number}" in message
+        assert "reason=network" in message
+        assert "error=ConnectError: tls handshake failed" in message
+    assert "retrying in 45s" in failures[0]
+    assert "retrying in 1200s" in failures[-1]
+    assert SECRET not in caplog.text and ACCESS not in caplog.text
 
     clock.now_at = datetime(2026, 11, 19, 4, 0, 1, tzinfo=timezone.utc)
     wayback.drain()
     failed = store.wayback_by_status("failed")
     assert len(failed) == 1 and failed[0].last_error == "expired before submit"
     assert store.wayback_by_status("pending") == []
+
+
+def test_every_spn_error_response_is_logged_with_a_sanitized_body(tmp_path, monkeypatch, caplog):
+    """Submit, status and verify errors each log SPN's status and a short body snippet."""
+    monkeypatch.setenv("IA_ACCESS", ACCESS)
+    monkeypatch.setenv("IA_SECRET", SECRET)
+    caplog.set_level("WARNING")
+    calls = {"post": 0, "status": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "POST":
+            calls["post"] += 1
+            if calls["post"] == 1:
+                return httpx.Response(503, text=f"<html>Service   Unavailable\n{SECRET}</html>")
+            return httpx.Response(200, json={"job_id": "spn-log"})
+        if "/save/status/" in str(request.url):
+            calls["status"] += 1
+            if calls["status"] == 1:
+                return httpx.Response(502, text="bad gateway")
+            return httpx.Response(
+                200,
+                json={
+                    "status": "success",
+                    "timestamp": "20261119031141",
+                    "original_url": "https://statsdmz.nba.com/pdfs/20261118/20261118_MEMCLE_book.pdf",
+                },
+            )
+        return httpx.Response(503, text="snapshot unavailable")
+
+    store, _game_row, _version, wayback = _queued(tmp_path, handler, sha256_bytes(ARCHIVED))
+    job = store.wayback_by_status("pending")[0]
+    assert job.attempts == 1 and job.next_try_utc == "2026-11-19T03:00:45Z"
+    # The second try is accepted and returns a job id; the first status check fails.
+    store.update_wayback_job(job.id, next_try_utc="2026-11-19T03:00:00Z")
+    wayback.drain()
+    # A failed status check puts the job back to pending, so it is submitted again.
+    job = store.all_wayback_jobs()[0]
+    assert job.attempts == 2
+    store.update_wayback_job(job.id, next_try_utc="2026-11-19T03:00:00Z")
+    # The status check succeeds, but downloading the snapshot fails.
+    wayback.drain()
+    assert store.wayback_by_status("submitted")[0].attempts == 3
+
+    failures = [rec.getMessage() for rec in caplog.records if "wayback attempt failed" in rec.getMessage()]
+    assert len(failures) == 3
+    assert "attempt=1 reason=status 503 http=503 body='<html>Service Unavailable ***</html>'" in failures[0]
+    assert "attempt=2 reason=status 502 http=502 body='bad gateway'" in failures[1]
+    assert "attempt=3 reason=verify status 503 http=503 body='snapshot unavailable'" in failures[2]
+    assert all("game=MEM@CLE" in message for message in failures)
+    assert SECRET not in caplog.text and ACCESS not in caplog.text
 
 
 def test_job_older_than_an_hour_is_never_submitted_the_next_day(tmp_path, monkeypatch):
@@ -413,7 +476,7 @@ def test_wayback_download_failure_retries_without_a_new_save(tmp_path, monkeypat
     assert stored.wayback_mismatch_url is None
     job = store.wayback_by_status("submitted")[0]
     assert job.version_id == version.id
-    assert job.next_try_utc == "2026-11-19T03:02:00Z"
+    assert job.next_try_utc == "2026-11-19T03:00:45Z"
     assert posts["n"] == 1
     # Still inside the backoff, so drain must not start another Save Page Now.
     wayback.drain()
