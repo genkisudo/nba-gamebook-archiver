@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600382",
+      "date_et": "2026-12-17",
+      "away": "DAL",
+      "home": "PHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261217/20261217_DALPHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-18T01:57:03Z",
+      "last_modified": "Fri, 18 Dec 2026 01:56:56 GMT",
+      "etag": "W/\"f9d95df938edd1:0\"",
+      "pdf_created": null,
+      "sha256": "ad884160fb10dc8703e49dcd6bf5d426f4ed464c8c2aee90c4d3020bb7eb2278",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
