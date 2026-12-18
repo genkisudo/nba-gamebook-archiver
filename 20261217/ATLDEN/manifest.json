@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600383",
+      "date_et": "2026-12-17",
+      "away": "ATL",
+      "home": "DEN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261217/20261217_ATLDEN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-18T04:13:01Z",
+      "last_modified": "Fri, 18 Dec 2026 04:12:34 GMT",
+      "etag": "W/\"377c332a68edd1:0\"",
+      "pdf_created": null,
+      "sha256": "c5fca2098a6682b58b750514c8c78a7d40372e0ee6e72028df808b0e069e837a",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
