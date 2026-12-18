@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600381",
+  "date_et": "2026-12-17",
+  "away": "POR",
+  "home": "IND",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261217/20261217_PORIND_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600381",
+      "date_et": "2026-12-17",
+      "away": "POR",
+      "home": "IND",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261217/20261217_PORIND_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-18T01:45:00Z",
+      "last_modified": "Fri, 18 Dec 2026 01:43:28 GMT",
+      "etag": "W/\"6836582e918edd1:0\"",
+      "pdf_created": null,
+      "sha256": "ec83dc5bd79cfbab728855f0b82688425c4a7f1cf300cd10b192458bf3ca9f4a",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
