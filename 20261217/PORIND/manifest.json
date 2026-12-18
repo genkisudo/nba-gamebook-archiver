@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600381",
+      "date_et": "2026-12-17",
+      "away": "POR",
+      "home": "IND",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261217/20261217_PORIND_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-18T02:04:03Z",
+      "last_modified": "Fri, 18 Dec 2026 02:03:27 GMT",
+      "etag": "\"19afb9f8938edd1:0\"",
+      "pdf_created": null,
+      "sha256": "5a30a397ef249fd68e44c3dc406fc6dc668b4ead283810bcf6cf77496c718f47",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
