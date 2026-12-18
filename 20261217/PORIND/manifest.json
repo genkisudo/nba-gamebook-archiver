@@ -376,7 +376,7 @@
       "source": "live",
       "fetched_utc": "2026-12-18T02:31:04Z",
       "last_modified": "Fri, 18 Dec 2026 02:30:55 GMT",
-      "etag": "W/\"ec1ecece978edd1:0\"",
+      "etag": "\"ec1ecece978edd1:0\"",
       "pdf_created": null,
       "sha256": "eeb0cdd7d9b2a0643261cd4730cad522a0d62ee75ee085abb91b65bf7687e813",
       "wayback_url": null,
