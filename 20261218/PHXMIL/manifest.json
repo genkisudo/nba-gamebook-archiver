@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600392",
+      "date_et": "2026-12-18",
+      "away": "PHX",
+      "home": "MIL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_PHXMIL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T03:10:05Z",
+      "last_modified": "Sat, 19 Dec 2026 03:09:37 GMT",
+      "etag": "W/\"18e89961668fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "2c22ad092434e009815937528b695f46c8f536a9cabaec275c4ce55d8c904f45",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
