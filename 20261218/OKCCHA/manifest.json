@@ -4,7 +4,7 @@
   "away": "OKC",
   "home": "CHA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_OKCCHA_book.pdf",
-  "state": "FINAL_SEEN",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600384",
@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600384",
+      "date_et": "2026-12-18",
+      "away": "OKC",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_OKCCHA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-19T02:28:40Z",
+      "last_modified": "Sat, 19 Dec 2026 02:28:18 GMT",
+      "etag": "\"5f3edc9b608fdd1:0\"",
+      "pdf_created": "2026-12-19T02:28:18Z",
+      "sha256": "fab53609f50efcd93146cb5c2e29a7e9728b0eebe0788f21405d048b17b3261b",
+      "wayback_url": "https://web.archive.org/web/20261219022857/https://statsdmz.nba.com/pdfs/20261218/20261218_OKCCHA_book.pdf?t=1797647320570",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261218/OKCCHA/20261219T022840Z_fab53609.pdf"
     }
   ]
 }
