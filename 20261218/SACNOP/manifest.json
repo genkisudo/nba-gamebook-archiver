@@ -4,7 +4,7 @@
   "away": "SAC",
   "home": "NOP",
   "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_SACNOP_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600394",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600394",
+      "date_et": "2026-12-18",
+      "away": "SAC",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_SACNOP_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-19T03:31:10Z",
+      "last_modified": "Sat, 19 Dec 2026 03:30:44 GMT",
+      "etag": "W/\"613d9254698fdd1:0\"",
+      "pdf_created": "2026-12-19T03:30:44Z",
+      "sha256": "8b19ebbd15c40d7afa9b7d9f88d8ce6a2010b0ae679a4aa273157e49c9d7e5e0",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-19T03:31:52Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261218/SACNOP/20261219T033110Z_8b19ebbd.pdf"
     }
   ]
 }

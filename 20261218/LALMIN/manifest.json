@@ -4,7 +4,7 @@
   "away": "LAL",
   "home": "MIN",
   "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_LALMIN_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600393",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600393",
+      "date_et": "2026-12-18",
+      "away": "LAL",
+      "home": "MIN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_LALMIN_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-19T03:31:10Z",
+      "last_modified": "Sat, 19 Dec 2026 03:31:01 GMT",
+      "etag": "W/\"58e2c25e698fdd1:0\"",
+      "pdf_created": "2026-12-19T03:31:01Z",
+      "sha256": "1004ad495ec6de4e5483094006fa47ae78d81c9176cb575826f5f91e97126264",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-19T03:31:52Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261218/LALMIN/20261219T033110Z_1004ad49.pdf"
     }
   ]
 }

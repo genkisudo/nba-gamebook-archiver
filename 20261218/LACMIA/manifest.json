@@ -4,7 +4,7 @@
   "away": "LAC",
   "home": "MIA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_LACMIA_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600385",
@@ -293,6 +293,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600385",
+      "date_et": "2026-12-18",
+      "away": "LAC",
+      "home": "MIA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_LACMIA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T03:31:10Z",
+      "last_modified": "Sat, 19 Dec 2026 03:30:19 GMT",
+      "etag": "\"cc6b7145698fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "5c28309490d6d408d1086871e5fbbb96d3df083970687353708d88400dd89783",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600385",
+      "date_et": "2026-12-18",
+      "away": "LAC",
+      "home": "MIA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_LACMIA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-19T03:32:10Z",
+      "last_modified": "Sat, 19 Dec 2026 03:31:58 GMT",
+      "etag": "W/\"32867180698fdd1:0\"",
+      "pdf_created": "2026-12-19T03:31:57Z",
+      "sha256": "e03d0bd57f363b6ddaad6299d47f14a7188970fd2b3ce147530a3e86b65d5450",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261218/LACMIA/20261219T033210Z_e03d0bd5.pdf"
     }
   ]
 }
