@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600394",
+      "date_et": "2026-12-18",
+      "away": "SAC",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_SACNOP_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T03:23:10Z",
+      "last_modified": "Sat, 19 Dec 2026 03:22:49 GMT",
+      "etag": "\"76ab7b39688fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "b82404624bbb9a5b513b0636545ed3adaba0daf798b9b34b8568a399c76405f5",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
