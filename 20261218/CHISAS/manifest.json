@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600395",
+  "date_et": "2026-12-18",
+  "away": "CHI",
+  "home": "SAS",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_CHISAS_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600395",
+      "date_et": "2026-12-18",
+      "away": "CHI",
+      "home": "SAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_CHISAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T02:45:05Z",
+      "last_modified": "Sat, 19 Dec 2026 02:42:44 GMT",
+      "etag": "W/\"d63741a0628fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "218aeb00ea705ba950c338622d163c46c9e17336071d1a7f38fccb05eef8703b",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
