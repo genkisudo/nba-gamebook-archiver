@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600386",
+      "date_et": "2026-12-18",
+      "away": "NYK",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_NYKWAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T01:59:16Z",
+      "last_modified": "Sat, 19 Dec 2026 01:58:08 GMT",
+      "etag": "\"1c68ec645c8fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "a3d77f5cc2ba077c95b16ce0943d0748c071c4c357324fd11cc7c1dda5c63a76",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
