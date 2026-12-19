@@ -4,7 +4,7 @@
   "away": "OKC",
   "home": "CHA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_OKCCHA_book.pdf",
-  "state": "LIVE",
+  "state": "FINAL_SEEN",
   "versions": [
     {
       "game_id": "0022600384",
