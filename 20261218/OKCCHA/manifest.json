@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600384",
+      "date_et": "2026-12-18",
+      "away": "OKC",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_OKCCHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T01:54:06Z",
+      "last_modified": "Sat, 19 Dec 2026 01:53:02 GMT",
+      "etag": "\"1c88a5ae5b8fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "6d4dca0d489bda17ee8137cd9256f1a18985e8f32bbf130ec21437abebe5cf7c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
