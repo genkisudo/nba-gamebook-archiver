@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600388",
+      "date_et": "2026-12-18",
+      "away": "ORL",
+      "home": "BKN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_ORLBKN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T02:51:39Z",
+      "last_modified": "Sat, 19 Dec 2026 02:51:09 GMT",
+      "etag": "W/\"4a5c41cd638fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "4ef20f49425183ca988e2d4caf0c3f77b61bc6c3536fd7c3e3088f1f57e39647",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
