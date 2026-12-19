@@ -334,10 +334,10 @@
       "wayback_url": null,
       "wayback_mismatch_url": null,
       "wayback_status": "pending",
-      "ia_status": "pending",
+      "ia_status": "uploaded",
       "ia_item_url": null,
       "ia_file_url": null,
-      "ia_uploaded_utc": null,
+      "ia_uploaded_utc": "2026-12-19T03:34:11Z",
       "late_capture": false,
       "first_final": true,
       "path": "20261218/LACMIA/20261219T033210Z_e03d0bd5.pdf"
