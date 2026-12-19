@@ -4,7 +4,7 @@
   "away": "HOU",
   "home": "MEM",
   "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_HOUMEM_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600391",
@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600391",
+      "date_et": "2026-12-18",
+      "away": "HOU",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_HOUMEM_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-19T03:25:10Z",
+      "last_modified": "Sat, 19 Dec 2026 03:24:28 GMT",
+      "etag": "W/\"35484a74688fdd1:0\"",
+      "pdf_created": "2026-12-19T03:24:28Z",
+      "sha256": "f571f14878c8087765b4515b61cb6746c5b1a69a476da8f04008f28dff1fab8d",
+      "wayback_url": "https://web.archive.org/web/20261219032526/https://statsdmz.nba.com/pdfs/20261218/20261218_HOUMEM_book.pdf?t=1797650711332",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-19T03:25:52Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261218/HOUMEM/20261219T032510Z_f571f148.pdf"
     }
   ]
 }
