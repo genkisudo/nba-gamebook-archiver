@@ -197,6 +197,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600393",
+      "date_et": "2026-12-18",
+      "away": "LAL",
+      "home": "MIN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_LALMIN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T03:15:08Z",
+      "last_modified": "Sat, 19 Dec 2026 03:14:07 GMT",
+      "etag": "W/\"7dd3432678fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "1c4f9e3d990fb7161e47be745fa07aad16cc32af0ec027980e43d48418e78ffc",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
