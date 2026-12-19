@@ -4,7 +4,7 @@
   "away": "UTA",
   "home": "BOS",
   "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_UTABOS_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600387",
@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600387",
+      "date_et": "2026-12-18",
+      "away": "UTA",
+      "home": "BOS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_UTABOS_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-19T02:53:40Z",
+      "last_modified": "Sat, 19 Dec 2026 02:53:19 GMT",
+      "etag": "W/\"a96f6f1a648fdd1:0\"",
+      "pdf_created": "2026-12-19T02:53:19Z",
+      "sha256": "e4ba01f6eaa2d694f9c45d9e1c7c180a55b177dc3ea3966aa07fcf1ba06df50c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261218/UTABOS/20261219T025340Z_e4ba01f6.pdf"
     }
   ]
 }

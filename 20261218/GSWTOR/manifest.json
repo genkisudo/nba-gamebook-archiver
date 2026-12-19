@@ -4,7 +4,7 @@
   "away": "GSW",
   "home": "TOR",
   "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_GSWTOR_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600390",
@@ -365,6 +365,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600390",
+      "date_et": "2026-12-18",
+      "away": "GSW",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_GSWTOR_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-19T02:52:39Z",
+      "last_modified": "Sat, 19 Dec 2026 02:52:19 GMT",
+      "etag": "\"5b1089f6638fdd1:0\"",
+      "pdf_created": "2026-12-19T02:52:19Z",
+      "sha256": "a2e53d236a18ecd03737ce9a317f07676e8c61157290f334369aa83182a372f2",
+      "wayback_url": "https://web.archive.org/web/20261219025255/https://statsdmz.nba.com/pdfs/20261218/20261218_GSWTOR_book.pdf?t=1797648759714",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-19T02:53:12Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261218/GSWTOR/20261219T025239Z_a2e53d23.pdf"
     }
   ]
 }

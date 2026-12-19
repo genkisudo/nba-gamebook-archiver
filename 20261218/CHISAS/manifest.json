@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600395",
+      "date_et": "2026-12-18",
+      "away": "CHI",
+      "home": "SAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_CHISAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T02:53:04Z",
+      "last_modified": "Sat, 19 Dec 2026 02:52:28 GMT",
+      "etag": "W/\"f93535fc638fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "2396b4fdf9d295067b4b3629ad3007c0620db648980b2fc4a292e1fce17a57a9",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
