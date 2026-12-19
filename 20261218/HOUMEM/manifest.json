@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600391",
+      "date_et": "2026-12-18",
+      "away": "HOU",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261218/20261218_HOUMEM_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-19T03:18:08Z",
+      "last_modified": "Sat, 19 Dec 2026 03:17:57 GMT",
+      "etag": "W/\"33f4d8b678fdd1:0\"",
+      "pdf_created": null,
+      "sha256": "b33f24d4fda5e30bf01ac2b837482bba5c5130e5da03f3f88e7d0d56ff1c014b",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
