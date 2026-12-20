@@ -4,7 +4,7 @@
   "away": "PHX",
   "home": "MEM",
   "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_PHXMEM_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600402",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600402",
+      "date_et": "2026-12-20",
+      "away": "PHX",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_PHXMEM_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-20T23:23:43Z",
+      "last_modified": "Sun, 20 Dec 2026 23:23:12 GMT",
+      "etag": "\"3f6bcd14d990dd1:0\"",
+      "pdf_created": "2026-12-20T23:23:12Z",
+      "sha256": "18eaff9441bbde6ca6267ce5d26a4d94c039119ea2b1a783820dddd7899bbf09",
+      "wayback_url": "https://web.archive.org/web/20261220232403/https://statsdmz.nba.com/pdfs/20261220/20261220_PHXMEM_book.pdf?t=1797809023520",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-20T23:24:29Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261220/PHXMEM/20261220T232343Z_18eaff94.pdf"
     }
   ]
 }
