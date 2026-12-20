@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600400",
+      "date_et": "2026-12-20",
+      "away": "WAS",
+      "home": "BKN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_WASBKN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-20T22:26:19Z",
+      "last_modified": "Sun, 20 Dec 2026 22:25:43 GMT",
+      "etag": "\"c47116dd190dd1:0\"",
+      "pdf_created": null,
+      "sha256": "039cec85e0095a1e69d56e57de3d63dfd3da20b9199bce42f772025ff7895762",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
