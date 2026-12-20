@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600396",
+  "date_et": "2026-12-19",
+  "away": "POR",
+  "home": "CHA",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261219/20261219_PORCHA_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600396",
+      "date_et": "2026-12-19",
+      "away": "POR",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261219/20261219_PORCHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-20T00:45:01Z",
+      "last_modified": "Sun, 20 Dec 2026 00:44:10 GMT",
+      "etag": "W/\"17575a3a1b90dd1:0\"",
+      "pdf_created": null,
+      "sha256": "89053d75bc60f956abee4eb3bfc71e70381d245d00c98321528b23d527d3205f",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
