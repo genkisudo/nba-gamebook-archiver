@@ -197,6 +197,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600397",
+      "date_et": "2026-12-19",
+      "away": "ORL",
+      "home": "ATL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261219/20261219_ORLATL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-20T02:06:05Z",
+      "last_modified": "Sun, 20 Dec 2026 02:05:30 GMT",
+      "etag": "\"e228e972690dd1:0\"",
+      "pdf_created": null,
+      "sha256": "d09c7a81cfec66edc41dfef1645970f0880b5705fa2d084574a9d2d636896b1d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
