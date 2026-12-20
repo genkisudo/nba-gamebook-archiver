@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600399",
+      "date_et": "2026-12-19",
+      "away": "LAL",
+      "home": "DEN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261219/20261219_LALDEN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-20T03:53:04Z",
+      "last_modified": "Sun, 20 Dec 2026 03:52:08 GMT",
+      "etag": "W/\"f21517c3590dd1:0\"",
+      "pdf_created": null,
+      "sha256": "ef90c9cc9dd910380b3d3c66fa22f36e8e38082ed360b3d7c4e49c302e3a88b1",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
