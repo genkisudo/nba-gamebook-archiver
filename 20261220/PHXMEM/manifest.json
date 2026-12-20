@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600402",
+  "date_et": "2026-12-20",
+  "away": "PHX",
+  "home": "MEM",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_PHXMEM_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600402",
+      "date_et": "2026-12-20",
+      "away": "PHX",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_PHXMEM_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-20T22:45:01Z",
+      "last_modified": "Sun, 20 Dec 2026 22:43:17 GMT",
+      "etag": "\"19f6a981d390dd1:0\"",
+      "pdf_created": null,
+      "sha256": "4e1f11b4057a3542f5496d2a9072bd3ba29c89272292ca2925a6144330b4affc",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}

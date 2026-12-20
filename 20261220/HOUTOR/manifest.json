@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600401",
+      "date_et": "2026-12-20",
+      "away": "HOU",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_HOUTOR_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-20T22:44:07Z",
+      "last_modified": "Sun, 20 Dec 2026 22:43:08 GMT",
+      "etag": "\"7595fc7bd390dd1:0\"",
+      "pdf_created": null,
+      "sha256": "1ea7eed06bec451bda03373d26dd9f83edeaf6a686346f637dad3366b91356a8",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
