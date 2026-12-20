@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600396",
+      "date_et": "2026-12-19",
+      "away": "POR",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261219/20261219_PORCHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-20T00:55:03Z",
+      "last_modified": "Sun, 20 Dec 2026 00:54:04 GMT",
+      "etag": "W/\"4986789c1c90dd1:0\"",
+      "pdf_created": null,
+      "sha256": "70b7a1a7df68fdf82664a6eff924fd34993fc2b21cc11c1bdd3e9bc8b6b58de7",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
