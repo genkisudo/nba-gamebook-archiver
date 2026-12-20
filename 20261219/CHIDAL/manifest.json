@@ -197,6 +197,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600398",
+      "date_et": "2026-12-19",
+      "away": "CHI",
+      "home": "DAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261219/20261219_CHIDAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-20T03:10:06Z",
+      "last_modified": "Sun, 20 Dec 2026 03:09:50 GMT",
+      "etag": "\"207e0932f90dd1:0\"",
+      "pdf_created": null,
+      "sha256": "a8c736888e2689cce8466a9684e3c22528ad6559fa80dc42dee360ff0fbede98",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
