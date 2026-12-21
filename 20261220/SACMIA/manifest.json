@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600404",
+      "date_et": "2026-12-20",
+      "away": "SAC",
+      "home": "MIA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_SACMIA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-21T01:01:05Z",
+      "last_modified": "Mon, 21 Dec 2026 01:00:39 GMT",
+      "etag": "\"aecb7b2e690dd1:0\"",
+      "pdf_created": null,
+      "sha256": "b528aafe85d3bc7a9c89193d73edf75710b8c5f9fc6c208e84b6b7baafdbc9d8",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
