@@ -4,7 +4,7 @@
   "away": "GSW",
   "home": "MIL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_GSWMIL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600408",
@@ -293,6 +293,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600408",
+      "date_et": "2026-12-20",
+      "away": "GSW",
+      "home": "MIL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_GSWMIL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-21T03:26:09Z",
+      "last_modified": "Mon, 21 Dec 2026 03:25:33 GMT",
+      "etag": "W/\"4b3b17f0fa90dd1:0\"",
+      "pdf_created": null,
+      "sha256": "cce58c99819e3317c7730c57580a9278f5daa35176f01e96a916bf3ec0726d37",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": "20261220/GSWMIL/20261221T032609Z_cce58c99.pdf"
+    },
+    {
+      "game_id": "0022600408",
+      "date_et": "2026-12-20",
+      "away": "GSW",
+      "home": "MIL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_GSWMIL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-21T03:26:39Z",
+      "last_modified": "Mon, 21 Dec 2026 03:26:22 GMT",
+      "etag": "W/\"d25261dfb90dd1:0\"",
+      "pdf_created": "2026-12-21T03:26:22Z",
+      "sha256": "dd9b7a5f135071a76a1296d7c19ce737deca19a107722e78cd286fa94e7b46d4",
+      "wayback_url": "https://web.archive.org/web/20261221032656/https://statsdmz.nba.com/pdfs/20261220/20261220_GSWMIL_book.pdf?t=1797823599271",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-21T03:27:16Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261220/GSWMIL/20261221T032639Z_dd9b7a5f.pdf"
     }
   ]
 }
