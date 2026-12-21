@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600407",
+  "date_et": "2026-12-20",
+  "away": "DET",
+  "home": "BOS",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_DETBOS_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600407",
+      "date_et": "2026-12-20",
+      "away": "DET",
+      "home": "BOS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_DETBOS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-21T02:45:01Z",
+      "last_modified": "Mon, 21 Dec 2026 02:43:36 GMT",
+      "etag": "\"8affc013f590dd1:0\"",
+      "pdf_created": null,
+      "sha256": "9c9cc8066325eb6a883e35515004946057aff1b9b8772ab55b61042a28737d22",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
