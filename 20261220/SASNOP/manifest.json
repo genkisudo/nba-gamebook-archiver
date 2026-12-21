@@ -4,7 +4,7 @@
   "away": "SAS",
   "home": "NOP",
   "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_SASNOP_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600406",
@@ -245,6 +245,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600406",
+      "date_et": "2026-12-20",
+      "away": "SAS",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_SASNOP_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-21T02:27:08Z",
+      "last_modified": "Mon, 21 Dec 2026 02:26:32 GMT",
+      "etag": "\"535334b1f290dd1:0\"",
+      "pdf_created": null,
+      "sha256": "4f4b5303e33f0e4b3eda7dbf1c69145e276f8e6ded8f88812ea649bbbfb5f86f",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600406",
+      "date_et": "2026-12-20",
+      "away": "SAS",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_SASNOP_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-21T02:28:08Z",
+      "last_modified": "Mon, 21 Dec 2026 02:28:08 GMT",
+      "etag": "W/\"ea994eaf290dd1:0\"",
+      "pdf_created": "2026-12-21T02:28:08Z",
+      "sha256": "0b09476c43cdef592cd9c54764620cd87cce8485a910225e453d297efaa1922a",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261220/SASNOP/20261221T022808Z_0b09476c.pdf"
     }
   ]
 }
