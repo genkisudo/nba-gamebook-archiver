@@ -29,6 +29,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600405",
+      "date_et": "2026-12-20",
+      "away": "OKC",
+      "home": "ATL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_OKCATL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-21T01:47:01Z",
+      "last_modified": "Mon, 21 Dec 2026 01:46:04 GMT",
+      "etag": "W/\"e5ba81aed90dd1:0\"",
+      "pdf_created": null,
+      "sha256": "ef57e89fb0602af32a8cb424af7218a22a33aa835ef4af2df29328defe62b0c5",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
