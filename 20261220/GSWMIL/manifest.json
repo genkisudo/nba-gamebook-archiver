@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600408",
+      "date_et": "2026-12-20",
+      "away": "GSW",
+      "home": "MIL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_GSWMIL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-21T02:58:09Z",
+      "last_modified": "Mon, 21 Dec 2026 02:57:23 GMT",
+      "etag": "\"a2439c0f790dd1:0\"",
+      "pdf_created": null,
+      "sha256": "d9e50b768faa3a58eed4ba63a0b8fb1a0b133644ef847b3a00605384af67646c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
