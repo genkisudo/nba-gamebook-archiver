@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600405",
+  "date_et": "2026-12-20",
+  "away": "OKC",
+  "home": "ATL",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_OKCATL_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600405",
+      "date_et": "2026-12-20",
+      "away": "OKC",
+      "home": "ATL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_OKCATL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-21T01:45:01Z",
+      "last_modified": "Mon, 21 Dec 2026 01:42:25 GMT",
+      "etag": "W/\"f3a87a87ec90dd1:0\"",
+      "pdf_created": null,
+      "sha256": "fbe691fc7cf2f09eb8c8bd7370f12d66737265d0cc1770251907242b94341d9b",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
