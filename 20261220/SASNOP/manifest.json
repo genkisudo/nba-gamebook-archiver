@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600406",
+      "date_et": "2026-12-20",
+      "away": "SAS",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_SASNOP_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-21T01:50:01Z",
+      "last_modified": "Mon, 21 Dec 2026 01:49:55 GMT",
+      "etag": "\"ebd3de93ed90dd1:0\"",
+      "pdf_created": null,
+      "sha256": "28985c6b982c2d0bb885c4cb9e6dc93c22af6086ef8a1fa519049258501d7bbd",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
