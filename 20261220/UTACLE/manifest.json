@@ -197,6 +197,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600403",
+      "date_et": "2026-12-20",
+      "away": "UTA",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261220/20261220_UTACLE_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-21T01:12:34Z",
+      "last_modified": "Mon, 21 Dec 2026 01:11:37 GMT",
+      "etag": "\"742f303ae890dd1:0\"",
+      "pdf_created": null,
+      "sha256": "8b6e4360e6fb7eed0f1587ea9025685f3816886f1554d878f4d8d8b008f08eb4",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
