@@ -334,10 +334,10 @@
       "wayback_url": null,
       "wayback_mismatch_url": null,
       "wayback_status": "pending",
-      "ia_status": "pending",
+      "ia_status": "uploaded",
       "ia_item_url": null,
       "ia_file_url": null,
-      "ia_uploaded_utc": null,
+      "ia_uploaded_utc": "2026-12-22T02:32:40Z",
       "late_capture": false,
       "first_final": true,
       "path": "20261221/PHICHA/20261222T023141Z_78d70e8a.pdf"
