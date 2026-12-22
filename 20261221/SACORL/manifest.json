@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600412",
+      "date_et": "2026-12-21",
+      "away": "SAC",
+      "home": "ORL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_SACORL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-22T02:18:07Z",
+      "last_modified": "Tue, 22 Dec 2026 02:17:41 GMT",
+      "etag": "\"354f759fba91dd1:0\"",
+      "pdf_created": null,
+      "sha256": "6ea9395f8a183602cb59ed4774d0d3cbf88cc0370cd0d2f3b34c882ec56011f8",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
