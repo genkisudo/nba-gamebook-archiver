@@ -29,6 +29,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600418",
+      "date_et": "2026-12-21",
+      "away": "IND",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_INDLAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-22T04:48:03Z",
+      "last_modified": "Tue, 22 Dec 2026 04:47:33 GMT",
+      "etag": "W/\"ee87c98ecf91dd1:0\"",
+      "pdf_created": null,
+      "sha256": "28c0fd6ad12a9b42cd9f13f5a3226bfcdefac407f5363b1bd32fac344c62a128",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
