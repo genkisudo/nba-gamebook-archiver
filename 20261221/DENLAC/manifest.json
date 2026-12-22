@@ -4,7 +4,7 @@
   "away": "DEN",
   "home": "LAC",
   "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_DENLAC_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600419",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600419",
+      "date_et": "2026-12-21",
+      "away": "DEN",
+      "home": "LAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_DENLAC_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-22T05:50:15Z",
+      "last_modified": "Tue, 22 Dec 2026 05:49:53 GMT",
+      "etag": "\"3e727144d891dd1:0\"",
+      "pdf_created": "2026-12-22T05:49:53Z",
+      "sha256": "9f568305579e40701417bbecf98ea8e1f44775d0e74faa4290f39052a0ab13eb",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-22T05:50:56Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261221/DENLAC/20261222T055015Z_9f568305.pdf"
     }
   ]
 }
