@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600417",
+      "date_et": "2026-12-21",
+      "away": "MIL",
+      "home": "SAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_MILSAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-22T02:59:12Z",
+      "last_modified": "Tue, 22 Dec 2026 02:58:22 GMT",
+      "etag": "W/\"6516174ec091dd1:0\"",
+      "pdf_created": null,
+      "sha256": "7e57075b2bd71c9cd808fbf1f9b24896870e2d0c6a42235670ee5d2a1cd42b31",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600415",
+      "date_et": "2026-12-21",
+      "away": "PHX",
+      "home": "MIN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_PHXMIN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-22T02:58:12Z",
+      "last_modified": "Tue, 22 Dec 2026 02:58:00 GMT",
+      "etag": "W/\"1b281941c091dd1:0\"",
+      "pdf_created": null,
+      "sha256": "fe0065f4425ea9df5600ab3fee1655f1054b49a67a082832b5f95c1da0a65a18",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
