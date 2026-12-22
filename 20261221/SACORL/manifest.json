@@ -4,7 +4,7 @@
   "away": "SAC",
   "home": "ORL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_SACORL_book.pdf",
-  "state": "LIVE",
+  "state": "FINAL_SEEN",
   "versions": [
     {
       "game_id": "0022600412",
@@ -280,7 +280,7 @@
       "source": "live",
       "fetched_utc": "2026-12-22T02:27:08Z",
       "last_modified": "Tue, 22 Dec 2026 02:26:15 GMT",
-      "etag": "W/\"0a4d4d1bb91dd1:0\"",
+      "etag": "\"0a4d4d1bb91dd1:0\"",
       "pdf_created": null,
       "sha256": "6fea916ef39f8cc33e10f039734ed62d78b3047fc71c946e4bebeced63a11ec7",
       "wayback_url": null,
