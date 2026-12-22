@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600410",
+      "date_et": "2026-12-21",
+      "away": "PHI",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_PHICHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-22T02:05:04Z",
+      "last_modified": "Tue, 22 Dec 2026 02:04:37 GMT",
+      "etag": "W/\"f4a5d5cbb891dd1:0\"",
+      "pdf_created": null,
+      "sha256": "23700cb6b8b0b0e21d3002c2c41733026995673bcfc2ca263fc35c424ee78ae0",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
