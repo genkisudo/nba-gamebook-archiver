@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600418",
+  "date_et": "2026-12-21",
+  "away": "IND",
+  "home": "LAL",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_INDLAL_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600418",
+      "date_et": "2026-12-21",
+      "away": "IND",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_INDLAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-22T04:45:04Z",
+      "last_modified": "Tue, 22 Dec 2026 04:44:09 GMT",
+      "etag": "W/\"c07dac15cf91dd1:0\"",
+      "pdf_created": null,
+      "sha256": "be5cb397700077a8c9ebf2f9ee34e442d5d755c1a5677258452f864b7a2a1dfd",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
