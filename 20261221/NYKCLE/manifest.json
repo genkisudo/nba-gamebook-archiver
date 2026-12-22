@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600411",
+      "date_et": "2026-12-21",
+      "away": "NYK",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_NYKCLE_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-22T01:50:00Z",
+      "last_modified": "Tue, 22 Dec 2026 01:49:57 GMT",
+      "etag": "W/\"3239b0bfb691dd1:0\"",
+      "pdf_created": null,
+      "sha256": "46a200c12d5abfc25f270e01651ceb735e824d7e8032bf02729f8c69264e7d8c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
