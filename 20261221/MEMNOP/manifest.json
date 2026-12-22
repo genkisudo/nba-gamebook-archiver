@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600416",
+      "date_et": "2026-12-21",
+      "away": "MEM",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_MEMNOP_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-22T03:21:15Z",
+      "last_modified": "Tue, 22 Dec 2026 03:21:04 GMT",
+      "etag": "\"11c62a7ac391dd1:0\"",
+      "pdf_created": null,
+      "sha256": "bc9cbecd3d7d6512fb2a761386e15533f90ee3c335c2250d223c7d3f88372bac",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
