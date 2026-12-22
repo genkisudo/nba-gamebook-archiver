@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600419",
+      "date_et": "2026-12-21",
+      "away": "DEN",
+      "home": "LAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_DENLAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-22T05:26:10Z",
+      "last_modified": "Tue, 22 Dec 2026 05:25:09 GMT",
+      "etag": "W/\"d5ddecfd491dd1:0\"",
+      "pdf_created": null,
+      "sha256": "d19b19326e3e6d2dc5bf9dcfa3d6aeb7f8600cd511ef12bfa6585c5141ce1d35",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
