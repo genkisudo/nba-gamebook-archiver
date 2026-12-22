@@ -4,7 +4,7 @@
   "away": "MEM",
   "home": "NOP",
   "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_MEMNOP_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600416",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600416",
+      "date_et": "2026-12-21",
+      "away": "MEM",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_MEMNOP_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-22T03:27:14Z",
+      "last_modified": "Tue, 22 Dec 2026 03:26:23 GMT",
+      "etag": "\"3f732638c491dd1:0\"",
+      "pdf_created": "2026-12-22T03:26:23Z",
+      "sha256": "46251def46b8d7d3bfde4fc786c5a39288cf01aca4a9baa1b72b5532d6d4110e",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-22T03:27:50Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261221/MEMNOP/20261222T032714Z_46251def.pdf"
     }
   ]
 }
