@@ -4,7 +4,7 @@
   "away": "TOR",
   "home": "WAS",
   "book_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_TORWAS_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600420",
@@ -437,6 +437,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600420",
+      "date_et": "2026-12-22",
+      "away": "TOR",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_TORWAS_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-23T02:41:06Z",
+      "last_modified": "Wed, 23 Dec 2026 02:41:00 GMT",
+      "etag": "\"5648c4b8792dd1:0\"",
+      "pdf_created": "2026-12-23T02:41:00Z",
+      "sha256": "756ddb2f7fbec3bd96c78342bdd8d30c6936f6bfd1aab67f8726f4716d636a28",
+      "wayback_url": "https://web.archive.org/web/20261223024123/https://statsdmz.nba.com/pdfs/20261222/20261222_TORWAS_book.pdf?t=1797993666467",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-23T02:41:50Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261222/TORWAS/20261223T024106Z_756ddb2f.pdf"
     }
   ]
 }
