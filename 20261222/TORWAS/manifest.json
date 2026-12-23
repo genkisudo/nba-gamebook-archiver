@@ -197,6 +197,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600420",
+      "date_et": "2026-12-22",
+      "away": "TOR",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_TORWAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-23T02:09:05Z",
+      "last_modified": "Wed, 23 Dec 2026 02:08:32 GMT",
+      "etag": "W/\"9f7062828292dd1:0\"",
+      "pdf_created": null,
+      "sha256": "28cd73bfb2198015fc1d7808d875ab6e76e0af11727648bcda2f09523ade87e0",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
