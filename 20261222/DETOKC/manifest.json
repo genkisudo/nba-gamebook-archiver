@@ -365,6 +365,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600421",
+      "date_et": "2026-12-22",
+      "away": "DET",
+      "home": "OKC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_DETOKC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-23T03:33:15Z",
+      "last_modified": "Wed, 23 Dec 2026 03:32:55 GMT",
+      "etag": "W/\"eafa164c8e92dd1:0\"",
+      "pdf_created": null,
+      "sha256": "87a14d246f61c55af9c200d9ec08d022882729cc54db0b46cb60d623ac21894c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
