@@ -4,7 +4,7 @@
   "away": "DAL",
   "home": "GSW",
   "book_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_DALGSW_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600422",
@@ -389,6 +389,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600422",
+      "date_et": "2026-12-22",
+      "away": "DAL",
+      "home": "GSW",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_DALGSW_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-23T06:01:55Z",
+      "last_modified": "Wed, 23 Dec 2026 06:01:41 GMT",
+      "etag": "W/\"b27e6e14a392dd1:0\"",
+      "pdf_created": "2026-12-23T06:01:40Z",
+      "sha256": "07734c1699c17c204023e0d46e7466402c53e5abcebfa7054f3256e75a6cd6db",
+      "wayback_url": "https://web.archive.org/web/20261223060210/https://statsdmz.nba.com/pdfs/20261222/20261222_DALGSW_book.pdf?t=1798005715432",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261222/DALGSW/20261223T060155Z_07734c16.pdf"
     }
   ]
 }
