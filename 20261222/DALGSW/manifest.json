@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600422",
+      "date_et": "2026-12-22",
+      "away": "DAL",
+      "home": "GSW",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_DALGSW_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-23T05:46:25Z",
+      "last_modified": "Wed, 23 Dec 2026 05:45:38 GMT",
+      "etag": "\"ae7f2d6a092dd1:0\"",
+      "pdf_created": null,
+      "sha256": "4ac391c40a3595d9c26a2a04c8e04aa5f3d3da4368223eeee3dc8d6f38663152",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
