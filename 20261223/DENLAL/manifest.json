@@ -4,7 +4,7 @@
   "away": "DEN",
   "home": "LAL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_DENLAL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600435",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600435",
+      "date_et": "2026-12-23",
+      "away": "DEN",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_DENLAL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-24T05:33:02Z",
+      "last_modified": "Thu, 24 Dec 2026 05:32:59 GMT",
+      "etag": "W/\"da0d43c6893dd1:0\"",
+      "pdf_created": "2026-12-24T05:32:59Z",
+      "sha256": "3cf6b71738e7522d4764656c5eb3581cc461c21e3a9459aa20675b8418e12f56",
+      "wayback_url": "https://web.archive.org/web/20261224053319/https://statsdmz.nba.com/pdfs/20261223/20261223_DENLAL_book.pdf?t=1798090383239",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-24T05:33:47Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261223/DENLAL/20261224T053302Z_3cf6b717.pdf"
     }
   ]
 }
