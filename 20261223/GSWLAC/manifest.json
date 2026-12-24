@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600437",
+      "date_et": "2026-12-23",
+      "away": "GSW",
+      "home": "LAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_GSWLAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T05:37:02Z",
+      "last_modified": "Thu, 24 Dec 2026 05:36:40 GMT",
+      "etag": "W/\"e48737c06893dd1:0\"",
+      "pdf_created": null,
+      "sha256": "02d60475c198d4c07795cb35e3336aed0ef932dbb333db075c6d26430a80c3e1",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
