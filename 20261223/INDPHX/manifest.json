@@ -4,7 +4,7 @@
   "away": "IND",
   "home": "PHX",
   "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_INDPHX_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600434",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600434",
+      "date_et": "2026-12-23",
+      "away": "IND",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_INDPHX_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-24T04:25:09Z",
+      "last_modified": "Thu, 24 Dec 2026 04:24:25 GMT",
+      "etag": "W/\"82f97ca85e93dd1:0\"",
+      "pdf_created": "2026-12-24T04:24:25Z",
+      "sha256": "e14d9e3d47e74f756972241ce4d6021934b8d994da446bf6d71c427aa3b39c7b",
+      "wayback_url": "https://web.archive.org/web/20261224042526/https://statsdmz.nba.com/pdfs/20261223/20261223_INDPHX_book.pdf?t=1798086309816",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "verified",
+      "ia_item_url": "https://archive.org/details/nba-gamebooks-20261223",
+      "ia_file_url": "https://archive.org/download/nba-gamebooks-20261223/20261223_INDPHX_book_e14d9e3d.pdf",
+      "ia_uploaded_utc": "2026-12-24T04:25:35Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261223/INDPHX/20261224T042509Z_e14d9e3d.pdf"
     }
   ]
 }
