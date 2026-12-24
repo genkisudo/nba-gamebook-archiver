@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600431",
+      "date_et": "2026-12-23",
+      "away": "TOR",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_TORMEM_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T03:01:06Z",
+      "last_modified": "Thu, 24 Dec 2026 03:00:55 GMT",
+      "etag": "\"631b4cfe5293dd1:0\"",
+      "pdf_created": null,
+      "sha256": "16bad3f9c92acedf787ca3efaa99c3195abb0c42e1f6f4b7fc9d48ecaf2bf5c3",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
