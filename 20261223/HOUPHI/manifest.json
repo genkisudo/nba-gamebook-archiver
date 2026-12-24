@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600430",
+      "date_et": "2026-12-23",
+      "away": "HOU",
+      "home": "PHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_HOUPHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T02:33:12Z",
+      "last_modified": "Thu, 24 Dec 2026 02:33:08 GMT",
+      "etag": "W/\"9a42e31c4f93dd1:0\"",
+      "pdf_created": null,
+      "sha256": "6e4d00bf604720e7c6a7efacfc9a93dea4f9220b31917db39f15f1ca149ce4d6",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
