@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600432",
+      "date_et": "2026-12-23",
+      "away": "MIN",
+      "home": "MIL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_MINMIL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T02:57:04Z",
+      "last_modified": "Thu, 24 Dec 2026 02:56:34 GMT",
+      "etag": "\"62884625293dd1:0\"",
+      "pdf_created": null,
+      "sha256": "e082a554bec6b40be5cc912ac567d9c96afa598259bfff5974686136611764c6",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

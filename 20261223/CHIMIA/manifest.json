@@ -4,7 +4,7 @@
   "away": "CHI",
   "home": "MIA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_CHIMIA_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600428",
@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600428",
+      "date_et": "2026-12-23",
+      "away": "CHI",
+      "home": "MIA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_CHIMIA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-24T02:56:14Z",
+      "last_modified": "Thu, 24 Dec 2026 02:55:52 GMT",
+      "etag": "W/\"9c4ed3495293dd1:0\"",
+      "pdf_created": "2026-12-24T02:55:52Z",
+      "sha256": "d4bc8f1e158d15a922bc6461bbb6afb4efc77d869c10eee30eda85c15d9dfe2c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-24T02:56:50Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261223/CHIMIA/20261224T025614Z_d4bc8f1e.pdf"
     }
   ]
 }
