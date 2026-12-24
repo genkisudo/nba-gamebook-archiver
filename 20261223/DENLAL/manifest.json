@@ -101,6 +101,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600435",
+      "date_et": "2026-12-23",
+      "away": "DEN",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_DENLAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T04:57:00Z",
+      "last_modified": "Thu, 24 Dec 2026 04:56:26 GMT",
+      "etag": "W/\"954849216393dd1:0\"",
+      "pdf_created": null,
+      "sha256": "737c9f3ce66242686e2a58ad514354c40d30e30d2e16d327cbbfda6c5ff974d6",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
