@@ -4,7 +4,7 @@
   "away": "SAS",
   "home": "BKN",
   "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_SASBKN_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600427",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600427",
+      "date_et": "2026-12-23",
+      "away": "SAS",
+      "home": "BKN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_SASBKN_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-24T03:08:29Z",
+      "last_modified": "Thu, 24 Dec 2026 03:07:59 GMT",
+      "etag": "\"63c4e2fa5393dd1:0\"",
+      "pdf_created": "2026-12-24T03:07:59Z",
+      "sha256": "1d009a00aea5191c4d1d5573a37c0c152569d8bb797fe7931f67125839805506",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261223/SASBKN/20261224T030829Z_1d009a00.pdf"
     }
   ]
 }
