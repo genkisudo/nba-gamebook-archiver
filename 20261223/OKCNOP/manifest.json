@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600433",
+      "date_et": "2026-12-23",
+      "away": "OKC",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_OKCNOP_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T03:22:15Z",
+      "last_modified": "Thu, 24 Dec 2026 03:22:04 GMT",
+      "etag": "\"99dca2f25593dd1:0\"",
+      "pdf_created": null,
+      "sha256": "04796c455f6834a2226b1289a1b10d47c649298c872e13df28ad26dcb696ff88",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
