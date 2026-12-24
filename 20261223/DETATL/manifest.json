@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600423",
+      "date_et": "2026-12-23",
+      "away": "DET",
+      "home": "ATL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_DETATL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T02:03:12Z",
+      "last_modified": "Thu, 24 Dec 2026 02:03:09 GMT",
+      "etag": "\"ee7197ec4a93dd1:0\"",
+      "pdf_created": null,
+      "sha256": "1c62eda2f9e61e973f9d61f2ede7df3df5ded0427fa98f46837fc17a9607f1b7",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
