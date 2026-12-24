@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600427",
+      "date_et": "2026-12-23",
+      "away": "SAS",
+      "home": "BKN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_SASBKN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T02:47:18Z",
+      "last_modified": "Thu, 24 Dec 2026 02:46:16 GMT",
+      "etag": "W/\"1f36f25093dd1:0\"",
+      "pdf_created": null,
+      "sha256": "6d6e47de83c711e6e0d12385d87298518ea38fc6b8ecc2f3af912d3048e7f830",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
