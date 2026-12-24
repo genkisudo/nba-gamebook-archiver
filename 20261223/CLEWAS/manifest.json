@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600425",
+  "date_et": "2026-12-23",
+  "away": "CLE",
+  "home": "WAS",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_CLEWAS_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600425",
+      "date_et": "2026-12-23",
+      "away": "CLE",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_CLEWAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T01:45:02Z",
+      "last_modified": "Thu, 24 Dec 2026 01:44:32 GMT",
+      "etag": "\"58ead8524893dd1:0\"",
+      "pdf_created": null,
+      "sha256": "0958e6e20799a43144668786eec5b954429fa67b3493071f8e3c20a0feefeb52",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
