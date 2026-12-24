@@ -4,7 +4,7 @@
   "away": "HOU",
   "home": "PHI",
   "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_HOUPHI_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600430",
@@ -317,6 +317,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600430",
+      "date_et": "2026-12-23",
+      "away": "HOU",
+      "home": "PHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_HOUPHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T03:09:29Z",
+      "last_modified": "Thu, 24 Dec 2026 03:09:17 GMT",
+      "etag": "\"fceb91295493dd1:0\"",
+      "pdf_created": null,
+      "sha256": "90539c09a0028cccedcb0e9234c4359896548c01ed82c16723a06a63ebad8726",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600430",
+      "date_et": "2026-12-23",
+      "away": "HOU",
+      "home": "PHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_HOUPHI_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-24T03:10:29Z",
+      "last_modified": "Thu, 24 Dec 2026 03:10:21 GMT",
+      "etag": "\"8132bd4f5493dd1:0\"",
+      "pdf_created": "2026-12-24T03:10:21Z",
+      "sha256": "8211ca2a7683c0c59d53bfaac88bf3d759d2e1cc8aeea65f240dbd1d744d20ef",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261223/HOUPHI/20261224T031029Z_8211ca2a.pdf"
     }
   ]
 }
