@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600434",
+      "date_et": "2026-12-23",
+      "away": "IND",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_INDPHX_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T04:21:08Z",
+      "last_modified": "Thu, 24 Dec 2026 04:21:01 GMT",
+      "etag": "\"7c40c42e5e93dd1:0\"",
+      "pdf_created": null,
+      "sha256": "b7386c21df60cc968399071c14a09c9e7612b00ddf49262cb48fee4c41ff9753",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
