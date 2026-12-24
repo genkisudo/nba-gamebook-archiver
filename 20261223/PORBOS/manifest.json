@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600426",
+      "date_et": "2026-12-23",
+      "away": "POR",
+      "home": "BOS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_PORBOS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T02:23:07Z",
+      "last_modified": "Thu, 24 Dec 2026 02:22:52 GMT",
+      "etag": "\"69cfbbad4d93dd1:0\"",
+      "pdf_created": null,
+      "sha256": "517878169977afe64643efe6e0b1814240702ee5c36158cd3ae9d84239c591f2",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

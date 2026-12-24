@@ -4,7 +4,7 @@
   "away": "DET",
   "home": "ATL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_DETATL_book.pdf",
-  "state": "LIVE",
+  "state": "FINAL_SEEN",
   "versions": [
     {
       "game_id": "0022600423",
