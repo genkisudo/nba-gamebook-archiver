@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600428",
+      "date_et": "2026-12-23",
+      "away": "CHI",
+      "home": "MIA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261223/20261223_CHIMIA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-24T02:24:08Z",
+      "last_modified": "Thu, 24 Dec 2026 02:23:11 GMT",
+      "etag": "\"18b6d4b84d93dd1:0\"",
+      "pdf_created": null,
+      "sha256": "9c40263052728d295388dc2d0a020eced5a3ba91c4fe1d99a445447cb343202c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
