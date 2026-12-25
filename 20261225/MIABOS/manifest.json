@@ -341,6 +341,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600011",
+      "date_et": "2026-12-25",
+      "away": "MIA",
+      "home": "BOS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261225/20261225_MIABOS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-25T21:54:07Z",
+      "last_modified": "Fri, 25 Dec 2026 21:53:35 GMT",
+      "etag": "W/\"f14ab64ba94dd1:0\"",
+      "pdf_created": null,
+      "sha256": "f1817e26266f2b57184af4b9e98c135a045e027a5aa2d70b019581e7284437c7",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
