@@ -4,7 +4,7 @@
   "away": "MIA",
   "home": "BOS",
   "book_url": "https://statsdmz.nba.com/pdfs/20261225/20261225_MIABOS_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600011",
@@ -413,6 +413,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600011",
+      "date_et": "2026-12-25",
+      "away": "MIA",
+      "home": "BOS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261225/20261225_MIABOS_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-25T22:03:08Z",
+      "last_modified": "Fri, 25 Dec 2026 22:02:40 GMT",
+      "etag": "\"2fcd6a9bb94dd1:0\"",
+      "pdf_created": "2026-12-25T22:02:40Z",
+      "sha256": "bc79ba01673daf60b300e6858e0930b91ebdcb35d3c458d5d9c83120b05f9ee1",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-25T22:03:44Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261225/MIABOS/20261225T220308Z_bc79ba01.pdf"
     }
   ]
 }
