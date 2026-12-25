@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600010",
+      "date_et": "2026-12-25",
+      "away": "SAS",
+      "home": "NYK",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261225/20261225_SASNYK_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-25T19:12:07Z",
+      "last_modified": "Fri, 25 Dec 2026 19:11:36 GMT",
+      "etag": "W/\"76f7e7c2a394dd1:0\"",
+      "pdf_created": null,
+      "sha256": "8837f4b5a419d345b7361574b34a4d8385c4112ad5c167b8c3bca637ea44adec",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
