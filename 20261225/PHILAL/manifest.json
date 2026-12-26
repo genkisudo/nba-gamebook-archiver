@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600012",
+      "date_et": "2026-12-25",
+      "away": "PHI",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261225/20261225_PHILAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-26T00:03:03Z",
+      "last_modified": "Sat, 26 Dec 2026 00:03:00 GMT",
+      "etag": "W/\"4e872878cc94dd1:0\"",
+      "pdf_created": null,
+      "sha256": "fb4536cc287ff414f502f5df37a95abc6dd7ca3ca499061cc2fab870c9abc6f9",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
