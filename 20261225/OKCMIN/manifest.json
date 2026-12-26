@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600013",
+      "date_et": "2026-12-25",
+      "away": "OKC",
+      "home": "MIN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261225/20261225_OKCMIN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-26T02:54:04Z",
+      "last_modified": "Sat, 26 Dec 2026 02:53:54 GMT",
+      "etag": "W/\"bda18a58e494dd1:0\"",
+      "pdf_created": null,
+      "sha256": "91ce02d4c895b096eebdd7b75549b3aa9dc7259cf48f22f1da40aa5ca2c1aea6",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
