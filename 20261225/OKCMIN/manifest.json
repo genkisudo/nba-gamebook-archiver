@@ -4,7 +4,7 @@
   "away": "OKC",
   "home": "MIN",
   "book_url": "https://statsdmz.nba.com/pdfs/20261225/20261225_OKCMIN_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600013",
@@ -389,6 +389,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600013",
+      "date_et": "2026-12-25",
+      "away": "OKC",
+      "home": "MIN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261225/20261225_OKCMIN_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-26T03:38:17Z",
+      "last_modified": "Sat, 26 Dec 2026 03:37:17 GMT",
+      "etag": "W/\"d1d87f67ea94dd1:0\"",
+      "pdf_created": "2026-12-26T03:37:16Z",
+      "sha256": "06f2ff49fa404271c2ad0898b0406261ea30952abf76707e2d69a639c1198e61",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-26T03:38:51Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261225/OKCMIN/20261226T033817Z_06f2ff49.pdf"
     }
   ]
 }
