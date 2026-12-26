@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600438",
+  "date_et": "2026-12-26",
+  "away": "POR",
+  "home": "WAS",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261226/20261226_PORWAS_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600438",
+      "date_et": "2026-12-26",
+      "away": "POR",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261226/20261226_PORWAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-26T19:45:01Z",
+      "last_modified": "Sat, 26 Dec 2026 19:44:18 GMT",
+      "etag": "W/\"19c2317f7195dd1:0\"",
+      "pdf_created": null,
+      "sha256": "4f91c6369c946a3c23de393293d8b6b9c8838aa743635a1db26778435da2b000",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
