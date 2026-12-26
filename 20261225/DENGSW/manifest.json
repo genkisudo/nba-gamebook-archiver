@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600014",
+      "date_et": "2026-12-25",
+      "away": "DEN",
+      "home": "GSW",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261225/20261225_DENGSW_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-26T05:55:38Z",
+      "last_modified": "Sat, 26 Dec 2026 05:54:38 GMT",
+      "etag": "W/\"65dae197fd94dd1:0\"",
+      "pdf_created": null,
+      "sha256": "5aa83f6ef5ad8214340ad35d3852332e8911e30b6f6430ca98f19b9533537f34",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
