@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600445",
+  "date_et": "2026-12-26",
+  "away": "MEM",
+  "home": "LAC",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261226/20261226_MEMLAC_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600445",
+      "date_et": "2026-12-26",
+      "away": "MEM",
+      "home": "LAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261226/20261226_MEMLAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-27T05:15:04Z",
+      "last_modified": "Sun, 27 Dec 2026 05:14:07 GMT",
+      "etag": "\"ef42d19c195dd1:0\"",
+      "pdf_created": null,
+      "sha256": "f03165d165d98b459cc46c43b2ae3e9894ad92e39cafd96265249c56fcc93fa7",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
