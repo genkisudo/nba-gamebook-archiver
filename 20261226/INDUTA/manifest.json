@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600440",
+      "date_et": "2026-12-26",
+      "away": "IND",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261226/20261226_INDUTA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-26T23:59:03Z",
+      "last_modified": "Sat, 26 Dec 2026 23:58:30 GMT",
+      "etag": "\"2569a419595dd1:0\"",
+      "pdf_created": null,
+      "sha256": "b1ab477d96271a0be89dbb89be1af2bffb4edf282710c10cfdfa4977d147f5ec",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
