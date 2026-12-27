@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600446",
+      "date_et": "2026-12-27",
+      "away": "OKC",
+      "home": "HOU",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_OKCHOU_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-27T22:52:19Z",
+      "last_modified": "Sun, 27 Dec 2026 22:52:01 GMT",
+      "etag": "W/\"78ca5e25496dd1:0\"",
+      "pdf_created": null,
+      "sha256": "f85f601dd1d92737cce716fbfd25cce687ad8f5c1b3ed67f35e4b3d4df7f7244",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
