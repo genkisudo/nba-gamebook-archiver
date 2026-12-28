@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600453",
+      "date_et": "2026-12-27",
+      "away": "ATL",
+      "home": "SAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_ATLSAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T02:01:05Z",
+      "last_modified": "Mon, 28 Dec 2026 02:00:32 GMT",
+      "etag": "W/\"e95344386f96dd1:0\"",
+      "pdf_created": null,
+      "sha256": "46dbfb5ca878ae650fbee2e30b4f3ea5a5962059a15f8a8bf99e2fbe0149c006",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
