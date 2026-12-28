@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600457",
+      "date_et": "2026-12-27",
+      "away": "MEM",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_MEMLAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T04:02:06Z",
+      "last_modified": "Mon, 28 Dec 2026 04:01:53 GMT",
+      "etag": "\"9d557e2c8096dd1:0\"",
+      "pdf_created": null,
+      "sha256": "98833146148a651dc9c32533d9110e51f44804fee29586bb9eb3cccefb8a473e",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
