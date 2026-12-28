@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600455",
+      "date_et": "2026-12-27",
+      "away": "MIN",
+      "home": "GSW",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_MINGSW_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T03:40:22Z",
+      "last_modified": "Mon, 28 Dec 2026 03:40:09 GMT",
+      "etag": "\"477b58237d96dd1:0\"",
+      "pdf_created": null,
+      "sha256": "14ee663d9778500ecdbfa6a23414e5bb27808aae0753580d5e61564b3ac01b46",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
