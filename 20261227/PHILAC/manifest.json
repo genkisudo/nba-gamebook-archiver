@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600456",
+      "date_et": "2026-12-27",
+      "away": "PHI",
+      "home": "LAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_PHILAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T04:23:10Z",
+      "last_modified": "Mon, 28 Dec 2026 04:22:24 GMT",
+      "etag": "\"2d8dba8396dd1:0\"",
+      "pdf_created": null,
+      "sha256": "db2082a96190090d4f198beecf134467a50d365634a0f9a2eb16988b8a8cead9",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
