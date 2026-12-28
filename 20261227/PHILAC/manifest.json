@@ -4,7 +4,7 @@
   "away": "PHI",
   "home": "LAC",
   "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_PHILAC_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600456",
@@ -293,6 +293,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600456",
+      "date_et": "2026-12-27",
+      "away": "PHI",
+      "home": "LAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_PHILAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T04:26:10Z",
+      "last_modified": "Mon, 28 Dec 2026 04:25:52 GMT",
+      "etag": "W/\"f430df858396dd1:0\"",
+      "pdf_created": null,
+      "sha256": "fa8cab4f1a4fe18815ffe18efc1e683cfb3396f566ee29c9f80a53fda57478b3",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600456",
+      "date_et": "2026-12-27",
+      "away": "PHI",
+      "home": "LAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_PHILAC_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-28T04:27:10Z",
+      "last_modified": "Mon, 28 Dec 2026 04:26:18 GMT",
+      "etag": "\"f4f19f958396dd1:0\"",
+      "pdf_created": "2026-12-28T04:26:18Z",
+      "sha256": "a6f1d4d43bee18f2f0af05185b1e19847aa80192f16d8142f1b01a1581ff5696",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261227/PHILAC/20261228T042710Z_a6f1d4d4.pdf"
     }
   ]
 }
