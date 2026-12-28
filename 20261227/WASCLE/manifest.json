@@ -4,7 +4,7 @@
   "away": "WAS",
   "home": "CLE",
   "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_WASCLE_book.pdf",
-  "state": "FINAL_SEEN",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600447",
@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600447",
+      "date_et": "2026-12-27",
+      "away": "WAS",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_WASCLE_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-28T01:23:32Z",
+      "last_modified": "Mon, 28 Dec 2026 01:23:04 GMT",
+      "etag": "W/\"a41bb4fc6996dd1:0\"",
+      "pdf_created": "2026-12-28T01:22:47Z",
+      "sha256": "493cf94ed83476e5dadf0b8e8ef897e1649f427f80724cc82e9bdc87f34d1654",
+      "wayback_url": "https://web.archive.org/web/20261228012344/https://statsdmz.nba.com/pdfs/20261227/20261227_WASCLE_book.pdf?t=1798421012458",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-28T01:24:05Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261227/WASCLE/20261228T012332Z_493cf94e.pdf"
     }
   ]
 }
