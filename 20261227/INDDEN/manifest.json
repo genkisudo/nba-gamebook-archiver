@@ -4,7 +4,7 @@
   "away": "IND",
   "home": "DEN",
   "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_INDDEN_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600454",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600454",
+      "date_et": "2026-12-27",
+      "away": "IND",
+      "home": "DEN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_INDDEN_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-28T03:25:19Z",
+      "last_modified": "Mon, 28 Dec 2026 03:24:32 GMT",
+      "etag": "W/\"ad4d9af47a96dd1:0\"",
+      "pdf_created": "2026-12-28T03:24:32Z",
+      "sha256": "95d5403e9074e07c7a174cd43b4000d6314ca64f90a86697ce9840d62b8a0de2",
+      "wayback_url": "https://web.archive.org/web/20261228032529/https://statsdmz.nba.com/pdfs/20261227/20261227_INDDEN_book.pdf?t=1798428319494",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-28T03:26:08Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261227/INDDEN/20261228T032519Z_95d5403e.pdf"
     }
   ]
 }
