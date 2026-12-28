@@ -4,7 +4,7 @@
   "away": "MIN",
   "home": "GSW",
   "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_MINGSW_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600455",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600455",
+      "date_et": "2026-12-27",
+      "away": "MIN",
+      "home": "GSW",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_MINGSW_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-28T03:58:23Z",
+      "last_modified": "Mon, 28 Dec 2026 03:58:16 GMT",
+      "etag": "\"2ebe44ab7f96dd1:0\"",
+      "pdf_created": "2026-12-28T03:58:16Z",
+      "sha256": "18a9b8c999dd06a24efae58ee395356feb5595179c6b020944e8112c8d016379",
+      "wayback_url": "https://web.archive.org/web/20261228035834/https://statsdmz.nba.com/pdfs/20261227/20261227_MINGSW_book.pdf?t=1798430303511",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-28T03:58:55Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261227/MINGSW/20261228T035823Z_18a9b8c9.pdf"
     }
   ]
 }
