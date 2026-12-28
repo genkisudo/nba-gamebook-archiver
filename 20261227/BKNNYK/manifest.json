@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600449",
+      "date_et": "2026-12-27",
+      "away": "BKN",
+      "home": "NYK",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_BKNNYK_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T01:22:15Z",
+      "last_modified": "Mon, 28 Dec 2026 01:22:13 GMT",
+      "etag": "W/\"a79745de6996dd1:0\"",
+      "pdf_created": null,
+      "sha256": "3e3929d237943f60ca05a1e172f5c107a7e86855a2bdfef6d75fc79a48eba036",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
