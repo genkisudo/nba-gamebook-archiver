@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600452",
+      "date_et": "2026-12-27",
+      "away": "POR",
+      "home": "DET",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_PORDET_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T02:08:06Z",
+      "last_modified": "Mon, 28 Dec 2026 02:07:44 GMT",
+      "etag": "W/\"11eed9397096dd1:0\"",
+      "pdf_created": null,
+      "sha256": "5c44a12e6e270ea786e5526afb046262b3c659d65593e9f5d698b1776011de21",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
