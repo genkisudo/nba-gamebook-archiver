@@ -4,7 +4,7 @@
   "away": "BKN",
   "home": "NYK",
   "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_BKNNYK_book.pdf",
-  "state": "LIVE",
+  "state": "FINAL_SEEN",
   "versions": [
     {
       "game_id": "0022600449",
