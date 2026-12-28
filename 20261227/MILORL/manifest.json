@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600450",
+      "date_et": "2026-12-27",
+      "away": "MIL",
+      "home": "ORL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_MILORL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T00:54:11Z",
+      "last_modified": "Mon, 28 Dec 2026 00:53:30 GMT",
+      "etag": "\"b4ce49db6596dd1:0\"",
+      "pdf_created": null,
+      "sha256": "7631f53af81866601522571f18f55a039c26bdb03a47354832a0bf9a56c97e08",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

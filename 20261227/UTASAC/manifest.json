@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600451",
+      "date_et": "2026-12-27",
+      "away": "UTA",
+      "home": "SAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_UTASAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T00:55:10Z",
+      "last_modified": "Mon, 28 Dec 2026 00:54:24 GMT",
+      "etag": "\"a9715ffb6596dd1:0\"",
+      "pdf_created": null,
+      "sha256": "f520c4e083d6fd7848af7b215b7107235d92315f0d8a9a4ddb27b47b2dda688e",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
