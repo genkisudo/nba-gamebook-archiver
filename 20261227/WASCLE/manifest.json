@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600447",
+      "date_et": "2026-12-27",
+      "away": "WAS",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_WASCLE_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T00:52:25Z",
+      "last_modified": "Mon, 28 Dec 2026 00:52:20 GMT",
+      "etag": "\"fc2974b16596dd1:0\"",
+      "pdf_created": null,
+      "sha256": "e367954cb83377a59da34df4dd227c8987cdb6ea8fa3d9bc90dde287ce8a7d24",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
