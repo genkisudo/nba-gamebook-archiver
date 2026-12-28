@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600448",
+  "date_et": "2026-12-27",
+  "away": "CHA",
+  "home": "MIA",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_CHAMIA_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600448",
+      "date_et": "2026-12-27",
+      "away": "CHA",
+      "home": "MIA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_CHAMIA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-28T00:45:06Z",
+      "last_modified": "Mon, 28 Dec 2026 00:44:21 GMT",
+      "etag": "W/\"e52eb7936496dd1:0\"",
+      "pdf_created": null,
+      "sha256": "8648fc8fde55e069d0d808d30dd36200b5a8e7c4de751cb1dd868385e5e36707",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
