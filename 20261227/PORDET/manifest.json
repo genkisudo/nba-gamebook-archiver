@@ -4,7 +4,7 @@
   "away": "POR",
   "home": "DET",
   "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_PORDET_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600452",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600452",
+      "date_et": "2026-12-27",
+      "away": "POR",
+      "home": "DET",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261227/20261227_PORDET_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-28T02:31:09Z",
+      "last_modified": "Mon, 28 Dec 2026 02:30:43 GMT",
+      "etag": "\"340f66f7396dd1:0\"",
+      "pdf_created": "2026-12-28T02:30:43Z",
+      "sha256": "2f3bb28c0d20566cab7bf16ccf667dc9d4c10fd35fa06f03bd93553fbe68033f",
+      "wayback_url": "https://web.archive.org/web/20261228023121/https://statsdmz.nba.com/pdfs/20261227/20261227_PORDET_book.pdf?t=1798425069891",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-28T02:31:43Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261227/PORDET/20261228T023109Z_2f3bb28c.pdf"
     }
   ]
 }
