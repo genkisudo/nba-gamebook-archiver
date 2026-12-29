@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600458",
+      "date_et": "2026-12-28",
+      "away": "NOP",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261228/20261228_NOPTOR_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-29T02:56:15Z",
+      "last_modified": "Tue, 29 Dec 2026 02:55:53 GMT",
+      "etag": "\"9e7b6e1e4097dd1:0\"",
+      "pdf_created": null,
+      "sha256": "e3b94875fa3b4f2800cc71f6b9ede014798b35a31efcc2fae587d533c5e3ccb7",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
