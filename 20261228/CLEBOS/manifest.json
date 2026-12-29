@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600459",
+      "date_et": "2026-12-28",
+      "away": "CLE",
+      "home": "BOS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261228/20261228_CLEBOS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-29T02:50:01Z",
+      "last_modified": "Tue, 29 Dec 2026 02:49:04 GMT",
+      "etag": "\"8e7b622a3f97dd1:0\"",
+      "pdf_created": null,
+      "sha256": "74ac9be1bdc00d49d1426338cf008f6644d58b3fd54e3732d971bd42af5417ee",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
