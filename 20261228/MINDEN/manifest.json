@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600461",
+  "date_et": "2026-12-28",
+  "away": "MIN",
+  "home": "DEN",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261228/20261228_MINDEN_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600461",
+      "date_et": "2026-12-28",
+      "away": "MIN",
+      "home": "DEN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261228/20261228_MINDEN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-29T05:15:23Z",
+      "last_modified": "Tue, 29 Dec 2026 05:13:51 GMT",
+      "etag": "W/\"eb2438645397dd1:0\"",
+      "pdf_created": null,
+      "sha256": "69c124c938f83c11b750b4ecf63521998237298d7d4953cb5248477fcf604039",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
