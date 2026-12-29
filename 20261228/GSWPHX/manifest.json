@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600460",
+      "date_et": "2026-12-28",
+      "away": "GSW",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261228/20261228_GSWPHX_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-29T04:09:45Z",
+      "last_modified": "Tue, 29 Dec 2026 04:09:12 GMT",
+      "etag": "\"bb2c465c4a97dd1:0\"",
+      "pdf_created": null,
+      "sha256": "c96e81c03e53bd03a6b516ddc6472f521d853743f9ef741af1bb8d4e0f9423be",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
