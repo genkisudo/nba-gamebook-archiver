@@ -77,6 +77,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600461",
+      "date_et": "2026-12-28",
+      "away": "MIN",
+      "home": "DEN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261228/20261228_MINDEN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-29T05:23:40Z",
+      "last_modified": "Tue, 29 Dec 2026 05:23:24 GMT",
+      "etag": "W/\"52f39ba5497dd1:0\"",
+      "pdf_created": null,
+      "sha256": "2e5320db407c402a59ce0bd81aa372b7f080cff64473e2fc1cf8c7c4ac3c5040",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
