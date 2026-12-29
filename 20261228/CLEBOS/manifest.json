@@ -4,7 +4,7 @@
   "away": "CLE",
   "home": "BOS",
   "book_url": "https://statsdmz.nba.com/pdfs/20261228/20261228_CLEBOS_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600459",
@@ -413,6 +413,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600459",
+      "date_et": "2026-12-28",
+      "away": "CLE",
+      "home": "BOS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261228/20261228_CLEBOS_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-29T03:40:06Z",
+      "last_modified": "Tue, 29 Dec 2026 03:39:30 GMT",
+      "etag": "\"de916364697dd1:0\"",
+      "pdf_created": "2026-12-29T03:39:29Z",
+      "sha256": "9ebe273d6c91ccf7664ad05833b1188dbc46a375074f3578c98ac73d4138f1bb",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-29T03:40:39Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261228/CLEBOS/20261229T034006Z_9ebe273d.pdf"
     }
   ]
 }
