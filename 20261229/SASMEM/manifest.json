@@ -4,7 +4,7 @@
   "away": "SAS",
   "home": "MEM",
   "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_SASMEM_book.pdf",
-  "state": "FINAL_SEEN",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600466",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600466",
+      "date_et": "2026-12-29",
+      "away": "SAS",
+      "home": "MEM",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_SASMEM_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-30T03:31:50Z",
+      "last_modified": "Wed, 30 Dec 2026 03:31:45 GMT",
+      "etag": "W/\"ca5f4c4be98dd1:0\"",
+      "pdf_created": "2026-12-30T03:31:44Z",
+      "sha256": "773eeaa82e94f106cb57576760eae055dad0fc620df9c8c60bede03e2705df5e",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "verified",
+      "ia_item_url": "https://archive.org/details/nba-gamebooks-20261229",
+      "ia_file_url": "https://archive.org/download/nba-gamebooks-20261229/20261229_SASMEM_book_773eeaa8.pdf",
+      "ia_uploaded_utc": "2026-12-30T03:32:19Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261229/SASMEM/20261230T033150Z_773eeaa8.pdf"
     }
   ]
 }
