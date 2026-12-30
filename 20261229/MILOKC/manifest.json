@@ -4,7 +4,7 @@
   "away": "MIL",
   "home": "OKC",
   "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_MILOKC_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600467",
@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600467",
+      "date_et": "2026-12-29",
+      "away": "MIL",
+      "home": "OKC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_MILOKC_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-30T03:24:19Z",
+      "last_modified": "Wed, 30 Dec 2026 03:23:15 GMT",
+      "etag": "\"c240501bd98dd1:0\"",
+      "pdf_created": "2026-12-30T03:23:14Z",
+      "sha256": "70be863c25fafa7676986f0f1c887daf43ca2f7b6942c756c1012f46f24086ed",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261229/MILOKC/20261230T032419Z_70be863c.pdf"
     }
   ]
 }

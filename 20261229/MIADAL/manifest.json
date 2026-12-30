@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600465",
+      "date_et": "2026-12-29",
+      "away": "MIA",
+      "home": "DAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_MIADAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-30T03:23:19Z",
+      "last_modified": "Wed, 30 Dec 2026 03:22:51 GMT",
+      "etag": "\"b62071dd98dd1:0\"",
+      "pdf_created": null,
+      "sha256": "b84b5855a73821a3904a8a134972507039f5c77b2a1bba856401aaaaf608e96e",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
