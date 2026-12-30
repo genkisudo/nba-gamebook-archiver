@@ -4,7 +4,7 @@
   "away": "CHI",
   "home": "ATL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_CHIATL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600462",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600462",
+      "date_et": "2026-12-29",
+      "away": "CHI",
+      "home": "ATL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_CHIATL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-30T02:33:15Z",
+      "last_modified": "Wed, 30 Dec 2026 02:32:19 GMT",
+      "etag": "W/\"a5fcbafd598dd1:0\"",
+      "pdf_created": "2026-12-30T02:32:18Z",
+      "sha256": "cbc3cdfabcafe0fdf03c2e300c821c4b8ee9f0d82f92a2c3a9604638657d3dff",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-30T02:33:47Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261229/CHIATL/20261230T023315Z_cbc3cdfa.pdf"
     }
   ]
 }

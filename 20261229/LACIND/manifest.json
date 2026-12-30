@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600464",
+      "date_et": "2026-12-29",
+      "away": "LAC",
+      "home": "IND",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_LACIND_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-30T02:33:15Z",
+      "last_modified": "Wed, 30 Dec 2026 02:32:36 GMT",
+      "etag": "\"f91d148698dd1:0\"",
+      "pdf_created": null,
+      "sha256": "72d49b8c8d8a58dc77ab7d3bd3d3d70fcc3b9bf5cddedd38cfed4557779ba13f",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
