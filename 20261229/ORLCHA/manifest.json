@@ -4,7 +4,7 @@
   "away": "ORL",
   "home": "CHA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_ORLCHA_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600463",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600463",
+      "date_et": "2026-12-29",
+      "away": "ORL",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_ORLCHA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-30T02:29:14Z",
+      "last_modified": "Wed, 30 Dec 2026 02:28:45 GMT",
+      "etag": "\"199c07e598dd1:0\"",
+      "pdf_created": "2026-12-30T02:28:45Z",
+      "sha256": "c4e7a9d2e5614a9c3a9e2f164a11bd79e181456097a089f204ee02700416d9cd",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-30T02:30:15Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261229/ORLCHA/20261230T022914Z_c4e7a9d2.pdf"
     }
   ]
 }
