@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600469",
+      "date_et": "2026-12-29",
+      "away": "PHI",
+      "home": "SAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_PHISAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-30T05:12:22Z",
+      "last_modified": "Wed, 30 Dec 2026 05:11:34 GMT",
+      "etag": "\"318d653d1c98dd1:0\"",
+      "pdf_created": null,
+      "sha256": "f862dc932005699064c5e03003f5fe0420a6dd7c8917edfb1df9cfbb2caec3dd",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
