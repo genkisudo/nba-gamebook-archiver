@@ -173,6 +173,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600467",
+      "date_et": "2026-12-29",
+      "away": "MIL",
+      "home": "OKC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_MILOKC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-30T03:08:16Z",
+      "last_modified": "Wed, 30 Dec 2026 03:08:16 GMT",
+      "etag": "W/\"30c5783b98dd1:0\"",
+      "pdf_created": null,
+      "sha256": "7ddd65af47ee34cbf0766b82353977c2b1504e2a9e755c3aaf2a6f6a41f46f2f",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
