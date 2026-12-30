@@ -4,7 +4,7 @@
   "away": "BKN",
   "home": "POR",
   "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_BKNPOR_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600468",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600468",
+      "date_et": "2026-12-29",
+      "away": "BKN",
+      "home": "POR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_BKNPOR_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-30T05:23:56Z",
+      "last_modified": "Wed, 30 Dec 2026 05:23:18 GMT",
+      "etag": "W/\"5fa27e11d98dd1:0\"",
+      "pdf_created": "2026-12-30T05:23:18Z",
+      "sha256": "b5f279b6e7f40edfabc17905a71a9db830d327c42431d2be3373e21625ac9701",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261229/BKNPOR/20261230T052356Z_b5f279b6.pdf"
     }
   ]
 }
