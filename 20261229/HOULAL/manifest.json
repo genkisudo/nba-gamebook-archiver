@@ -4,7 +4,7 @@
   "away": "HOU",
   "home": "LAL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_HOULAL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600470",
@@ -461,6 +461,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600470",
+      "date_et": "2026-12-29",
+      "away": "HOU",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_HOULAL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-30T06:11:45Z",
+      "last_modified": "Wed, 30 Dec 2026 06:10:54 GMT",
+      "etag": "\"a36321872498dd1:0\"",
+      "pdf_created": "2026-12-30T06:10:54Z",
+      "sha256": "fc3fd74e4c503badf363a4850b8ed33e81897e5080c640ec91d300a69fb92924",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-30T06:12:45Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261229/HOULAL/20261230T061145Z_fc3fd74e.pdf"
     }
   ]
 }
