@@ -437,6 +437,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600470",
+      "date_et": "2026-12-29",
+      "away": "HOU",
+      "home": "LAL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_HOULAL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-30T06:08:45Z",
+      "last_modified": "Wed, 30 Dec 2026 06:07:54 GMT",
+      "etag": "\"19dbf1b2498dd1:0\"",
+      "pdf_created": null,
+      "sha256": "5e83ace6a833bca9fcb64b247b658e1fe1bfd3e028268d71d3a0416f495cf052",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
