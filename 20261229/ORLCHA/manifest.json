@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600463",
+      "date_et": "2026-12-29",
+      "away": "ORL",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261229/20261229_ORLCHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-30T02:17:11Z",
+      "last_modified": "Wed, 30 Dec 2026 02:16:42 GMT",
+      "etag": "\"93c996cf398dd1:0\"",
+      "pdf_created": null,
+      "sha256": "c5fc3e91e08bcd9f9f805b006d350d6d9789aae3401d85ed49a27e4ab4f19ecb",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
