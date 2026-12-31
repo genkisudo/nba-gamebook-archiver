@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600480",
+      "date_et": "2026-12-31",
+      "away": "ORL",
+      "home": "IND",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_ORLIND_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T22:12:11Z",
+      "last_modified": "Thu, 31 Dec 2026 22:11:34 GMT",
+      "etag": "W/\"c111d1e57399dd1:0\"",
+      "pdf_created": null,
+      "sha256": "5f40ef2341ab98aa5ee21fd88a724060eef38ee462a8c803724ff9dfd50e10f8",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
