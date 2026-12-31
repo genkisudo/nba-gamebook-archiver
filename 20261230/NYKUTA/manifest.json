@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600475",
+      "date_et": "2026-12-30",
+      "away": "NYK",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_NYKUTA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T04:19:08Z",
+      "last_modified": "Thu, 31 Dec 2026 04:19:04 GMT",
+      "etag": "\"d238f211de98dd1:0\"",
+      "pdf_created": null,
+      "sha256": "25b838caf2092de4a42ccccf4849c80bd2f8a41dd97126ae0baff4031dfdb1a6",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
