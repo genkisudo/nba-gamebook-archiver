@@ -365,6 +365,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600481",
+      "date_et": "2026-12-31",
+      "away": "DEN",
+      "home": "MIN",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_DENMIN_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T23:30:31Z",
+      "last_modified": "Thu, 31 Dec 2026 23:30:04 GMT",
+      "etag": "W/\"2feaeddc7e99dd1:0\"",
+      "pdf_created": null,
+      "sha256": "f1ebb22276055846fbb86d5272e20a15097915bbc752df26be3515d59ac439bf",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
