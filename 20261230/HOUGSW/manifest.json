@@ -382,10 +382,10 @@
       "wayback_url": null,
       "wayback_mismatch_url": null,
       "wayback_status": "submitted",
-      "ia_status": "pending",
+      "ia_status": "uploaded",
       "ia_item_url": null,
       "ia_file_url": null,
-      "ia_uploaded_utc": null,
+      "ia_uploaded_utc": "2026-12-31T05:30:43Z",
       "late_capture": false,
       "first_final": true,
       "path": "20261230/HOUGSW/20261231T053026Z_cfcd1233.pdf"
