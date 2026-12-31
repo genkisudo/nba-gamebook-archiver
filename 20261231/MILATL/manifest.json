@@ -4,7 +4,7 @@
   "away": "MIL",
   "home": "ATL",
   "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_MILATL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600478",
@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600478",
+      "date_et": "2026-12-31",
+      "away": "MIL",
+      "home": "ATL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_MILATL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-31T22:17:16Z",
+      "last_modified": "Thu, 31 Dec 2026 22:17:10 GMT",
+      "etag": "\"8866afad7499dd1:0\"",
+      "pdf_created": "2026-12-31T22:17:09Z",
+      "sha256": "36b57ba0084e94690b24498678459c5592030913b8c3ca981ec54f8e76d87bce",
+      "wayback_url": "https://web.archive.org/web/20261231221727/https://statsdmz.nba.com/pdfs/20261231/20261231_MILATL_book.pdf?t=1798755436492",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-31T22:17:48Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261231/MILATL/20261231T221716Z_36b57ba0.pdf"
     }
   ]
 }
