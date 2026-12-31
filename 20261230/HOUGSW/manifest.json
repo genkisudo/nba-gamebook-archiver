@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600476",
+      "date_et": "2026-12-30",
+      "away": "HOU",
+      "home": "GSW",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_HOUGSW_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T04:51:00Z",
+      "last_modified": "Thu, 31 Dec 2026 04:50:21 GMT",
+      "etag": "W/\"9d7dc870e298dd1:0\"",
+      "pdf_created": null,
+      "sha256": "b01569db075989dfc16c2b937f4796b469b809c72b9aedba0d7f5b72fdd6412e",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
