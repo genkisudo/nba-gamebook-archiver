@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600474",
+      "date_et": "2026-12-30",
+      "away": "PHI",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_PHIPHX_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T04:02:03Z",
+      "last_modified": "Thu, 31 Dec 2026 04:01:17 GMT",
+      "etag": "\"2c7dde95db98dd1:0\"",
+      "pdf_created": null,
+      "sha256": "1de44d6b351fde804e1964ed61106d2ecb9cc3da6c7e22d4f342022a15a06e4a",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
