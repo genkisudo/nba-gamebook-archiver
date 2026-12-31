@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600478",
+      "date_et": "2026-12-31",
+      "away": "MIL",
+      "home": "ATL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_MILATL_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T22:01:09Z",
+      "last_modified": "Thu, 31 Dec 2026 22:00:09 GMT",
+      "etag": "W/\"4e57314d7299dd1:0\"",
+      "pdf_created": null,
+      "sha256": "9358ba1976f511a6aef6f46f102a275b245202d7026a1eb49e3946003565a077",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
