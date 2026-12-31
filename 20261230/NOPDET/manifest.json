@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600471",
+      "date_et": "2026-12-30",
+      "away": "NOP",
+      "home": "DET",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_NOPDET_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T02:21:07Z",
+      "last_modified": "Thu, 31 Dec 2026 02:20:51 GMT",
+      "etag": "\"9be848ecd98dd1:0\"",
+      "pdf_created": null,
+      "sha256": "3b03608c8da930b6ee26481bde223ef246374ab783ced7a0bb5f81bd16ae7f21",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
