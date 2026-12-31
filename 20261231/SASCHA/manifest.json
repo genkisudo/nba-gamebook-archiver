@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600477",
+      "date_et": "2026-12-31",
+      "away": "SAS",
+      "home": "CHA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_SASCHA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T20:22:22Z",
+      "last_modified": "Thu, 31 Dec 2026 20:21:44 GMT",
+      "etag": "W/\"25add58d6499dd1:0\"",
+      "pdf_created": null,
+      "sha256": "e0a80b419f94d7ff5c904079dc53fee3c3e1455104d632655ff04a39f61df022",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
