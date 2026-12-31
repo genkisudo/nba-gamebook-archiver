@@ -4,7 +4,7 @@
   "away": "WAS",
   "home": "TOR",
   "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_WASTOR_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600472",
@@ -389,6 +389,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600472",
+      "date_et": "2026-12-30",
+      "away": "WAS",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_WASTOR_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T03:09:07Z",
+      "last_modified": "Thu, 31 Dec 2026 03:08:37 GMT",
+      "etag": "\"1b1b8f3ad498dd1:0\"",
+      "pdf_created": null,
+      "sha256": "6e775eec38101c29234b771b36fe187c2e2a55f6436f86a5797e699d4125855c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600472",
+      "date_et": "2026-12-30",
+      "away": "WAS",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_WASTOR_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-31T03:10:07Z",
+      "last_modified": "Thu, 31 Dec 2026 03:09:54 GMT",
+      "etag": "\"beca4968d498dd1:0\"",
+      "pdf_created": "2026-12-31T03:09:53Z",
+      "sha256": "aa89bc9ec042c0f049b7084b22cfb939fdfb356764c6a2f4ce6773a0a9847a8c",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261230/WASTOR/20261231T031007Z_aa89bc9e.pdf"
     }
   ]
 }
