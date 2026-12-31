@@ -125,6 +125,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600473",
+      "date_et": "2026-12-30",
+      "away": "BOS",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_BOSCHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T02:58:02Z",
+      "last_modified": "Thu, 31 Dec 2026 02:57:47 GMT",
+      "etag": "W/\"66f76b7d298dd1:0\"",
+      "pdf_created": null,
+      "sha256": "3e9c284bd37c7ba91219db19a91aeede3014902b7bcf80a29966a32241ba4e64",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }

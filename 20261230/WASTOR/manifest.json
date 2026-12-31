@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600472",
+      "date_et": "2026-12-30",
+      "away": "WAS",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_WASTOR_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T02:58:07Z",
+      "last_modified": "Thu, 31 Dec 2026 02:57:37 GMT",
+      "etag": "W/\"c49075b1d298dd1:0\"",
+      "pdf_created": null,
+      "sha256": "a1350db79249d9552e6cb2f8e5b0425f671f2a4fbd71646114eadc7208da6e24",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
