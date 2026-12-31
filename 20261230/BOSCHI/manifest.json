@@ -4,7 +4,7 @@
   "away": "BOS",
   "home": "CHI",
   "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_BOSCHI_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600473",
@@ -293,6 +293,54 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600473",
+      "date_et": "2026-12-30",
+      "away": "BOS",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_BOSCHI_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T03:23:05Z",
+      "last_modified": "Thu, 31 Dec 2026 03:23:01 GMT",
+      "etag": "W/\"bf96e03dd698dd1:0\"",
+      "pdf_created": null,
+      "sha256": "02d8c7c294a72104666e074c8211eff809a2dddf90de7976e312a81ff9a7f787",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    },
+    {
+      "game_id": "0022600473",
+      "date_et": "2026-12-30",
+      "away": "BOS",
+      "home": "CHI",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_BOSCHI_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-31T03:24:04Z",
+      "last_modified": "Thu, 31 Dec 2026 03:23:42 GMT",
+      "etag": "\"acfe1b56d698dd1:0\"",
+      "pdf_created": "2026-12-31T03:23:42Z",
+      "sha256": "d0a09beb8fe93471aa866e72bdfb8e1908f3532eb0dab215fe2f77bf260b8384",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261230/BOSCHI/20261231T032404Z_d0a09beb.pdf"
     }
   ]
 }
