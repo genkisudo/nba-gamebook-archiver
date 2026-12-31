@@ -310,10 +310,10 @@
       "wayback_url": null,
       "wayback_mismatch_url": null,
       "wayback_status": "submitted",
-      "ia_status": "pending",
+      "ia_status": "uploaded",
       "ia_item_url": null,
       "ia_file_url": null,
-      "ia_uploaded_utc": null,
+      "ia_uploaded_utc": "2026-12-31T22:23:46Z",
       "late_capture": false,
       "first_final": true,
       "path": "20261231/LACCLE/20261231T222313Z_0d5e19f6.pdf"
