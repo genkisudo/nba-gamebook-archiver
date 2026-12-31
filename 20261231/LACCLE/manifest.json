@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600479",
+      "date_et": "2026-12-31",
+      "away": "LAC",
+      "home": "CLE",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_LACCLE_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T22:15:12Z",
+      "last_modified": "Thu, 31 Dec 2026 22:15:06 GMT",
+      "etag": "W/\"3f312647499dd1:0\"",
+      "pdf_created": null,
+      "sha256": "e0cff6abf20b890abd09725fea7d0ee177247772ec52d922f2a78f1c28edcf3d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
