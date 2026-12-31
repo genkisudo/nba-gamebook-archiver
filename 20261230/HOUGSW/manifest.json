@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600476",
+  "date_et": "2026-12-30",
+  "away": "HOU",
+  "home": "GSW",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_HOUGSW_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600476",
+      "date_et": "2026-12-30",
+      "away": "HOU",
+      "home": "GSW",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_HOUGSW_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2026-12-31T04:45:00Z",
+      "last_modified": "Thu, 31 Dec 2026 04:43:38 GMT",
+      "etag": "W/\"d6f07080e198dd1:0\"",
+      "pdf_created": null,
+      "sha256": "df1d472f725faed08bf80aad1f33190c9849ee8cf2bba23e608e373091bde2cd",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
