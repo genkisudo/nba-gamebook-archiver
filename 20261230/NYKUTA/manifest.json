@@ -4,7 +4,7 @@
   "away": "NYK",
   "home": "UTA",
   "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_NYKUTA_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600475",
@@ -509,6 +509,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600475",
+      "date_et": "2026-12-30",
+      "away": "NYK",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261230/20261230_NYKUTA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2026-12-31T04:56:12Z",
+      "last_modified": "Thu, 31 Dec 2026 04:55:29 GMT",
+      "etag": "W/\"56b06928e398dd1:0\"",
+      "pdf_created": "2026-12-31T04:55:29Z",
+      "sha256": "8dde5a1b14f8461ef0255e917e22a7cb8c571fc8be94193bada13c9d3b51e7c5",
+      "wayback_url": "https://web.archive.org/web/20261231045622/https://statsdmz.nba.com/pdfs/20261230/20261230_NYKUTA_book.pdf?t=1798692972350",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2026-12-31T04:56:44Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261230/NYKUTA/20261231T045612Z_8dde5a1b.pdf"
     }
   ]
 }
