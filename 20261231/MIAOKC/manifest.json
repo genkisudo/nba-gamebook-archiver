@@ -4,7 +4,7 @@
   "away": "MIA",
   "home": "OKC",
   "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_MIAOKC_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600484",
@@ -365,6 +365,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600484",
+      "date_et": "2026-12-31",
+      "away": "MIA",
+      "home": "OKC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_MIAOKC_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2027-01-01T03:36:04Z",
+      "last_modified": "Fri, 01 Jan 2027 03:35:43 GMT",
+      "etag": "\"55f4f52da199dd1:0\"",
+      "pdf_created": "2027-01-01T03:35:42Z",
+      "sha256": "efd710f3fa4cc9ad223c032a380a9f24c410607cec1469d66ffdd6056844b719",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2027-01-01T03:37:34Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261231/MIAOKC/20270101T033604Z_efd710f3.pdf"
     }
   ]
 }
