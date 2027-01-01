@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600483",
+      "date_et": "2026-12-31",
+      "away": "LAL",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_LALNOP_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-01T03:23:04Z",
+      "last_modified": "Fri, 01 Jan 2027 03:22:41 GMT",
+      "etag": "\"b737235c9f99dd1:0\"",
+      "pdf_created": null,
+      "sha256": "4ae3d60a9d4f52ecb0134523444d0f3e26d38271e764ad4f349a9d21f7e9a772",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
