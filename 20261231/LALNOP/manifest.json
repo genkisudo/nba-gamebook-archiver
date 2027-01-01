@@ -1,0 +1,34 @@
+{
+  "game_id": "0022600483",
+  "date_et": "2026-12-31",
+  "away": "LAL",
+  "home": "NOP",
+  "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_LALNOP_book.pdf",
+  "state": "LIVE",
+  "versions": [
+    {
+      "game_id": "0022600483",
+      "date_et": "2026-12-31",
+      "away": "LAL",
+      "home": "NOP",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_LALNOP_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-01T02:45:03Z",
+      "last_modified": "Fri, 01 Jan 2027 02:43:43 GMT",
+      "etag": "\"dc8dbbea9999dd1:0\"",
+      "pdf_created": null,
+      "sha256": "381ab6feb79b470bdae1ad630c244037bbef5e3abea036c282e9afdf7c119aa2",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
+    }
+  ]
+}
