@@ -389,6 +389,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600485",
+      "date_et": "2026-12-31",
+      "away": "NYK",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_NYKPHX_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-01T04:32:04Z",
+      "last_modified": "Fri, 01 Jan 2027 04:31:27 GMT",
+      "etag": "W/\"52878bf7a899dd1:0\"",
+      "pdf_created": null,
+      "sha256": "396d1cc0e739995e473e010552b6d6bf708567080a5cebe541d3b72f2bfde919",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
