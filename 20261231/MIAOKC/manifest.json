@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600484",
+      "date_et": "2026-12-31",
+      "away": "MIA",
+      "home": "OKC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_MIAOKC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-01T03:05:04Z",
+      "last_modified": "Fri, 01 Jan 2027 03:05:04 GMT",
+      "etag": "W/\"3aa76e69c99dd1:0\"",
+      "pdf_created": null,
+      "sha256": "ea65fbe7c6a9944aacfa303800dfc790fefbf0c1f4ad6a5ce712877baa8ca305",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
