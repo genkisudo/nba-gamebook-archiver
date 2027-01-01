@@ -269,6 +269,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600482",
+      "date_et": "2026-12-31",
+      "away": "BKN",
+      "home": "SAC",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_BKNSAC_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-01T01:16:06Z",
+      "last_modified": "Fri, 01 Jan 2027 01:15:47 GMT",
+      "etag": "\"93883a28d99dd1:0\"",
+      "pdf_created": null,
+      "sha256": "9bb83405552f7224000cc4440cac69e2b87e69a0b4c4926c4442e18068dc0fbc",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
