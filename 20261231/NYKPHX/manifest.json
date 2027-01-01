@@ -4,7 +4,7 @@
   "away": "NYK",
   "home": "PHX",
   "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_NYKPHX_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600485",
@@ -437,6 +437,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600485",
+      "date_et": "2026-12-31",
+      "away": "NYK",
+      "home": "PHX",
+      "book_url": "https://statsdmz.nba.com/pdfs/20261231/20261231_NYKPHX_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2027-01-01T04:40:34Z",
+      "last_modified": "Fri, 01 Jan 2027 04:40:09 GMT",
+      "etag": "\"99ab672eaa99dd1:0\"",
+      "pdf_created": "2027-01-01T04:40:09Z",
+      "sha256": "a74ace58dc50d205ca5fd5203930280a38d63f25f3c3e9d517c14fd058a4e528",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "verified",
+      "ia_item_url": "https://archive.org/details/nba-gamebooks-20261231",
+      "ia_file_url": "https://archive.org/download/nba-gamebooks-20261231/20261231_NYKPHX_book_a74ace58.pdf",
+      "ia_uploaded_utc": "2027-01-01T04:40:45Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20261231/NYKPHX/20270101T044034Z_a74ace58.pdf"
     }
   ]
 }
