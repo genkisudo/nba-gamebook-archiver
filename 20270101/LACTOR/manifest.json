@@ -4,7 +4,7 @@
   "away": "LAC",
   "home": "TOR",
   "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_LACTOR_book.pdf",
-  "state": "LIVE",
+  "state": "FINAL_SEEN",
   "versions": [
     {
       "game_id": "0022600488",

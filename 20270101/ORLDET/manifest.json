@@ -4,7 +4,7 @@
   "away": "ORL",
   "home": "DET",
   "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_ORLDET_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600487",
@@ -341,6 +341,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600487",
+      "date_et": "2027-01-01",
+      "away": "ORL",
+      "home": "DET",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_ORLDET_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2027-01-02T03:04:05Z",
+      "last_modified": "Sat, 02 Jan 2027 03:03:16 GMT",
+      "etag": "\"333744d0659add1:0\"",
+      "pdf_created": "2027-01-02T03:03:16Z",
+      "sha256": "1e54ecaecd8a3cf08bf57c522c44ecf9d3557fcb9fea0b753d45279c32415300",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "pending",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": true,
+      "path": "20270101/ORLDET/20270102T030405Z_1e54ecae.pdf"
     }
   ]
 }
