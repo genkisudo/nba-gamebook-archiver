@@ -245,6 +245,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600486",
+      "date_et": "2027-01-01",
+      "away": "SAS",
+      "home": "WAS",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_SASWAS_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-02T00:14:14Z",
+      "last_modified": "Sat, 02 Jan 2027 00:14:08 GMT",
+      "etag": "\"d2d0512f4e9add1:0\"",
+      "pdf_created": null,
+      "sha256": "7095a32d2430613051635ca21590c99d5a41c79b15d24be0185152f81a00e2f8",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
