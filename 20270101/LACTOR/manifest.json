@@ -53,6 +53,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600488",
+      "date_et": "2027-01-01",
+      "away": "LAC",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_LACTOR_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-02T02:22:01Z",
+      "last_modified": "Sat, 02 Jan 2027 02:21:16 GMT",
+      "etag": "W/\"50ff15f25f9add1:0\"",
+      "pdf_created": null,
+      "sha256": "a6e9b4e7cb9701765c456f52c34831268563d604b331e839c03a442a29e522e0",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
