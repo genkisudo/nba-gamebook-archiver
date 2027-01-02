@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600490",
+      "date_et": "2027-01-01",
+      "away": "DAL",
+      "home": "HOU",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_DALHOU_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-02T03:34:24Z",
+      "last_modified": "Sat, 02 Jan 2027 03:33:25 GMT",
+      "etag": "W/\"37f5e66a9add1:0\"",
+      "pdf_created": null,
+      "sha256": "e8f3f49bf1821f99be3f629dcc55f1a903b69a4064e0245db0bed0c7cc0dd3ed",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
