@@ -149,6 +149,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600487",
+      "date_et": "2027-01-01",
+      "away": "ORL",
+      "home": "DET",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_ORLDET_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-02T02:32:02Z",
+      "last_modified": "Sat, 02 Jan 2027 02:31:58 GMT",
+      "etag": "\"9377ab70619add1:0\"",
+      "pdf_created": null,
+      "sha256": "df42db340e192ccc7401dd423e7e97228ce44e9deb940b9db6174914c872687d",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
