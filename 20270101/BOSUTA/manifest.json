@@ -4,7 +4,7 @@
   "away": "BOS",
   "home": "UTA",
   "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_BOSUTA_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600491",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600491",
+      "date_et": "2027-01-01",
+      "away": "BOS",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_BOSUTA_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2027-01-02T04:54:03Z",
+      "last_modified": "Sat, 02 Jan 2027 04:53:55 GMT",
+      "etag": "W/\"171b6c45759add1:0\"",
+      "pdf_created": "2027-01-02T04:53:55Z",
+      "sha256": "89d6519537a39db625704bc307f5b8c03fb35a6d5e4488481f020d49ec5b2c0a",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2027-01-02T04:54:14Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20270101/BOSUTA/20270102T045403Z_89d65195.pdf"
     }
   ]
 }
