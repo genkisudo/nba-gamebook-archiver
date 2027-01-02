@@ -221,6 +221,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600491",
+      "date_et": "2027-01-01",
+      "away": "BOS",
+      "home": "UTA",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_BOSUTA_book.pdf",
+      "kind": "in_game",
+      "source": "live",
+      "fetched_utc": "2027-01-02T04:42:01Z",
+      "last_modified": "Sat, 02 Jan 2027 04:41:31 GMT",
+      "etag": "\"6e258989739add1:0\"",
+      "pdf_created": null,
+      "sha256": "5730b36f795e0e7b9bbcbc2e2ddbd83bb8e249f0a389ebc39a1c4f2b0ff6cd0a",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "skipped",
+      "ia_status": "skipped",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": null,
+      "late_capture": false,
+      "first_final": false,
+      "path": ""
     }
   ]
 }
