@@ -4,7 +4,7 @@
   "away": "DAL",
   "home": "HOU",
   "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_DALHOU_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600490",
@@ -293,6 +293,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600490",
+      "date_et": "2027-01-01",
+      "away": "DAL",
+      "home": "HOU",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_DALHOU_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2027-01-02T03:54:26Z",
+      "last_modified": "Sat, 02 Jan 2027 03:53:31 GMT",
+      "etag": "W/\"2e24f0d46c9add1:0\"",
+      "pdf_created": "2027-01-02T03:53:30Z",
+      "sha256": "181d01c47eeb63bf565d1ebf75ba3d44280fd4627cfdc7523eadc3ada646d4b0",
+      "wayback_url": "https://web.archive.org/web/20270102035438/https://statsdmz.nba.com/pdfs/20270101/20270101_DALHOU_book.pdf?t=1798862066596",
+      "wayback_mismatch_url": null,
+      "wayback_status": "done",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2027-01-02T03:54:58Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20270101/DALHOU/20270102T035426Z_181d01c4.pdf"
     }
   ]
 }
