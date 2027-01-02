@@ -4,7 +4,7 @@
   "away": "PHI",
   "home": "MIL",
   "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_PHIMIL_book.pdf",
-  "state": "LIVE",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600489",
@@ -317,6 +317,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600489",
+      "date_et": "2027-01-01",
+      "away": "PHI",
+      "home": "MIL",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_PHIMIL_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2027-01-02T03:26:08Z",
+      "last_modified": "Sat, 02 Jan 2027 03:25:40 GMT",
+      "etag": "\"128717f1689add1:0\"",
+      "pdf_created": "2027-01-02T03:25:40Z",
+      "sha256": "60669d26c2e39eedfc5bf22f02996df7e7554ed09af25b7d6484c2c87341d7fa",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "pending",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2027-01-02T03:26:44Z",
+      "late_capture": false,
+      "first_final": true,
+      "path": "20270101/PHIMIL/20270102T032608Z_60669d26.pdf"
     }
   ]
 }
