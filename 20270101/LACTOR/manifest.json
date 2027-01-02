@@ -4,7 +4,7 @@
   "away": "LAC",
   "home": "TOR",
   "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_LACTOR_book.pdf",
-  "state": "FINAL_SEEN",
+  "state": "DONE",
   "versions": [
     {
       "game_id": "0022600488",
@@ -341,6 +341,30 @@
       "late_capture": false,
       "first_final": false,
       "path": ""
+    },
+    {
+      "game_id": "0022600488",
+      "date_et": "2027-01-01",
+      "away": "LAC",
+      "home": "TOR",
+      "book_url": "https://statsdmz.nba.com/pdfs/20270101/20270101_LACTOR_book.pdf",
+      "kind": "final",
+      "source": "live",
+      "fetched_utc": "2027-01-02T03:24:31Z",
+      "last_modified": "Sat, 02 Jan 2027 03:24:01 GMT",
+      "etag": "W/\"4d2c1ab6689add1:0\"",
+      "pdf_created": "2027-01-02T03:24:01Z",
+      "sha256": "f069c958aa41be0bf49e0d739c12eed2d1f7da3d635eac02036a7e02da9c4003",
+      "wayback_url": null,
+      "wayback_mismatch_url": null,
+      "wayback_status": "submitted",
+      "ia_status": "uploaded",
+      "ia_item_url": null,
+      "ia_file_url": null,
+      "ia_uploaded_utc": "2027-01-02T03:25:01Z",
+      "late_capture": true,
+      "first_final": true,
+      "path": "20270101/LACTOR/20270102T032431Z_f069c958.pdf"
     }
   ]
 }
